@@ -6,6 +6,14 @@ Astro 6, sitio estático. Se despliega con Docker + Traefik (no tocar `Dockerfil
 - `npm run dev`: servidor local en `localhost:4321`
 - `npm run build`: build de producción en `dist/`
 - `npm run check`: `astro check` + `scripts/check-claims.mjs`
+- `node scripts/check-links.mjs`: enlaces internos de `dist/`
+- `npx @lhci/cli@0.17 autorun`: Lighthouse con los umbrales de `lighthouserc.json` (después del build)
+
+## Flujo
+- Todo cambio va por rama y PR contra `main`, con la plantilla de `.github/pull_request_template.md`.
+- El CI (`.github/workflows/ci.yml`) corre check, build y enlaces en cada push, y Lighthouse en cada PR. No se mergea en rojo.
+- Los hooks de `.claude/settings.json` bloquean editar `Dockerfile*` y `docker-compose*` y saltarse los hooks de git.
+- MCP del proyecto en `.mcp.json`: `context7` para la documentación actual de Astro y librerías.
 
 ## Reglas duras
 - Cero datos inventados: nada de métricas, ratings, testimonios ni social proof que no existan.

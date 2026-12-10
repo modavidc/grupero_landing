@@ -18,6 +18,13 @@
 - Lighthouse mobile en `/`: 100 / 100 / 100 / 100, LCP 1,7 s, CLS 0, TBT 0 ms.
 - Revisado en 375px y 1280px en Chrome. Sin probar en Safari, Firefox ni celulares reales.
 
+## Flujo de trabajo (plan en 4 fases)
+
+- [x] **Fase 1:** CI en cada push (check, build, enlaces) y Lighthouse en cada PR; plantilla de PR; `context7` en `.mcp.json`; hook que bloquea editar Docker.
+- [ ] **Fase 2:** deploy por GitHub Actions + SSH con aprobación manual, protección de `main`. Necesita la llave SSH y los secretos `SSH_HOST`, `SSH_USER`, `SSH_KEY`.
+- [ ] **Fase 3 (app):** MCP de Xcode, skill `release` para las dos tiendas, skills y textos de Grupero a Amiva.
+- [ ] **Fase 4:** un archivo único de promesas de privacidad que lean `privacy-check` (app) y `sync-from-app` (landing).
+
 ## Bloquea la publicación
 
 1. **Links de las tiendas y correo**: `APP_STORE_URL`, `PLAY_STORE_URL` y `CONTACT_EMAIL` en `src/config.ts` son placeholders (`REEMPLAZAR`).
