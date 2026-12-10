@@ -72,7 +72,7 @@ Si una feature no está en esta tabla, no se menciona.
 - Frases cortas, verbos concretos, ejemplos con nombres ficticios comunes (Ana, Juan, Diego, Rosa).
 - **Las features se muestran como veredictos**, no como listas: "Juan no escribe hace 21 días" en vez de "Alertas de inactividad".
 - Títulos de sección como oraciones con punto final. Botones y etiquetas sin punto.
-- Palabras que sí: admin, grupo, pichanga, lista, cupos, quién, se fue apagando, radiografía (como eyebrow, no como titular).
+- Palabras que sí: admin, grupo, pichanga, lista, cupos, quién, se fue apagando, radiografía (solo en texto corrido, no como titular).
 - Palabras que no: potencia, revoluciona, inteligente, desbloquea, impulsa, solución, experiencia, "todo en uno", "sin esfuerzo".
 - Sin signos de exclamación, sin guiones largos, sin emojis en el copy (sí en los mockups).
 

@@ -1,0 +1,44 @@
+# Estado de la landing de Amiva
+
+Última actualización: 2026-12-10. Rama de trabajo: `redesign/beta-landing` (todavía no está en `main`).
+
+## Qué hay
+
+- Marca **Amiva** (antes Grupero), con el ícono nuevo. Posicionamiento: "una herramienta para entender y cuidar comunidades a través de sus conversaciones".
+- Se presenta como app disponible (v0.1) para iPhone y Android. El CTA son los botones de App Store y Google Play (`StoreBadges`). No hay beta ni testers.
+- Home, en este orden: Hero → Problema → Qué te dice → Para quién → Varios grupos → Deportes → Privacidad → FAQ → Descarga.
+- Pantallas de la app como réplicas de iPhone a tamaño real (`src/components/device/`, `src/components/app/`). "Qué te dice" usa un solo teléfono fijo cuya pantalla cambia por pregunta, con avance automático y carrusel en mobile.
+- Animaciones en `src/styles/motion.css`, con `prefers-reduced-motion` respetado.
+- Revisión anti-slop aplicada (20 puntos de antiwebslop.com). Reglas en `DESIGN.md`.
+
+## Verificación (2026-12-10, sobre el build)
+
+- `npm run check`: 0 errores, `check-claims` OK.
+- `node scripts/check-links.mjs`: 793 enlaces internos en 19 páginas, OK.
+- Lighthouse mobile en `/`: 100 / 100 / 100 / 100, LCP 1,7 s, CLS 0, TBT 0 ms.
+- Revisado en 375px y 1280px en Chrome. Sin probar en Safari, Firefox ni celulares reales.
+
+## Bloquea la publicación
+
+1. **Links de las tiendas y correo**: `APP_STORE_URL`, `PLAY_STORE_URL` y `CONTACT_EMAIL` en `src/config.ts` son placeholders (`REEMPLAZAR`).
+2. **La app tiene que estar en las tiendas** con el nombre Amiva y el ícono nuevo. La web dice "disponible".
+3. **Dominio**: `SITE.url` sigue en `https://grupero.modavidc.com`. Definir el dominio de Amiva y cambiarlo en `src/config.ts`; al desplegar, pasar `DOMAIN` al compose sin editar archivos de Docker.
+4. **Badges oficiales** de Apple y Google en `src/components/ui/StoreBadges.astro` (hoy son dibujados).
+
+## Pendiente, no bloquea
+
+- Capturas reales de la app con un grupo de prueba (sin números reales) para reemplazar o acompañar las réplicas.
+- Fecha real en `/changelog` cuando salga en las tiendas.
+- Revisión legal de términos y privacidad.
+- `public/images/amiva-icon-1024.png` (900 KB) no lo usa ninguna página.
+- Medir de nuevo el Slop Score en antiwebslop.com después de publicar.
+
+## Lo que la app tiene que cumplir para que la web sea cierta
+
+Repo `../grupero_app`. Detalle en `.agents/product-marketing.md`.
+
+1. Renombrar a Amiva con el ícono nuevo.
+2. Crear el proyecto iOS y la Share Extension (para "compartir con Amiva" en iPhone).
+3. Sacar del build el código de OpenAI y `.env`, y empaquetar las fuentes (`google_fonts` las descarga).
+4. Confirmar en el APK final que no pide el permiso de internet.
+5. Alinear textos internos: "purga", "Los Fijos / Chancletas" (no se calculan), "miembros" → "participantes".

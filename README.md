@@ -1,25 +1,39 @@
-# Grupero Landing Page
+# Amiva: landing
 
-Landing page construida con Astro, Docker y Traefik para producción.
+Landing de Amiva (antes Grupero), una herramienta para entender y cuidar comunidades a través de sus conversaciones. Astro 6, sitio estático, desplegado con Docker y Traefik.
+
+- Estado actual y lo que falta para publicar: [STATUS.md](./STATUS.md)
+- Reglas del proyecto: [CLAUDE.md](./CLAUDE.md)
+- Sistema de diseño: [DESIGN.md](./DESIGN.md)
+- Voz y qué se puede afirmar: [.agents/product-marketing.md](./.agents/product-marketing.md)
 
 ## 🚀 Estructura del Proyecto
 
 ```text
 /
 ├── public/
-│   ├── images/             # Imágenes estáticas
-│   └── favicon.svg
+│   ├── images/          # Imágenes estáticas (ícono, OG)
+│   └── favicon.png
 ├── src/
-│   ├── components/      # Componentes Astro
-│   ├── layouts/          # Layouts
-│   └── pages/           # Páginas (routing automático)
+│   ├── components/
+│   │   ├── home/        # Secciones de la home
+│   │   ├── app/         # Réplicas de las pantallas de la app
+│   │   ├── device/      # Marco de iPhone en CSS
+│   │   └── ui/          # Botones, íconos, badges de tiendas
+│   ├── content/         # Copy (home.ts, faq.ts) y ayuda en Markdown
+│   ├── config.ts        # Links de tiendas, correo y URL del sitio
+│   ├── styles/          # tokens.css, global.css, motion.css
+│   ├── layouts/
+│   └── pages/
+├── scripts/             # check-claims.mjs, check-links.mjs
 ├── docker-compose.dev.yml    # Desarrollo local
 ├── docker-compose.prod.yml   # Producción con Traefik
 ├── Dockerfile                 # Build de producción
 ├── Dockerfile.dev             # Desarrollo con hot reload
 ├── .env.example               # Variables de entorno ejemplo
 ├── QUICK_START.md             # Guía rápida de despliegue
-└── DEPLOY.md                  # Documentación completa de despliegue
+├── STATUS.md                  # Estado y pendientes para publicar
+└── docs/                      # DEPLOY.md, learnings/
 ```
 
 ## 🧞 Commands
@@ -32,6 +46,8 @@ All commands are run from the root of the project, from a terminal:
 | `npm run dev`             | Starts local dev server at `localhost:4321`      |
 | `npm run build`           | Build your production site to `./dist/`          |
 | `npm run preview`         | Preview your build locally, before deploying     |
+| `npm run check`           | `astro check` + revisión de claims prohibidos    |
+| `node scripts/check-links.mjs` | Revisa los enlaces internos de `dist/`      |
 | `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
 | `npm run astro -- --help` | Get help using the Astro CLI                     |
 
@@ -77,7 +93,7 @@ Para producción con Traefik:
 
    **Opción B: Exportar variables directamente**
    ```bash
-   export DOMAIN=grupero.modavidc.com
+   export DOMAIN=<dominio-de-amiva>
    export PORT=3000
    export SERVICE_PORT=3000
    ```
@@ -124,7 +140,7 @@ Para producción con Traefik:
 
 **Para empezar rápido:** Ver [QUICK_START.md](./QUICK_START.md) - Método más sencillo
 
-**Documentación completa:** Ver [DEPLOY.md](./DEPLOY.md) - Todas las opciones
+**Documentación completa:** Ver [docs/DEPLOY.md](./docs/DEPLOY.md) - Todas las opciones
 
 **Resumen rápido:**
 ```bash
@@ -139,5 +155,7 @@ docker-compose -f docker-compose.prod.yml up -d --build
 ## 📚 Documentación Adicional
 
 - [QUICK_START.md](./QUICK_START.md) - Inicio rápido para despliegue
-- [DEPLOY.md](./DEPLOY.md) - Guía completa de despliegue
+- [docs/DEPLOY.md](./docs/DEPLOY.md) - Guía completa de despliegue
+- [STATUS.md](./STATUS.md) - Estado y pendientes para publicar
+- [docs/learnings/](./docs/learnings/) - Aprendizajes por etapa
 - [Astro Documentation](https://docs.astro.build) - Documentación oficial de Astro
