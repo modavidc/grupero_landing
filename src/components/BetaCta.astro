@@ -1,0 +1,42 @@
+---
+import Button from './ui/Button.astro';
+import Logo from './ui/Logo.astro';
+import { finalCta } from '../content/home';
+import { BETA_SIGNUP_URL, BETA_SEATS, mailto } from '../config';
+interface Props { title?: string; lead?: string }
+const { title = finalCta.title, lead = finalCta.lead } = Astro.props;
+---
+<section class="cta on-dark" aria-labelledby="cta-title">
+    <div class="container">
+        <div class="box" data-reveal>
+            <Logo size={56} wordmark={false} />
+            <span class="badge seats">Beta cerrada · {BETA_SEATS} cupos</span>
+            <h2 id="cta-title">{title}</h2>
+            <p class="lead">{lead}</p>
+            <div class="ctas">
+                <Button href={BETA_SIGNUP_URL} variant="light" size="lg" arrow external>{finalCta.cta}</Button>
+                <a class="alt" href={mailto('Quiero probar Grupero')}>{finalCta.secondary}</a>
+            </div>
+            <p class="note">{finalCta.note}</p>
+        </div>
+    </div>
+</section>
+
+<style>
+    .cta { background: var(--paper); padding-block: var(--section-y); }
+    .box {
+        display: grid; justify-items: center; text-align: center; gap: var(--space-4);
+        background: var(--forest-800);
+        background-image: radial-gradient(70% 60% at 50% 0%, rgb(0 214 126 / 0.22), transparent 70%);
+        border-radius: var(--radius-2xl); padding: clamp(40px, 7vw, 88px) clamp(20px, 5vw, 64px);
+        color: var(--on-dark);
+    }
+    .box :global(.logo svg) { border-radius: 14px; box-shadow: 0 0 0 1px rgb(0 214 126 / 0.35), 0 12px 32px -8px rgb(0 0 0 / 0.4); }
+    .seats { background: rgb(0 214 126 / 0.15); color: var(--mint-400); }
+    h2 { font-size: var(--text-4xl); max-width: 16ch; }
+    .lead { max-width: 56ch; margin-inline: auto; }
+    .ctas { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: var(--space-4) var(--space-5); margin-top: var(--space-3); }
+    .alt { color: var(--on-dark); font-weight: 600; text-underline-offset: 4px; }
+    .alt:hover { color: var(--mint-400); }
+    .note { font-size: var(--text-sm); color: var(--on-dark-2); }
+</style>

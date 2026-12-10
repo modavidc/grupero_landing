@@ -1,34 +1,26 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import Header from '../components/Header.astro';
-import Hero from '../components/Hero.astro';
-import Marquee from '../components/Marquee.astro';
-import HowItWorks from '../components/HowItWorks.astro';
-import BeforeAfter from '../components/BeforeAfter.astro';
-import PrivacyExplainer from '../components/PrivacyExplainer.astro';
-import Features from '../components/Features.astro';
-import Testimonials from '../components/Testimonials.astro';
-import Personas from '../components/Personas.astro';
-import Pricing from '../components/Pricing.astro';
-import FAQ from '../components/FAQ.astro';
-import CTA from '../components/CTA.astro';
-import Footer from '../components/Footer.astro';
-import IosModal from '../components/IosModal.astro';
+import Hero from '../components/home/Hero.astro';
+import PlainWords from '../components/home/PlainWords.astro';
+import Problem from '../components/home/Problem.astro';
+import Steps from '../components/home/Steps.astro';
+import Questions from '../components/home/Questions.astro';
+import Sports from '../components/home/Sports.astro';
+import Privacy from '../components/home/Privacy.astro';
+import FaqSection from '../components/home/FaqSection.astro';
+import BetaCta from '../components/BetaCta.astro';
 ---
-
-<Layout title="Grupero — La radiografía de tus grupos de WhatsApp">
-    <Header />
+<Layout
+    title="Grupero: quién participa y quién se fue apagando en tu grupo de WhatsApp"
+    description="App para admins de grupos de WhatsApp. Exporta el chat y ve quién participa, quién dejó de escribir y qué eventos vienen. El análisis corre en tu teléfono. Beta gratuita para Android."
+>
     <Hero />
-    <Marquee />
-    <HowItWorks />
-    <BeforeAfter />
-    <PrivacyExplainer />
-    <Features />
-    <Testimonials />
-    <Personas />
-    <Pricing />
-    <FAQ />
-    <CTA />
-    <Footer />
-    <IosModal />
+    <PlainWords />
+    <Problem />
+    <Steps />
+    <Questions />
+    <Sports />
+    <Privacy />
+    <FaqSection />
+    <BetaCta />
 </Layout>

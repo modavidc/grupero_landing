@@ -1,0 +1,29 @@
+---
+import { plainWords } from '../../content/home';
+---
+<section class="plain" aria-labelledby="plain-title">
+    <div class="container inner" data-reveal>
+        <h2 id="plain-title">{plainWords.title}</h2>
+        <p class="body">{plainWords.body}</p>
+        <dl class="facts">
+            {plainWords.facts.map((f) => (
+                <div><dt>{f.label}</dt><dd>{f.value}</dd></div>
+            ))}
+        </dl>
+    </div>
+</section>
+
+<style>
+    .plain { background: var(--white); border-block: 1px solid var(--line); padding-block: var(--space-8); }
+    .inner { display: grid; gap: var(--space-5); }
+    h2 { font-size: var(--text-2xl); }
+    .body { font-size: clamp(1rem, 0.95rem + 0.3vw, 1.125rem); color: var(--ink-2); line-height: 1.65; max-width: 68ch; }
+    .facts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--radius-lg); overflow: hidden; }
+    .facts div { background: var(--paper); padding: var(--space-4); }
+    dt { font-size: var(--text-xs); color: var(--ink-3); font-weight: 500; }
+    dd { margin: 2px 0 0; font-weight: 600; color: var(--ink); }
+    @media (min-width: 900px) {
+        .inner { grid-template-columns: 1fr 2fr; column-gap: var(--space-8); align-items: start; }
+        .facts { grid-column: 2; grid-template-columns: repeat(4, 1fr); }
+    }
+</style>

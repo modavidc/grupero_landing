@@ -1,0 +1,77 @@
+---
+import Section from '../ui/Section.astro';
+import { steps } from '../../content/home';
+---
+<Section id="como-funciona" tone="white" eyebrow={steps.eyebrow} title={steps.title} lead={steps.lead}>
+    <ol class="steps" role="list">
+        {steps.items.map((s, i) => (
+            <li class="step" data-reveal style={`--i:${i}`}>
+                <div class="art" aria-hidden="true">
+                    {i === 0 && (
+                        <div class="menu">
+                            <p class="menu-title">Más</p>
+                            <span>Reportar</span><span>Bloquear</span>
+                            <span class="hl">Exportar chat</span>
+                            <div class="sheet"><span>Sin archivos</span><span class="muted-opt">Incluir archivos</span></div>
+                        </div>
+                    )}
+                    {i === 1 && (
+                        <div class="share">
+                            <p class="menu-title">Compartir con</p>
+                            <div class="apps">
+                                <span class="app"><i></i>Drive</span>
+                                <span class="app on"><i class="g"></i>Grupero</span>
+                                <span class="app"><i></i>Gmail</span>
+                                <span class="app"><i></i>Archivos</span>
+                            </div>
+                        </div>
+                    )}
+                    {i === 2 && (
+                        <div class="result">
+                            <div class="mini-ring"><span>78</span></div>
+                            <div class="mini-lines"><b style="--w:90%"></b><b style="--w:64%"></b><b style="--w:40%" class="r"></b></div>
+                        </div>
+                    )}
+                </div>
+                <div class="txt">
+                    <span class="n">{s.n}</span>
+                    <h3>{s.title}</h3>
+                    <p>{s.body}</p>
+                </div>
+            </li>
+        ))}
+    </ol>
+    <p class="help-link"><a href="/ayuda/importar-chat">Guía paso a paso para Android y iPhone</a></p>
+</Section>
+
+<style>
+    .steps { display: grid; gap: var(--space-5); counter-reset: s; }
+    .step { display: grid; gap: var(--space-4); }
+    .art { height: 190px; border-radius: var(--radius-xl); background: var(--paper); border: 1px solid var(--line); display: grid; place-items: center; overflow: hidden; }
+    .txt { display: grid; gap: var(--space-2); }
+    .n { font-family: var(--font-display); font-weight: 700; font-size: var(--text-sm); width: 30px; height: 30px; display: grid; place-items: center; border-radius: var(--radius-full); background: var(--forest-800); color: var(--mint-400); }
+    .txt p { color: var(--ink-2); }
+    .menu-title { font-size: 11px; font-weight: 700; color: var(--ink-3); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 4px; }
+    .menu { position: relative; width: 190px; background: var(--white); border-radius: 14px; box-shadow: var(--shadow-md); padding: 12px; display: grid; gap: 2px; font-size: 13px; color: var(--ink-2); }
+    .menu > span { padding: 6px 8px; border-radius: 8px; }
+    .menu .hl { background: var(--mint-100); color: var(--forest-800); font-weight: 600; }
+    .sheet { position: absolute; right: -36px; bottom: -14px; background: var(--forest-900); color: var(--on-dark); border-radius: 12px; padding: 8px; display: grid; gap: 2px; font-size: 12px; box-shadow: var(--shadow-md); }
+    .sheet span { padding: 5px 8px; border-radius: 6px; }
+    .sheet span:first-child { background: rgb(0 214 126 / 0.18); color: var(--mint-400); font-weight: 600; }
+    .muted-opt { opacity: 0.6; }
+    .share { width: 220px; background: var(--white); border-radius: 16px; box-shadow: var(--shadow-md); padding: 14px; }
+    .apps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 6px; }
+    .app { display: grid; justify-items: center; gap: 6px; font-size: 10px; color: var(--ink-3); padding: 6px 0; border-radius: 10px; }
+    .app i { width: 34px; height: 34px; border-radius: 10px; background: var(--paper-2); }
+    .app.on { background: var(--mint-100); color: var(--forest-800); font-weight: 700; }
+    .app i.g { background: var(--forest-800); box-shadow: inset 0 0 0 9px var(--forest-800), inset 0 0 0 20px var(--mint-400); }
+    .result { display: flex; align-items: center; gap: 16px; background: var(--white); padding: 16px 18px; border-radius: 16px; box-shadow: var(--shadow-md); }
+    .mini-ring { width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; background: radial-gradient(closest-side, var(--white) 76%, transparent 78%), conic-gradient(var(--green-600) 281deg, var(--mint-100) 0); }
+    .mini-ring span { font-family: var(--font-display); font-weight: 700; font-size: 20px; }
+    .mini-lines { display: grid; gap: 8px; width: 110px; }
+    .mini-lines b { display: block; height: 9px; border-radius: 5px; width: var(--w); background: var(--green-500); }
+    .mini-lines b.r { background: var(--signal-red); }
+    .help-link { margin-top: var(--space-6); }
+    .help-link a { color: var(--green-700); font-weight: 600; text-underline-offset: 3px; }
+    @media (min-width: 860px) { .steps { grid-template-columns: repeat(3, 1fr); } }
+</style>

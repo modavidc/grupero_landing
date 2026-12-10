@@ -1,0 +1,158 @@
+---
+import Section from '../ui/Section.astro';
+import Icon from '../ui/Icon.astro';
+import { questions } from '../../content/home';
+
+// Mapa de calor ilustrativo: 7 días × 8 franjas horarias, valores 0-5.
+const days = ['L', 'M', 'X', 'J', 'V', 'S', 'D'];
+const heat = [
+    [0, 1, 1, 2, 1, 2, 3, 1],
+    [0, 1, 2, 2, 2, 3, 5, 2],
+    [0, 0, 1, 2, 1, 2, 3, 1],
+    [0, 1, 1, 3, 2, 3, 4, 2],
+    [0, 1, 1, 2, 2, 3, 4, 3],
+    [1, 2, 3, 2, 2, 3, 3, 2],
+    [1, 2, 2, 1, 1, 2, 2, 1],
+];
+const members = [
+    { n: 'Carla', s: 'green', d: 'hoy' },
+    { n: 'Pedro', s: 'amber', d: 'hace 9 días' },
+    { n: 'Juan', s: 'red', d: 'hace 21 días' },
+    { n: 'Lucía', s: 'red', d: 'hace 34 días' },
+];
+---
+<Section id="que-te-dice" eyebrow={questions.eyebrow} title={questions.title} lead={questions.lead}>
+    <div class="rows">
+        {questions.items.map((item, i) => (
+            <article class:list={['row', i % 2 === 1 && 'flip']} id={`pregunta-${item.id}`} data-reveal>
+                <div class="text">
+                    <h3 class="q">{item.q}</h3>
+                    <p class="verdict"><span class="quote-mark" aria-hidden="true">“</span>{item.verdict}</p>
+                    <p class="body">{item.body}</p>
+                    <ul class="points" role="list">
+                        {item.points.map((p) => <li><Icon name="check" size={16} />{p}</li>)}
+                    </ul>
+                </div>
+
+                <div class="widget" aria-hidden="true">
+                    {item.id === 'participa' && (
+                        <div class="w-card">
+                            <p class="w-title">Ranking de participación</p>
+                            <ol class="w-rank">
+                                <li><span class="pos">1</span><span class="nm">Ana</span><b style="--w:100%"></b><em>612</em></li>
+                                <li><span class="pos">2</span><span class="nm">Diego</span><b style="--w:77%"></b><em>474</em></li>
+                                <li><span class="pos">3</span><span class="nm">Rosa</span><b style="--w:59%"></b><em>361</em></li>
+                                <li><span class="pos">4</span><span class="nm">Mateo</span><b style="--w:38%"></b><em>233</em></li>
+                            </ol>
+                            <div class="w-split">
+                                <div><p class="w-k">Inicia conversaciones</p><p class="w-v">Ana · 41 %</p></div>
+                                <div><p class="w-k">Responde más rápido</p><p class="w-v">Diego · 6 min</p></div>
+                            </div>
+                        </div>
+                    )}
+                    {item.id === 'apagando' && (
+                        <div class="w-card">
+                            <p class="w-title">Semáforo de miembros</p>
+                            <ul class="w-members" role="list">
+                                {members.map((m) => (
+                                    <li><i class={`dot dot--${m.s}`}></i><span class="nm">{m.n}</span><span class="w-d">Último mensaje {m.d}</span></li>
+                                ))}
+                            </ul>
+                            <div class="w-alert"><Icon name="user-x" size={16} /> 11 personas en la lista de inactivos</div>
+                        </div>
+                    )}
+                    {item.id === 'viene' && (
+                        <div class="w-stack">
+                            <div class="w-card w-event">
+                                <span class="w-date"><b>SÁB</b>14</span>
+                                <div><p class="w-v">Pichanga en la cancha 3</p><p class="w-k">8:00 p. m. · detectado en el chat</p></div>
+                            </div>
+                            <div class="w-card w-event">
+                                <span class="w-date"><b>MIÉ</b>18</span>
+                                <div><p class="w-v">Reunión de cuota</p><p class="w-k">7:30 p. m. · detectado en el chat</p></div>
+                            </div>
+                            <div class="w-card w-faq">
+                                <p class="w-k">Pregunta que se repite</p>
+                                <p class="w-v">“¿Cuál es la dirección de la cancha?”</p>
+                                <span class="badge badge--amber">5 veces este mes</span>
+                            </div>
+                        </div>
+                    )}
+                    {item.id === 'sano' && (
+                        <div class="w-card">
+                            <div class="w-health">
+                                <div class="w-ring"><span>78</span><small>de 100</small></div>
+                                <div class="w-trend">
+                                    <p class="w-k">Tendencia</p><p class="w-v">Estable</p>
+                                    <p class="w-k">Tono</p><p class="w-v">Mayormente positivo</p>
+                                </div>
+                            </div>
+                            <p class="w-title">Actividad por hora y día</p>
+                            <div class="w-heat">
+                                {heat.map((row, d) => (
+                                    <>
+                                        <span class="w-day">{days[d]}</span>
+                                        {row.map((v) => <i style={`background: var(--heat-${v})`}></i>)}
+                                    </>
+                                ))}
+                            </div>
+                        </div>
+                    )}
+                </div>
+            </article>
+        ))}
+    </div>
+    <p class="more"><a href="/features" class="btn btn--ghost">Ver todo lo que calcula <Icon name="arrow-right" class="arrow" /></a></p>
+</Section>
+
+<style>
+    .rows { display: grid; gap: var(--space-8); }
+    .row { display: grid; gap: var(--space-6); align-items: center; }
+    .text { display: grid; gap: var(--space-4); align-content: start; }
+    .q { font-size: var(--text-sm); font-family: var(--font-body); font-weight: 600; color: var(--green-700); letter-spacing: 0; }
+    .verdict { position: relative; font-family: var(--font-display); font-weight: 700; font-size: var(--text-3xl); line-height: 1.1; letter-spacing: -0.03em; color: var(--ink); text-wrap: balance; }
+    .quote-mark { color: var(--green-600); margin-right: 2px; }
+    .body { color: var(--ink-2); max-width: 52ch; }
+    .points { display: grid; gap: var(--space-2); }
+    .points li { display: flex; align-items: center; gap: var(--space-2); font-weight: 500; color: var(--ink); font-size: var(--text-sm); }
+    .points :global(svg) { color: var(--green-600); flex: none; }
+
+    .widget { border-radius: var(--radius-2xl); background: var(--paper-2); padding: clamp(20px, 4vw, 40px); display: grid; place-items: center; min-height: 300px; }
+    .w-card { background: var(--white); border-radius: var(--radius-lg); padding: 18px; box-shadow: var(--shadow-md); width: 100%; max-width: 400px; }
+    .w-title { font-size: 12px; font-weight: 600; color: var(--ink-3); margin-bottom: 12px; }
+    .w-k { font-size: 11.5px; color: var(--ink-3); }
+    .w-v { font-size: 14px; font-weight: 700; color: var(--ink); line-height: 1.3; }
+    .w-rank { list-style: none; padding: 0; display: grid; gap: 10px; }
+    .w-rank li { display: grid; grid-template-columns: 22px 56px 1fr 34px; gap: 8px; align-items: center; font-size: 13px; }
+    .pos { width: 22px; height: 22px; display: grid; place-items: center; border-radius: 50%; background: var(--paper-2); font-size: 11px; font-weight: 700; color: var(--ink-2); }
+    .w-rank li:first-child .pos { background: var(--mint-100); color: var(--forest-800); }
+    .nm { font-weight: 600; color: var(--ink); }
+    .w-rank b { height: 8px; border-radius: 4px; width: var(--w); background: linear-gradient(90deg, var(--green-600), var(--green-500)); }
+    .w-rank em { font-style: normal; text-align: right; color: var(--ink-3); font-variant-numeric: tabular-nums; font-size: 12px; }
+    .w-split { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); }
+    .w-members { display: grid; gap: 4px; }
+    .w-members li { display: flex; align-items: center; gap: 10px; padding: 9px 4px; border-bottom: 1px solid var(--line); font-size: 13px; }
+    .w-members li:last-child { border-bottom: 0; }
+    .w-d { margin-left: auto; color: var(--ink-3); font-size: 12px; }
+    .w-alert { display: flex; align-items: center; gap: 8px; margin-top: 12px; padding: 10px 12px; border-radius: 10px; background: var(--red-100); color: var(--signal-red-ink); font-size: 12.5px; font-weight: 600; }
+    .w-stack { display: grid; gap: 12px; width: 100%; max-width: 400px; }
+    .w-event { display: flex; align-items: center; gap: 14px; padding: 14px; }
+    .w-date { display: grid; place-items: center; width: 48px; height: 52px; border-radius: 12px; background: var(--forest-800); color: var(--white); font-family: var(--font-display); font-size: 20px; font-weight: 700; line-height: 1; padding-top: 4px; flex: none; }
+    .w-date b { font-size: 10px; font-family: var(--font-body); letter-spacing: 0.06em; color: var(--mint-400); }
+    .w-faq { display: grid; gap: 6px; justify-items: start; }
+    .w-health { display: flex; gap: 18px; align-items: center; margin-bottom: 18px; }
+    .w-ring { width: 92px; height: 92px; flex: none; border-radius: 50%; display: grid; place-content: center; text-align: center; background: radial-gradient(closest-side, var(--white) 78%, transparent 80%), conic-gradient(var(--green-600) 281deg, var(--mint-100) 0); }
+    .w-ring span { font-family: var(--font-display); font-size: 30px; font-weight: 700; line-height: 1; color: var(--ink); }
+    .w-ring small { font-size: 10.5px; color: var(--ink-3); }
+    .w-trend { display: grid; gap: 1px; }
+    .w-trend .w-v { margin-bottom: 6px; }
+    .w-heat { display: grid; grid-template-columns: 16px repeat(8, 1fr); gap: 4px; }
+    .w-heat i { aspect-ratio: 1; border-radius: 4px; }
+    .w-day { font-size: 10px; color: var(--ink-3); display: grid; place-items: center; }
+    .more { margin-top: var(--space-8); text-align: center; }
+
+    @media (min-width: 900px) {
+        .row { grid-template-columns: 1fr 1fr; gap: var(--space-8); }
+        .row.flip .text { order: 2; }
+    }
+</style>

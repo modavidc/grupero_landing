@@ -1,0 +1,104 @@
+---
+import Button from '../ui/Button.astro';
+import Icon from '../ui/Icon.astro';
+import PhoneMock from './PhoneMock.astro';
+import { hero } from '../../content/home';
+import { BETA_SIGNUP_URL, BETA_SEATS } from '../../config';
+---
+<section class="hero" aria-labelledby="hero-title">
+    <div class="glow" aria-hidden="true"></div>
+    <div class="container grid">
+        <div class="copy">
+            <a class="beta-pill" href={BETA_SIGNUP_URL} target="_blank" rel="noopener">
+                <span class="live" aria-hidden="true"></span>
+                Beta cerrada: buscamos {BETA_SEATS} admins
+                <Icon name="arrow-right" size={14} />
+            </a>
+            <p class="eyebrow">{hero.eyebrow}</p>
+            <h1 id="hero-title">
+                {hero.titleLead} <span class="mark">{hero.titleMark}</span>
+            </h1>
+            <p class="lead">{hero.lead}</p>
+            <div class="ctas">
+                <Button href={BETA_SIGNUP_URL} size="lg" arrow external>{hero.cta}</Button>
+                <Button href="#como-funciona" size="lg" variant="ghost">{hero.secondary}</Button>
+            </div>
+            <ul class="trust" role="list">
+                {hero.trust.map((t) => <li><Icon name="check" size={16} />{t}</li>)}
+            </ul>
+        </div>
+
+        <div class="visual">
+            <div class="chip chip-event" aria-hidden="true">
+                <span class="chip-icon"><Icon name="message" size={16} /></span>
+                <span><b>Pregunta repetida</b><br />“¿Dónde es la cancha?” ×5</span>
+            </div>
+            <PhoneMock />
+            <div class="chip chip-fill" aria-hidden="true">
+                <span class="chip-icon"><Icon name="ball" size={16} /></span>
+                <span><b>Lista llena</b><br />en 2 h 14 min</span>
+            </div>
+            <p class="illustration-note">Ilustración con datos ficticios</p>
+        </div>
+    </div>
+</section>
+
+<style>
+    .hero { position: relative; overflow: hidden; padding-block: clamp(32px, 5vw, 72px) clamp(56px, 7vw, 112px); }
+    .glow {
+        position: absolute; inset: -20% -10% auto auto; width: 70vw; max-width: 900px; aspect-ratio: 1;
+        background: radial-gradient(closest-side, var(--mint-100), transparent 70%);
+        pointer-events: none;
+    }
+    .grid { position: relative; display: grid; gap: var(--space-8); align-items: center; }
+    .copy { display: grid; gap: var(--space-5); justify-items: start; }
+    .beta-pill {
+        display: inline-flex; align-items: center; gap: 8px;
+        padding: 6px 14px 6px 10px; border-radius: var(--radius-full);
+        background: var(--white); border: 1px solid var(--line);
+        font-size: var(--text-sm); font-weight: 600; color: var(--ink); text-decoration: none;
+        box-shadow: var(--shadow-sm); transition: border-color var(--dur) var(--ease);
+    }
+    .beta-pill:hover { border-color: var(--green-600); }
+    .live { width: 8px; height: 8px; border-radius: 50%; background: var(--green-600); box-shadow: 0 0 0 0 rgb(18 140 62 / 0.5); animation: pulse 2.4s infinite; }
+    @keyframes pulse { 70% { box-shadow: 0 0 0 8px rgb(18 140 62 / 0); } 100% { box-shadow: 0 0 0 0 rgb(18 140 62 / 0); } }
+    h1 { font-size: var(--text-hero); line-height: 0.98; letter-spacing: -0.04em; max-width: 12ch; }
+    .mark {
+        background-image: linear-gradient(transparent 62%, var(--mint-200) 62%, var(--mint-200) 92%, transparent 92%);
+        background-repeat: no-repeat; background-size: 100% 100%;
+        animation: mark-in 900ms var(--ease) 300ms both;
+        -webkit-box-decoration-break: clone; box-decoration-break: clone;
+    }
+    @keyframes mark-in { from { background-size: 0% 100%; } }
+    .lead { font-size: clamp(1.05rem, 1rem + 0.3vw, 1.2rem); max-width: 54ch; }
+    .ctas { display: flex; flex-wrap: wrap; gap: var(--space-3); width: 100%; }
+    .trust { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); font-size: var(--text-sm); color: var(--ink-2); }
+    .trust li { display: inline-flex; align-items: center; gap: 6px; }
+    .trust :global(svg) { color: var(--green-600); }
+
+    .visual { position: relative; display: grid; justify-items: center; }
+    .chip {
+        position: absolute; z-index: 2; display: flex; align-items: center; gap: 10px;
+        padding: 10px 14px 10px 10px; border-radius: var(--radius-lg);
+        background: var(--white); box-shadow: var(--shadow-md); border: 1px solid var(--line);
+        font-size: 12.5px; line-height: 1.35; color: var(--ink-2);
+        animation: float 6s ease-in-out infinite;
+    }
+    .chip b { color: var(--ink); font-weight: 700; }
+    .chip-icon { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 10px; background: var(--mint-100); color: var(--green-700); }
+    .chip-event { top: 14%; left: -2%; }
+    .chip-fill { bottom: 16%; right: -2%; animation-delay: -3s; }
+    @keyframes float { 50% { transform: translateY(-8px); } }
+
+    @media (max-width: 599px) {
+        .ctas :global(.btn) { flex: 1 1 100%; }
+        .chip { font-size: 11.5px; padding: 8px 12px 8px 8px; }
+        .chip-event { display: none; }
+        .chip-fill { right: 0; bottom: 12%; }
+    }
+    @media (min-width: 960px) {
+        .grid { grid-template-columns: 1.15fr 0.85fr; gap: var(--space-7); }
+        .chip-event { left: -18%; }
+        .chip-fill { right: -10%; }
+    }
+</style>

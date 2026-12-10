@@ -1,0 +1,35 @@
+---
+import Icon from './ui/Icon.astro';
+import type { Faq } from '../content/faq';
+interface Props { items: Faq[] }
+const { items } = Astro.props;
+const jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: items.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
+---
+<div class="faq">
+    {items.map((f) => (
+        <details>
+            <summary><span>{f.q}</span><Icon name="chevron-down" size={20} /></summary>
+            <p>{f.a}</p>
+        </details>
+    ))}
+</div>
+<script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+
+<style>
+    .faq { border-top: 1px solid var(--line); }
+    details { border-bottom: 1px solid var(--line); }
+    summary {
+        display: flex; justify-content: space-between; align-items: center; gap: var(--space-4);
+        padding: var(--space-5) 0; cursor: pointer; list-style: none;
+        font-weight: 600; font-size: var(--text-lg); color: var(--ink); line-height: 1.35;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary :global(svg) { flex: none; color: var(--ink-3); transition: transform var(--dur) var(--ease); }
+    details[open] summary :global(svg) { transform: rotate(180deg); color: var(--green-700); }
+    summary:hover { color: var(--green-700); }
+    details p { padding: 0 var(--space-7) var(--space-5) 0; color: var(--ink-2); max-width: 68ch; }
+</style>
