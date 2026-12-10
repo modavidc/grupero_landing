@@ -1,7 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import PageHero from '../components/PageHero.astro';
-import Icon from '../components/ui/Icon.astro';
 import { CONTACT_EMAIL, mailto } from '../config';
 
 const reasons = [
@@ -11,12 +10,11 @@ const reasons = [
 ] as const;
 ---
 <Layout title="Contacto" description="Escríbele al equipo de Amiva para resolver una duda, reportar un problema o proponer una idea.">
-    <PageHero eyebrow="Contacto" title="Escríbenos." lead="¿Una duda, un problema o una idea? Un correo y listo, sin formularios ni datos de más." />
+    <PageHero title="Escríbenos." lead="¿Una duda, un problema o una idea? Un correo y listo, sin formularios ni datos de más." />
     <section class="container body" aria-label="Motivos de contacto">
         <ul class="grid" role="list">
             {reasons.map((r) => (
                 <li class="card item">
-                    <span class="icon"><Icon name={r.icon} size={22} /></span>
                     <h2>{r.title}</h2>
                     <p>{r.body}</p>
                     <a class="btn btn--ghost btn--sm" href={mailto(r.subject)}>{r.cta}</a>
@@ -32,7 +30,6 @@ const reasons = [
     .body { padding-block: var(--space-7) var(--section-y); }
     .grid { display: grid; gap: var(--space-4); }
     .item { display: grid; gap: var(--space-3); align-content: start; justify-items: start; padding: var(--space-6); }
-    .icon { display: grid; place-items: center; width: 46px; height: 46px; border-radius: var(--radius-md); background: var(--mint-100); color: var(--green-700); }
     .item h2 { font-size: var(--text-xl); }
     .item p { color: var(--ink-2); flex: 1; }
     .item .btn { margin-top: var(--space-2); }

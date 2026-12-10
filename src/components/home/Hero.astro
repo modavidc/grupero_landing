@@ -1,7 +1,8 @@
 ---
 import Button from '../ui/Button.astro';
 import Icon from '../ui/Icon.astro';
-import PhoneMock from './PhoneMock.astro';
+import IPhone from '../device/IPhone.astro';
+import GroupScreen from '../app/GroupScreen.astro';
 import { hero } from '../../content/home';
 import StoreBadges from '../ui/StoreBadges.astro';
 ---
@@ -9,12 +10,6 @@ import StoreBadges from '../ui/StoreBadges.astro';
     <div class="glow" aria-hidden="true"></div>
     <div class="container grid">
         <div class="copy">
-            <a class="beta-pill" href="#descargar">
-                <span class="live" aria-hidden="true"></span>
-                {hero.pill}
-                <Icon name="arrow-right" size={14} />
-            </a>
-            <p class="eyebrow">{hero.eyebrow}</p>
             <h1 id="hero-title">
                 {hero.titleLead} <span class="mark">{hero.titleMark}</span>
             </h1>
@@ -26,15 +21,7 @@ import StoreBadges from '../ui/StoreBadges.astro';
         </div>
 
         <div class="visual">
-            <div class="chip chip-event" aria-hidden="true">
-                <span class="chip-icon"><Icon name="message" size={16} /></span>
-                <span><b>Pregunta repetida</b><br />“¿A qué hora es la reunión?” ×5</span>
-            </div>
-            <PhoneMock />
-            <div class="chip chip-fill" aria-hidden="true">
-                <span class="chip-icon"><Icon name="calendar" size={16} /></span>
-                <span><b>Reunión del jueves</b><br />18 confirmaron</span>
-            </div>
+            <IPhone width={320} class="hero-phone" label="Ilustración de Amiva en un iPhone: el grupo Padres 3.º B con salud 78 de 100, semáforo con 31 activos, 14 en riesgo y 11 inactivos, y alertas de silencio de Juan, Lucía y Pedro."><GroupScreen /></IPhone>
             <p class="illustration-note">Ilustración con datos ficticios</p>
         </div>
     </div>
@@ -49,18 +36,7 @@ import StoreBadges from '../ui/StoreBadges.astro';
     }
     .grid { position: relative; display: grid; gap: var(--space-8); align-items: center; }
     .copy { display: grid; gap: var(--space-5); justify-items: start; }
-    .beta-pill {
-        display: inline-flex; align-items: center; gap: 8px;
-        padding: 6px 14px 6px 10px; border-radius: var(--radius-full);
-        background: var(--white); border: 1px solid var(--line);
-        font-size: var(--text-sm); font-weight: 600; color: var(--ink); text-decoration: none;
-        box-shadow: var(--shadow-sm); transition: border-color var(--dur) var(--ease);
-    }
-    .beta-pill:hover { border-color: var(--green-600); }
     .copy :global(.ctas) { margin-top: var(--space-2); }
-    .live { position: relative; width: 8px; height: 8px; border-radius: 50%; background: var(--green-600); }
-    .live::after { content: ''; position: absolute; inset: 0; border-radius: 50%; background: var(--green-600); animation: pulse 2.4s var(--ease) infinite; }
-    @keyframes pulse { from { transform: scale(1); opacity: 0.5; } 70%, to { transform: scale(3); opacity: 0; } }
     h1 { font-size: var(--text-hero); line-height: 1; letter-spacing: -0.035em; max-width: 13ch; }
     .mark { position: relative; white-space: nowrap; z-index: 0; }
     .mark::after {
@@ -76,33 +52,12 @@ import StoreBadges from '../ui/StoreBadges.astro';
     .trust :global(svg) { color: var(--green-600); }
 
     .visual { position: relative; display: grid; justify-items: center; }
-    .chip {
-        position: absolute; z-index: 2; display: flex; align-items: center; gap: 10px;
-        padding: 10px 14px 10px 10px; border-radius: var(--radius-lg);
-        background: var(--white); box-shadow: var(--shadow-md); border: 1px solid var(--line);
-        font-size: 12.5px; line-height: 1.35; color: var(--ink-2);
-        animation: float 6s ease-in-out infinite;
-    }
-    .chip b { color: var(--ink); font-weight: 700; }
-    .chip-icon { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 10px; background: var(--mint-100); color: var(--green-700); }
-    .chip-event { top: 14%; left: -2%; }
-    .chip-fill { bottom: 16%; right: -2%; animation-delay: -3s; }
-    /* translate (no transform) para que conviva con la animación de entrada. */
-    @keyframes float { 50% { translate: 0 -8px; } }
 
     @media (max-width: 599px) {
         .ctas :global(.btn) { flex: 1 1 100%; }
-        .chip { font-size: 11.5px; padding: 8px 12px 8px 8px; }
-        .chip-event { display: none; }
-        .chip-fill { right: 0; bottom: 12%; }
     }
     @media (min-width: 960px) {
         .grid { grid-template-columns: 1.15fr 0.85fr; gap: var(--space-7); }
-        .chip-event { left: -18%; }
-        .chip-fill { right: -10%; }
     }
-    /* Con la columna del celular angosta, el chip subía sobre el anillo de salud: lo llevamos a la barra de estado. */
-    @media (min-width: 960px) and (max-width: 1279px) {
-        .chip-event { top: 2%; }
-    }
+    @media (max-width: 380px) { .visual :global(.iphone) { --w: 272 !important; } }
 </style>

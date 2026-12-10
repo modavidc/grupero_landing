@@ -3,7 +3,7 @@ import Section from '../ui/Section.astro';
 import FaqList from '../FaqList.astro';
 import { faqs } from '../../content/faq';
 ---
-<Section id="faq" eyebrow="Preguntas frecuentes" title="Lo que los admins preguntan antes de probar." narrow>
+<Section id="faq" title="Lo que los admins preguntan antes de probar." narrow>
     <FaqList items={faqs.filter((f) => f.home)} />
     <p class="more">¿Tienes otra duda? Revisa <a href="/faq">todas las preguntas</a> o el <a href="/ayuda">centro de ayuda</a>.</p>
 </Section>

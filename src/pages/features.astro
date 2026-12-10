@@ -7,7 +7,7 @@ import { featureGroups } from '../content/features';
 const total = featureGroups.reduce((n, g) => n + g.items.length, 0);
 ---
 <Layout title="Todo lo que calcula Amiva" description="La lista completa de lo que Amiva calcula sobre tu grupo de WhatsApp: participación, salud, actividad, eventos, grupos deportivos y más. Todo en tu teléfono.">
-    <PageHero eyebrow="Funciones" title="Todo lo que calcula, en un solo lugar." lead={`${total} cosas que Amiva saca de la exportación de tu grupo. Todas se calculan en tu teléfono, sin conexión.`}>
+    <PageHero title="Todo lo que calcula, en un solo lugar." lead={`${total} cosas que Amiva saca de la exportación de tu grupo. Todas se calculan en tu teléfono, sin conexión.`}>
         <nav class="jump" aria-label="Ir a una categoría">
             {featureGroups.map((g) => <a href={`#${g.id}`}>{g.title}</a>)}
         </nav>
@@ -16,7 +16,6 @@ const total = featureGroups.reduce((n, g) => n + g.items.length, 0);
         {featureGroups.map((g) => (
             <section id={g.id} class="group" aria-labelledby={`${g.id}-t`} data-reveal>
                 <header>
-                    <span class="icon"><Icon name={g.icon} size={22} /></span>
                     <h2 id={`${g.id}-t`}>{g.title}</h2>
                     <p>{g.lead}</p>
                 </header>
@@ -39,14 +38,13 @@ const total = featureGroups.reduce((n, g) => n + g.items.length, 0);
     .groups { display: grid; gap: var(--space-5); padding-block: var(--space-7) var(--space-8); }
     .group { display: grid; gap: var(--space-5); padding: clamp(20px, 4vw, 40px); background: var(--white); border: 1px solid var(--line); border-radius: var(--radius-2xl); scroll-margin-top: 90px; }
     .group header { display: grid; gap: var(--space-2); align-content: start; }
-    .icon { display: grid; place-items: center; width: 46px; height: 46px; border-radius: var(--radius-md); background: var(--forest-800); color: var(--mint-400); margin-bottom: var(--space-2); }
     .group header p { color: var(--ink-3); }
     .group ul { display: grid; gap: var(--space-4) var(--space-6); }
     .group li { display: flex; gap: var(--space-3); }
     .group li :global(.ok) { flex: none; color: var(--green-600); margin-top: 3px; }
     .group h3 { font-family: var(--font-body); font-size: var(--text-base); font-weight: 600; letter-spacing: 0; }
     .group li p { font-size: var(--text-sm); color: var(--ink-2); }
-    .note { color: var(--ink-2); text-align: center; margin-top: var(--space-5); }
+    .note { color: var(--ink-2); margin-top: var(--space-5); }
     .note a { color: var(--green-700); font-weight: 600; }
     @media (min-width: 760px) { .group ul { grid-template-columns: 1fr 1fr; } }
     @media (min-width: 1000px) { .group { grid-template-columns: 280px 1fr; } }

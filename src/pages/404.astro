@@ -6,7 +6,7 @@ import Button from '../components/ui/Button.astro';
     <section class="nf container">
         <div class="bubble" aria-hidden="true">
             <p class="who">Amiva</p>
-            <p>Esta página salió del grupo 👋</p>
+            <p>Esta página salió del grupo.</p>
             <span class="time">404</span>
         </div>
         <h1>Esta página no está en el grupo.</h1>
@@ -18,7 +18,7 @@ import Button from '../components/ui/Button.astro';
     </section>
 </Layout>
 <style>
-    .nf { display: grid; justify-items: center; text-align: center; gap: var(--space-5); padding-block: clamp(64px, 12vw, 160px); }
+    .nf { display: grid; justify-items: start; text-align: left; gap: var(--space-5); padding-block: clamp(64px, 12vw, 160px); }
     .bubble { position: relative; background: var(--white); border-radius: 4px 18px 18px 18px; padding: 10px 16px 24px; box-shadow: var(--shadow-md); text-align: left; min-width: 240px; }
     .who { font-size: 13px; font-weight: 700; color: var(--green-700); }
     .time { position: absolute; right: 12px; bottom: 6px; font-size: 11px; color: var(--ink-3); font-family: var(--font-mono); }

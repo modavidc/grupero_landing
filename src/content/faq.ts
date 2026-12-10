@@ -2,6 +2,7 @@
 export interface Faq { q: string; a: string; home?: boolean }
 
 export const faqs: Faq[] = [
+    { home: true, q: '¿Cómo analizo un grupo?', a: 'En WhatsApp, abre el grupo, toca su nombre y elige Exportar chat → Sin archivos. En el menú de compartir elige Amiva. En segundos ves el análisis. No hace falta agregar nada al grupo ni pedirle nada a los miembros.' },
     { home: true, q: '¿Me pueden banear de WhatsApp por usar Amiva?', a: 'No hay razón para eso. Amiva no se conecta a WhatsApp, no usa tu cuenta ni entra al grupo. Solo lee el archivo que tú exportas con la función oficial "Exportar chat".' },
     { home: true, q: '¿Los miembros del grupo se enteran?', a: 'No. Exportar un chat no avisa a nadie y Amiva no manda mensajes. Pero recuerda que el chat también es de ellos: usa lo que veas para cuidar el grupo, no para exponer a nadie.' },
     { home: true, q: '¿Mis mensajes se suben a algún servidor?', a: 'No. El análisis se hace en tu teléfono y no hay servidores de Amiva que lo reciban. Lo puedes comprobar usándola en modo avión: funciona igual. En Android, además, la app no pide el permiso de internet.' },

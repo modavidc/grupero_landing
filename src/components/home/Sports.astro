@@ -4,12 +4,12 @@ import Icon from '../ui/Icon.astro';
 import { sports } from '../../content/home';
 const list = ['Ana', 'Diego', 'Rosa', 'Mateo', 'Carla', 'Pedro', 'Luis', 'Sofi', 'Tomás', 'Gabo', 'Vale', 'Nico'];
 ---
-<Section id="deportes" tone="dark" eyebrow={sports.eyebrow} title={sports.title} lead={sports.lead}>
+<Section id="deportes" tone="dark" title={sports.title} lead={sports.lead}>
     <div class="grid">
         <div class="chat" aria-hidden="true" data-reveal>
             <div class="bubble">
                 <p class="who">Diego</p>
-                <p><b>Pichanga sábado 8 p. m. ⚽ Cancha 3</b></p>
+                <p><b>Pichanga sábado 8 p. m., cancha 3</b></p>
                 <ol>
                     {list.map((n, i) => <li style={`--i:${i}`}>{n}</li>)}
                     <li class="empty" style="--i:12"></li>
