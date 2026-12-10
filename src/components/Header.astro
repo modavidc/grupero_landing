@@ -62,13 +62,18 @@ const links = [
 </script>
 
 <style>
+    /* El blur va en un pseudo-elemento: backdrop-filter en el header crearía un containing block
+       y el menú móvil (position: fixed) quedaría recortado a la altura del header. */
     .site-header {
         position: sticky; top: 0; z-index: 50;
-        background: rgb(247 248 243 / 0.82);
+        border-bottom: 1px solid transparent;
+        transition: border-color var(--dur) var(--ease);
+    }
+    .site-header::before {
+        content: ''; position: absolute; inset: 0; z-index: -1;
+        background: rgb(247 248 243 / 0.85);
         backdrop-filter: saturate(1.4) blur(14px);
         -webkit-backdrop-filter: saturate(1.4) blur(14px);
-        border-bottom: 1px solid transparent;
-        transition: border-color var(--dur) var(--ease), background var(--dur) var(--ease);
     }
     .site-header.is-stuck { border-bottom-color: var(--line); }
     .bar { display: flex; align-items: center; justify-content: space-between; gap: var(--space-5); height: 68px; }
