@@ -1,0 +1,27 @@
+---
+name: grupero-copy
+description: Escribe o revisa copy de la landing de Grupero con su voz y sus reglas (veredictos en vez de listas, sin claims inventados, sin IA ni precios). Usar al escribir una sección, un título, una FAQ o una página de ayuda, y cuando piden "revisa el copy", "mejora este texto" o "¿esto suena a Grupero?".
+---
+
+# Copy de Grupero
+
+Antes de escribir, lee `.agents/product-marketing.md` completo. Ahí están el público, las objeciones, la voz y la tabla de lo que se puede afirmar.
+
+## Reglas
+
+1. **Veredicto antes que feature.** Muestra lo que el admin va a leer en la app: "Juan no escribe hace 21 días", no "Alertas de inactividad avanzadas".
+2. **Solo lo que la app hace hoy.** Si la afirmación no está en la tabla de `product-marketing.md`, no va. Ante la duda, corre `sync-from-app`.
+3. **Nada inventado:** ni cifras de uso, ni ratings, ni testimonios, ni "miles de admins". Los números de los ejemplos son ilustrativos y van en un mockup con la nota "Ilustración con datos ficticios".
+4. **Privacidad con la frase exacta:** "tus mensajes nunca salen de tu teléfono". Nada de "100% offline" ni "cifrado militar".
+5. **Español neutro latinoamericano, tuteo.** Cercano y directo. Sin signos de exclamación, sin guiones largos, sin emojis en el texto.
+6. **Títulos de sección como oraciones con punto.** Botones y etiquetas sin punto. Un CTA principal: "Quiero ser tester".
+7. **Fuera:** potencia, revoluciona, inteligente, desbloquea, solución, experiencia, todo en uno, sin esfuerzo, "no es X, es Y", tríadas de adjetivos, cierres de una línea efectistas.
+
+## Dónde va el copy
+
+- Home: `src/content/home.ts`. FAQ: `src/content/faq.ts`. No metas texto largo directo en los componentes.
+- Enlaces de beta y contacto: siempre desde `src/config.ts`.
+
+## Revisión
+
+Cuando te pidan revisar, devuelve una tabla: texto actual → problema (qué regla rompe) → propuesta. Después corre `npm run check:claims`. Si el usuario tiene disponible el skill `modavizer`, sugiérelo para la pasada final de estilo.
