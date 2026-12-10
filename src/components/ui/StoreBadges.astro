@@ -1,0 +1,44 @@
+---
+// Botones de descarga para App Store y Google Play.
+// Los colores de los logos son los de cada marca (excepción a la regla de tokens).
+// Antes de publicar conviene reemplazarlos por los badges oficiales de Apple y Google.
+import { APP_STORE_URL, PLAY_STORE_URL } from '../../config';
+interface Props { tone?: 'dark' | 'light'; size?: 'md' | 'lg'; class?: string }
+const { tone = 'dark', size = 'lg', class: className } = Astro.props;
+---
+<div class:list={['stores', `stores--${tone}`, `stores--${size}`, className]}>
+    <a class="store" href={APP_STORE_URL} target="_blank" rel="noopener" aria-label="Descargar Amiva en la App Store">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.37 1.43c0 1.14-.5 2.27-1.18 3.08-.74.9-1.99 1.57-2.99 1.57-.12 0-.23-.02-.3-.03-.01-.06-.04-.22-.04-.39 0-1.15.57-2.27 1.2-2.98.81-.94 2.15-1.64 3.25-1.68.03.13.06.28.06.43Zm4.56 15.71c-.03.07-.46 1.58-1.52 3.12-.94 1.34-1.94 2.71-3.43 2.71-1.52 0-1.9-.88-3.63-.88-1.7 0-2.3.91-3.67.91-1.38 0-2.33-1.26-3.43-2.8C3.96 18.38 2.93 15.57 2.93 12.92c0-4.28 2.8-6.55 5.55-6.55 1.45 0 2.67.95 3.6.95.86 0 2.22-1.01 3.9-1.01.61 0 2.89.06 4.37 2.19-.13.09-2.38 1.37-2.38 4.19 0 3.26 2.85 4.42 2.96 4.45Z"/></svg>
+        <span><small>Descárgala en la</small>App Store</span>
+    </a>
+    <a class="store" href={PLAY_STORE_URL} target="_blank" rel="noopener" aria-label="Descargar Amiva en Google Play">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#00D7FE" d="M3.6 1.8 13.4 11.6 3.6 21.4c-.4-.2-.6-.6-.6-1.1V2.9c0-.5.2-.9.6-1.1Z"/>
+            <path fill="#FFCE00" d="m16.7 8.3-3.3 3.3 3.3 3.3 3.8-2.1c1-.6 1-1.9 0-2.4Z"/>
+            <path fill="#FF3A44" d="M13.4 11.6 3.6 21.4c.4.2.9.2 1.4-.1l11.7-6.4Z"/>
+            <path fill="#00F076" d="M3.6 1.8c.4-.2.9-.2 1.4.1l11.7 6.4-3.3 3.3Z"/>
+        </svg>
+        <span><small>Disponible en</small>Google Play</span>
+    </a>
+</div>
+
+<style>
+    .stores { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+    .store {
+        display: inline-flex; align-items: center; gap: 10px; text-decoration: none;
+        padding: 9px 18px 9px 14px; border-radius: 14px; line-height: 1.05;
+        transition: transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease), background-color var(--dur) var(--ease);
+    }
+    .store:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+    .store:focus-visible { outline: 3px solid var(--mint-400); outline-offset: 3px; }
+    .store svg { width: 26px; height: 26px; flex: none; }
+    .store span { display: grid; font-family: var(--font-display); font-weight: 700; font-size: 1.15rem; letter-spacing: -0.01em; }
+    .store small { font-family: var(--font-body); font-weight: 500; font-size: 0.68rem; letter-spacing: 0.01em; opacity: 0.85; }
+    .stores--lg .store { padding: 11px 22px 11px 16px; }
+    .stores--lg .store svg { width: 30px; height: 30px; }
+    .stores--lg .store span { font-size: 1.3rem; }
+    .stores--dark .store { background: var(--ink); color: var(--white); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.12); }
+    .stores--dark .store:hover { background: var(--forest-950); }
+    .stores--light .store { background: var(--white); color: var(--ink); }
+    .stores--light .store:hover { background: var(--paper); }
+</style>

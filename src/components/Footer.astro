@@ -1,12 +1,13 @@
 ---
 import Logo from './ui/Logo.astro';
-import { SITE, mailto } from '../config';
+import StoreBadges from './ui/StoreBadges.astro';
+import { SITE } from '../config';
 
 const cols = [
     { title: 'Producto', links: [
         { href: '/#como-funciona', label: 'Cómo funciona' },
+        { href: '/#comunidades', label: 'Para quién' },
         { href: '/features', label: 'Todo lo que calcula' },
-        { href: '/#deportes', label: 'Grupos deportivos' },
         { href: '/changelog', label: 'Novedades' },
     ] },
     { title: 'Ayuda', links: [
@@ -27,12 +28,9 @@ const year = new Date().getFullYear();
     <div class="container">
         <div class="grid">
             <div class="brand-col">
-                <a href="/" class="brand" aria-label="Grupero, inicio"><Logo size={36} /></a>
-                <p class="tagline">Quién aparece, quién desapareció y qué eventos vienen en tu grupo de WhatsApp. Tus mensajes nunca salen de tu teléfono.</p>
-                <div class="human">
-                    <span class="avatar" aria-hidden="true">M</span>
-                    <p>Soy Moisés y hago Grupero. Si algo no funciona o se te ocurre una idea, <a href={mailto('Hola desde la web de Grupero')}>escríbeme</a> y te respondo yo.</p>
-                </div>
+                <a href="/" class="brand" aria-label="Amiva, inicio"><Logo size={36} /></a>
+                <p class="tagline">Entiende y cuida a tu comunidad a través de sus conversaciones. Tus mensajes nunca salen de tu teléfono.</p>
+                <StoreBadges size="md" />
             </div>
             {cols.map((c) => (
                 <nav class="col" aria-label={c.title}>
@@ -44,10 +42,9 @@ const year = new Date().getFullYear();
             ))}
         </div>
         <div class="bottom">
-            <p>© {year} Grupero · Hecho por <a href={SITE.makerUrl}>{SITE.maker}</a></p>
-            <p>Esta web no usa cookies de rastreo ni analytics.</p>
+            <p>© {year} Amiva · Hecho por <a href={SITE.makerUrl}>modavidc</a></p>
+            <p class="marks">App Store es una marca de Apple Inc. Google Play es una marca de Google LLC. WhatsApp es una marca de WhatsApp LLC. Amiva no está afiliado a ninguna de ellas.</p>
         </div>
-        <p class="disclaimer">Grupero no está afiliado, asociado ni respaldado por WhatsApp ni por Meta. WhatsApp es una marca de WhatsApp LLC.</p>
     </div>
 </footer>
 
@@ -57,17 +54,14 @@ const year = new Date().getFullYear();
     .brand-col { grid-column: 1 / -1; display: grid; gap: var(--space-5); max-width: 420px; }
     .brand { color: var(--white); text-decoration: none; width: fit-content; }
     .tagline { color: var(--on-dark-2); line-height: 1.6; }
-    .human { display: flex; gap: var(--space-3); align-items: flex-start; padding: var(--space-4); border-radius: var(--radius-lg); background: rgb(255 255 255 / 0.05); border: 1px solid rgb(255 255 255 / 0.08); }
-    .human p { color: var(--on-dark); line-height: 1.55; }
-    .human a { color: var(--mint-400); font-weight: 600; }
-    .avatar { flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: var(--radius-full); background: var(--mint-400); color: var(--forest-950); font-family: var(--font-display); font-weight: 700; }
     .col-title { font-family: var(--font-body); font-size: var(--text-xs); font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--on-dark-2); margin-bottom: var(--space-4); }
     .col ul { display: grid; gap: var(--space-3); }
     .col a { color: var(--on-dark); text-decoration: none; }
     .col a:hover { color: var(--mint-400); text-decoration: underline; text-underline-offset: 3px; }
     .bottom { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); justify-content: space-between; margin-top: var(--space-8); padding-top: var(--space-5); border-top: 1px solid rgb(255 255 255 / 0.1); color: var(--on-dark-2); }
-    .bottom a { color: var(--on-dark); }
-    .disclaimer { margin-top: var(--space-4); color: var(--on-dark-2); font-size: var(--text-xs); opacity: 0.85; }
+    .bottom a { color: var(--on-dark); text-underline-offset: 3px; }
+    .bottom a:hover { color: var(--mint-400); }
+    .marks { font-size: var(--text-xs); opacity: 0.8; max-width: 62ch; }
     @media (min-width: 900px) {
         .grid { grid-template-columns: 1.6fr repeat(3, 1fr); }
         .brand-col { grid-column: auto; }

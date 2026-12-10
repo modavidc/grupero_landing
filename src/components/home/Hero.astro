@@ -3,15 +3,15 @@ import Button from '../ui/Button.astro';
 import Icon from '../ui/Icon.astro';
 import PhoneMock from './PhoneMock.astro';
 import { hero } from '../../content/home';
-import { BETA_SIGNUP_URL, BETA_SEATS } from '../../config';
+import StoreBadges from '../ui/StoreBadges.astro';
 ---
 <section class="hero" aria-labelledby="hero-title">
     <div class="glow" aria-hidden="true"></div>
     <div class="container grid">
         <div class="copy">
-            <a class="beta-pill" href={BETA_SIGNUP_URL} target="_blank" rel="noopener">
+            <a class="beta-pill" href="#descargar">
                 <span class="live" aria-hidden="true"></span>
-                Beta cerrada: buscamos {BETA_SEATS} admins
+                {hero.pill}
                 <Icon name="arrow-right" size={14} />
             </a>
             <p class="eyebrow">{hero.eyebrow}</p>
@@ -19,10 +19,7 @@ import { BETA_SIGNUP_URL, BETA_SEATS } from '../../config';
                 {hero.titleLead} <span class="mark">{hero.titleMark}</span>
             </h1>
             <p class="lead">{hero.lead}</p>
-            <div class="ctas">
-                <Button href={BETA_SIGNUP_URL} size="lg" arrow external>{hero.cta}</Button>
-                <Button href="#como-funciona" size="lg" variant="ghost">{hero.secondary}</Button>
-            </div>
+            <StoreBadges class="ctas" />
             <ul class="trust" role="list">
                 {hero.trust.map((t) => <li><Icon name="check" size={16} />{t}</li>)}
             </ul>
@@ -31,12 +28,12 @@ import { BETA_SIGNUP_URL, BETA_SEATS } from '../../config';
         <div class="visual">
             <div class="chip chip-event" aria-hidden="true">
                 <span class="chip-icon"><Icon name="message" size={16} /></span>
-                <span><b>Pregunta repetida</b><br />“¿Dónde es la cancha?” ×5</span>
+                <span><b>Pregunta repetida</b><br />“¿A qué hora es la reunión?” ×5</span>
             </div>
             <PhoneMock />
             <div class="chip chip-fill" aria-hidden="true">
-                <span class="chip-icon"><Icon name="ball" size={16} /></span>
-                <span><b>Lista llena</b><br />en 2 h 14 min</span>
+                <span class="chip-icon"><Icon name="calendar" size={16} /></span>
+                <span><b>Reunión del jueves</b><br />18 confirmaron</span>
             </div>
             <p class="illustration-note">Ilustración con datos ficticios</p>
         </div>
@@ -60,10 +57,11 @@ import { BETA_SIGNUP_URL, BETA_SEATS } from '../../config';
         box-shadow: var(--shadow-sm); transition: border-color var(--dur) var(--ease);
     }
     .beta-pill:hover { border-color: var(--green-600); }
+    .copy :global(.ctas) { margin-top: var(--space-2); }
     .live { position: relative; width: 8px; height: 8px; border-radius: 50%; background: var(--green-600); }
     .live::after { content: ''; position: absolute; inset: 0; border-radius: 50%; background: var(--green-600); animation: pulse 2.4s var(--ease) infinite; }
     @keyframes pulse { from { transform: scale(1); opacity: 0.5; } 70%, to { transform: scale(3); opacity: 0; } }
-    h1 { font-size: var(--text-hero); line-height: 0.98; letter-spacing: -0.04em; max-width: 12ch; }
+    h1 { font-size: var(--text-hero); line-height: 1; letter-spacing: -0.035em; max-width: 13ch; }
     .mark { position: relative; white-space: nowrap; z-index: 0; }
     .mark::after {
         content: ''; position: absolute; z-index: -1; left: -0.04em; right: -0.04em; bottom: 0.06em; height: 0.32em;
@@ -89,7 +87,8 @@ import { BETA_SIGNUP_URL, BETA_SEATS } from '../../config';
     .chip-icon { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 10px; background: var(--mint-100); color: var(--green-700); }
     .chip-event { top: 14%; left: -2%; }
     .chip-fill { bottom: 16%; right: -2%; animation-delay: -3s; }
-    @keyframes float { 50% { transform: translateY(-8px); } }
+    /* translate (no transform) para que conviva con la animación de entrada. */
+    @keyframes float { 50% { translate: 0 -8px; } }
 
     @media (max-width: 599px) {
         .ctas :global(.btn) { flex: 1 1 100%; }
@@ -101,5 +100,9 @@ import { BETA_SIGNUP_URL, BETA_SEATS } from '../../config';
         .grid { grid-template-columns: 1.15fr 0.85fr; gap: var(--space-7); }
         .chip-event { left: -18%; }
         .chip-fill { right: -10%; }
+    }
+    /* Con la columna del celular angosta, el chip subía sobre el anillo de salud: lo llevamos a la barra de estado. */
+    @media (min-width: 960px) and (max-width: 1279px) {
+        .chip-event { top: 2%; }
     }
 </style>

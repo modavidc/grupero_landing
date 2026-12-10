@@ -1,16 +1,16 @@
 // Único lugar para los enlaces que cambian. Reemplaza los valores marcados antes de publicar.
 
-/** Formulario para anotarse a la beta (Google Forms, Tally, etc.). Sin backend propio. */
-export const BETA_SIGNUP_URL = 'https://forms.gle/REEMPLAZAR-FORMULARIO-BETA';
+/** Ficha de Amiva en la App Store (iPhone). */
+export const APP_STORE_URL = 'https://apps.apple.com/app/REEMPLAZAR-ID-APP-STORE';
+
+/** Ficha de Amiva en Google Play (Android). */
+export const PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=REEMPLAZAR.ID.ANDROID';
 
 /** Correo de contacto. Se usa en mailto: y en las páginas legales. */
 export const CONTACT_EMAIL = 'REEMPLAZAR@correo.com';
 
-/** Cupos que buscamos en la beta cerrada. Es una meta, no una métrica. */
-export const BETA_SEATS = 20;
-
 export const SITE = {
-    name: 'Grupero',
+    name: 'Amiva',
     url: 'https://grupero.modavidc.com',
     maker: 'Moisés Cedeño',
     makerUrl: 'https://modavidc.com',

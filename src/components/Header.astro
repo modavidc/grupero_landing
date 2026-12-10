@@ -2,26 +2,27 @@
 import Logo from './ui/Logo.astro';
 import Button from './ui/Button.astro';
 import Icon from './ui/Icon.astro';
-import { BETA_SIGNUP_URL } from '../config';
+import StoreBadges from './ui/StoreBadges.astro';
 
 const links = [
-    { href: '/#como-funciona', label: 'Cómo funciona' },
     { href: '/#que-te-dice', label: 'Qué te dice' },
-    { href: '/#deportes', label: 'Deportes' },
+    { href: '/#comunidades', label: 'Para quién' },
+    { href: '/#como-funciona', label: 'Cómo funciona' },
     { href: '/#privacidad', label: 'Privacidad' },
     { href: '/ayuda', label: 'Ayuda' },
 ];
 ---
 <header class="site-header" data-header>
+    <div class="scroll-progress" aria-hidden="true"></div>
     <div class="container bar">
-        <a href="/" class="brand" aria-label="Grupero, inicio"><Logo size={34} /></a>
+        <a href="/" class="brand" aria-label="Amiva, inicio"><Logo size={34} /></a>
         <nav class="nav" aria-label="Principal">
             <ul role="list">
                 {links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
             </ul>
         </nav>
         <div class="actions">
-            <Button href={BETA_SIGNUP_URL} size="sm" external class="cta-desktop">Quiero ser tester</Button>
+            <Button href="/#descargar" size="sm" class="cta-desktop">Descargar la app</Button>
             <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu-movil" data-menu-btn>
                 <Icon name="menu" size={22} class="i-open" />
                 <Icon name="x" size={22} class="i-close" />
@@ -34,7 +35,7 @@ const links = [
             <ul role="list">
                 {links.map((l) => <li><a href={l.href}>{l.label}<Icon name="chevron-right" size={18} /></a></li>)}
             </ul>
-            <Button href={BETA_SIGNUP_URL} size="lg" external arrow class="mobile-cta">Quiero ser tester</Button>
+            <StoreBadges class="mobile-cta" />
         </nav>
     </div>
 </header>

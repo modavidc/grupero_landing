@@ -1,25 +1,16 @@
 ---
-// Ícono de Grupero (public/images/icono.svg) + wordmark. Los colores son los del ícono oficial.
+// Ícono oficial de Amiva (public/images/amiva-icon-*) + wordmark.
 interface Props { size?: number; wordmark?: boolean; class?: string }
 const { size = 32, wordmark = true, class: className } = Astro.props;
+const src = size > 64 ? '/images/amiva-icon-256.webp' : '/images/amiva-icon-128.png';
 ---
 <span class:list={['logo', className]}>
-    <svg width={size} height={size} viewBox="0 0 220 220" aria-hidden="true">
-        <rect width="220" height="220" rx="48" fill="var(--forest-800)" />
-        <g fill="var(--mint-400)">
-            <circle cx="72" cy="142" r="10" /><path d="M56,174 C56,150 88,150 88,174Z" />
-            <circle cx="148" cy="142" r="10" /><path d="M132,174 C132,150 164,150 164,174Z" />
-            <circle cx="110" cy="134" r="13" /><path d="M85,174 C85,144 135,144 135,174Z" />
-            <polygon points="82,72 68,108 94,88" /><circle cx="116" cy="60" r="36" />
-        </g>
-        <polyline points="102,70 110,64 116,68 124,55 130,50" fill="none" stroke="var(--white)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
-        <circle cx="130" cy="50" r="4" fill="var(--white)" />
-    </svg>
-    {wordmark && <span class="logo-word">Grupero</span>}
+    <img src={src} width={size} height={size} alt="" decoding="async" style="border-radius: 22.5%" />
+    {wordmark && <span class="logo-word">Amiva</span>}
 </span>
 
 <style>
     .logo { display: inline-flex; align-items: center; gap: 10px; }
-    .logo svg { flex: none; }
+    .logo img { flex: none; display: block; border-radius: 22.5%; }
     .logo-word { font-family: var(--font-display); font-weight: 700; font-size: 1.3rem; letter-spacing: -0.03em; color: currentColor; }
 </style>
