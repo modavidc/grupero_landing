@@ -1,191 +1,50 @@
 ---
-import HelpLayout from '../layouts/HelpLayout.astro';
+import LegalLayout from '../layouts/LegalLayout.astro';
+import { CONTACT_EMAIL, SITE } from '../config';
 ---
+<LegalLayout
+    title="Política de privacidad"
+    description="Cómo trata Grupero tus datos: el análisis corre en tu teléfono, no hay cuentas ni servidores, y la beta no tiene permiso de internet."
+    updated="9 de diciembre de 2026"
+    lead="La versión corta: tus mensajes nunca salen de tu teléfono. Abajo está la versión larga."
+>
+    <blockquote><p><strong>Resumen.</strong> Grupero analiza en tu teléfono el chat que tú exportas de WhatsApp. No tiene servidores que reciban tus chats, no pide cuenta y la versión beta no tiene permiso para conectarse a internet. Este sitio web no usa cookies de rastreo ni analytics.</p></blockquote>
 
-<HelpLayout title="Politica de Privacidad" description="Como protegemos tu privacidad en Grupero.">
+    <h2>Quién es responsable</h2>
+    <p>Grupero es un proyecto de {SITE.maker}. Para cualquier consulta sobre privacidad, escribe a <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
 
-    <section class="help-article">
-        <nav class="breadcrumb">
-            <a href="/">Inicio</a>
-            <span>/</span>
-            <span>Privacidad</span>
-        </nav>
+    <h2>Qué hace la app con tus datos</h2>
+    <p>Cuando compartes con Grupero la exportación de un grupo de WhatsApp, la app:</p>
+    <ul>
+        <li>Lee el archivo y calcula las estadísticas en tu teléfono.</li>
+        <li>Guarda el análisis, los mensajes del archivo (para la búsqueda y para recalcular) y tus notas en el almacenamiento interno de la app.</li>
+        <li>No envía nada de eso a ningún servidor. La versión beta no declara el permiso de internet de Android, así que el sistema no le permite conectarse.</li>
+    </ul>
 
-        <h1>Politica de Privacidad</h1>
-        <p class="article-meta">Ultima actualizacion: Abril 2026</p>
+    <h2>Qué no recopilamos</h2>
+    <ul>
+        <li>No te pedimos nombre, correo, teléfono ni ningún registro.</li>
+        <li>No recibimos tus chats ni los resultados de tus análisis.</li>
+        <li>No usamos identificadores de publicidad, analytics, rastreadores ni SDK de terceros que recopilen datos.</li>
+        <li>No accedemos a tu cuenta de WhatsApp ni a tus contactos.</li>
+    </ul>
 
-        <div class="help-content">
-            <div class="info-box">
-                <p><strong>Resumen:</strong> Tus conversaciones nunca salen de tu dispositivo. Grupero procesa todo localmente. No tenemos acceso a tus mensajes ni a las estadisticas que generamos.</p>
-            </div>
+    <h2>Datos de otras personas</h2>
+    <p>Un chat de grupo contiene nombres, números y mensajes de otros miembros. Grupero los procesa solo en tu teléfono y solo para mostrarte el análisis. Eres tú quien decide exportar el chat y qué hacer con los resultados. Te pedimos usarlos para administrar el grupo y no para exponer o perjudicar a nadie, y respetar las leyes de protección de datos de tu país.</p>
 
-            <h2>Principio fundamental</h2>
-            <p>Grupero esta disenado con <strong>privacidad por defecto</strong>. Todo el procesamiento de tus chats de WhatsApp ocurre exclusivamente en tu dispositivo. Nosotros, como desarrolladores, <strong>nunca vemos, accedemos ni almacenamos</strong> el contenido de tus conversaciones.</p>
+    <h2>Cuando compartes resultados</h2>
+    <p>Si exportas un PDF o un CSV y lo compartes, ese archivo sale de tu teléfono por la app que elijas (WhatsApp, correo, Drive, etc.). Desde ese momento lo rigen las políticas de esa app. Grupero no recibe una copia.</p>
 
-            <h2>Informacion que NO recopilamos</h2>
-            <p>Queremos ser absolutamente claros. <strong>Nunca</strong> recopilamos:</p>
-            <ul>
-                <li>Contenido de tus conversaciones de WhatsApp</li>
-                <li>Nombres o numeros de telefono de los miembros del grupo</li>
-                <li>Archivos multimedia compartidos en el grupo</li>
-                <li>Tu cuenta de WhatsApp o credenciales</li>
-                <li>Las estadisticas o analisis que Grupero genera</li>
-                <li>Rankings de participacion o clasificaciones de usuarios</li>
-                <li>Resultados de analisis de sentimiento</li>
-                <li>Listas de purga o alertas de silencio</li>
-                <li>Ghost scores o clasificaciones de jugadores</li>
-            </ul>
+    <h2>Cuánto tiempo se guardan</h2>
+    <p>Hasta que tú los borres. Puedes eliminar un grupo desde la app o borrar todo desinstalándola o desde Ajustes de Android → Apps → Grupero → Almacenamiento → Borrar datos. Como no hay copias en otro lugar, lo borrado no se puede recuperar.</p>
 
-            <h2>Que analisis realiza Grupero (localmente)</h2>
-            <p>Para ser transparentes, estos son todos los analisis que Grupero realiza <strong>en tu dispositivo</strong>:</p>
+    <h2>Este sitio web</h2>
+    <p>Este sitio es estático. No usa cookies, analytics, píxeles de redes sociales ni fuentes cargadas desde terceros. El servidor que lo aloja puede registrar datos técnicos de cada visita (dirección IP, navegador, página pedida) para funcionar y protegerse de abusos, como cualquier servidor web. Más detalle en la <a href="/cookies">política de cookies</a>.</p>
+    <p>Si te anotas a la beta, lo haces en un formulario externo. Ahí aplican las condiciones de ese servicio, y usamos tu respuesta solo para invitarte a la prueba y pedirte opinión. Si nos escribes por correo, usamos tu dirección solo para responderte.</p>
 
-            <h3>Analisis de participantes</h3>
-            <ul>
-                <li>Conteo de mensajes, palabras y caracteres por persona</li>
-                <li>Ranking de participacion y porcentajes</li>
-                <li>Clasificacion de actividad (activo, esporadico, observador silencioso, inactivo)</li>
-                <li>Tiempo promedio de respuesta por persona</li>
-                <li>Quien inicia conversaciones mas frecuentemente</li>
-                <li>Matriz de menciones (quien menciona a quien)</li>
-            </ul>
+    <h2>Niños</h2>
+    <p>Grupero está pensado para personas que administran grupos y no está dirigido a menores de 13 años.</p>
 
-            <h3>Analisis temporal</h3>
-            <ul>
-                <li>Heatmap de actividad (hora x dia de semana)</li>
-                <li>Mensajes por dia y tendencias</li>
-                <li>Dias y horas de mayor actividad</li>
-                <li>Racha mas larga de actividad consecutiva</li>
-            </ul>
-
-            <h3>Analisis social</h3>
-            <ul>
-                <li>Emojis mas usados por el grupo y por persona</li>
-                <li>Palabras mas frecuentes</li>
-                <li>Analisis de sentimiento (positivo, neutral, negativo)</li>
-                <li>Links compartidos categorizados (YouTube, Instagram, etc.)</li>
-                <li>Preguntas que se repiten en el grupo</li>
-                <li>Conteo de mensajes eliminados por usuario</li>
-            </ul>
-
-            <h3>Salud del grupo</h3>
-            <ul>
-                <li>Score de salud general (0-100)</li>
-                <li>Semaforo de participacion (verde/amarillo/rojo)</li>
-                <li>Alertas de silencio (miembros que dejaron de participar)</li>
-                <li>Lista de purga sugerida (miembros inactivos)</li>
-                <li>Tendencia de actividad (creciendo o decayendo)</li>
-            </ul>
-
-            <h3>Eventos y convocatorias</h3>
-            <ul>
-                <li>Deteccion automatica de eventos mencionados</li>
-                <li>Seguimiento de confirmaciones (RSVP)</li>
-                <li>Tasa de asistencia por persona</li>
-                <li>Patrones de recordatorios necesarios</li>
-            </ul>
-
-            <h3>Grupos deportivos</h3>
-            <ul>
-                <li>Clasificacion de jugadores: Los Fijos, Los Probables, Los Riesgosos, Los Chancletas</li>
-                <li>Ghost score (quienes confirman pero no asisten)</li>
-                <li>Fill rate (porcentaje de cupos llenados)</li>
-                <li>Velocidad de llenado de eventos</li>
-            </ul>
-
-            <div class="info-box warning">
-                <p><strong>Importante:</strong> Todas estas clasificaciones y etiquetas son humoristicas y estan disenadas para grupos de amigos. El uso de esta informacion es responsabilidad exclusiva del usuario que importa el chat.</p>
-            </div>
-
-            <h2>Informacion que SI recopilamos</h2>
-            <p>Recopilamos datos <strong>anonimos y agregados</strong> para mejorar la app:</p>
-            <ul>
-                <li><strong>Informacion del dispositivo:</strong> Modelo, version de Android/iOS, tamano de pantalla</li>
-                <li><strong>Datos de uso anonimos:</strong> Que funciones se usan mas, errores que ocurren</li>
-                <li><strong>Informacion de compra:</strong> Si tienes suscripcion Pro (gestionado por Google Play/App Store)</li>
-            </ul>
-            <p>Estos datos <strong>no incluyen</strong> ningun contenido de tus chats ni estadisticas generadas.</p>
-
-            <h2>Procesamiento local</h2>
-            <p>Cuando importas un chat de WhatsApp:</p>
-            <ol>
-                <li>El archivo se lee <strong>unicamente en tu dispositivo</strong></li>
-                <li>Se parsean los mensajes y se calculan las estadisticas localmente</li>
-                <li>Los resultados se guardan en el almacenamiento interno de tu telefono</li>
-                <li>El archivo original puede ser eliminado despues del procesamiento</li>
-                <li>Puedes borrar todos los datos en cualquier momento desde Configuracion</li>
-            </ol>
-
-            <h2>Funciones con IA (Pro)</h2>
-            <p>Las funciones de resumen con inteligencia artificial son <strong>opcionales</strong> y requieren conexion a internet. Cuando las usas:</p>
-            <ul>
-                <li>Se envian fragmentos de texto a servicios de terceros (OpenAI/Anthropic)</li>
-                <li>Los nombres se <strong>anonimizan</strong> antes de enviarse (reemplazados por "Usuario 1", "Usuario 2", etc.)</li>
-                <li>Los proveedores de IA <strong>no almacenan</strong> estos datos segun sus politicas</li>
-                <li>Solo se usa para generar el resumen solicitado</li>
-                <li>Puedes usar Grupero sin estas funciones y seguira siendo 100% offline</li>
-            </ul>
-
-            <h2>Exportar y compartir</h2>
-            <p>Grupero permite exportar reportes en PDF, CSV e imagen. Ten en cuenta:</p>
-            <ul>
-                <li>Los reportes contienen nombres y estadisticas de los miembros del grupo</li>
-                <li><strong>Tu decides</strong> con quien compartir esta informacion</li>
-                <li>Recomendamos pedir consentimiento al grupo antes de compartir estadisticas publicamente</li>
-                <li>No nos hacemos responsables del uso que des a los reportes exportados</li>
-            </ul>
-
-            <h2>Almacenamiento de datos</h2>
-            <ul>
-                <li><strong>Ubicacion:</strong> Almacenamiento interno de tu dispositivo</li>
-                <li><strong>Acceso:</strong> Solo Grupero puede acceder a estos datos</li>
-                <li><strong>Cifrado:</strong> Protegido por la seguridad nativa de tu dispositivo</li>
-                <li><strong>Backup:</strong> No incluido en backups de nube automaticamente</li>
-                <li><strong>Eliminacion:</strong> Se borran al desinstalar la app</li>
-            </ul>
-
-            <h2>Tus derechos</h2>
-            <p>Tienes derecho a:</p>
-            <ul>
-                <li><strong>Acceso:</strong> Ver que datos anonimos tenemos sobre ti</li>
-                <li><strong>Eliminacion:</strong> Borrar tus datos de nuestros sistemas</li>
-                <li><strong>Portabilidad:</strong> Exportar tus datos en formato estandar</li>
-                <li><strong>Oposicion:</strong> Desactivar la recopilacion de datos anonimos en Configuracion</li>
-            </ul>
-            <p>Para ejercer estos derechos, contacta a <a href="mailto:privacidad@grupero.app">privacidad@grupero.app</a></p>
-
-            <h2>Menores de edad</h2>
-            <p>Grupero no esta disenado para menores de 13 anos. No recopilamos intencionalmente informacion de ninos. Si eres padre y crees que tu hijo uso la app, contactanos.</p>
-
-            <h2>Cambios en esta politica</h2>
-            <p>Podemos actualizar esta politica. Te notificaremos de cambios significativos mediante:</p>
-            <ul>
-                <li>Aviso dentro de la app</li>
-                <li>Email (si nos lo proporcionaste)</li>
-                <li>Actualizacion de la fecha "Ultima actualizacion" arriba</li>
-            </ul>
-
-            <h2>Contacto</h2>
-            <p>Para preguntas sobre privacidad:</p>
-            <ul>
-                <li><strong>Email:</strong> <a href="mailto:privacidad@grupero.app">privacidad@grupero.app</a></li>
-                <li><strong>Responsable:</strong> Moises Cedeno</li>
-            </ul>
-        </div>
-
-        <div class="related-articles">
-            <h3>Documentos relacionados</h3>
-            <div class="related-list">
-                <a href="/terminos" class="related-item">
-                    <span>📜</span> Terminos de Servicio
-                </a>
-                <a href="/cookies" class="related-item">
-                    <span>🍪</span> Politica de Cookies
-                </a>
-                <a href="/ayuda/privacidad-seguridad" class="related-item">
-                    <span>🔒</span> Mas sobre seguridad
-                </a>
-            </div>
-        </div>
-    </section>
-
-</HelpLayout>
+    <h2>Cambios en esta política</h2>
+    <p>Si en una versión futura la app empieza a enviar algún dato fuera del teléfono, lo vamos a explicar aquí y en la app antes de que ocurra, con la opción de no usar esa función. La fecha de arriba indica la última actualización.</p>
+</LegalLayout>

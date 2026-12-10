@@ -1,0 +1,26 @@
+---
+title: Eventos y convocatorias
+description: Cómo detecta Grupero los eventos, los recordatorios y las preguntas que se repiten.
+order: 4
+icon: calendar
+---
+
+Grupero busca en el chat los mensajes que organizan algo: un partido, una reunión, una salida. Con eso arma la lista de eventos del grupo.
+
+## Qué detecta
+
+- **Eventos:** mensajes que convocan a algo, con fecha u hora, y las respuestas que los siguen.
+- **Confirmaciones:** quién respondió que va, quién dijo que no y quién no respondió.
+- **Tasa de asistencia por persona:** en cuántas convocatorias confirmó cada miembro. Grupero solo ve lo que se escribió: no sabe quién fue de verdad.
+- **Patrones de recordatorios:** a quién hay que mencionar seguido para que responda.
+- **Preguntas frecuentes:** preguntas que se repiten en el grupo, como la dirección o la hora.
+
+## Para que detecte mejor
+
+- Convoca en un mensaje claro, con día y hora: "Partido el sábado 8 p. m. en la cancha 3".
+- Usa listas numeradas para confirmar. Grupero las lee bien.
+- Si el grupo confirma con reacciones, Grupero no las ve: WhatsApp no incluye las reacciones en la exportación.
+
+## Grupos deportivos
+
+Si tu grupo organiza partidos, mira también [Grupos deportivos](/ayuda/grupos-deportivos).
