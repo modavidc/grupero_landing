@@ -1,0 +1,64 @@
+---
+// Réplica: semáforo de participación. Datos y nombres ficticios.
+import '../app.css';
+import StatusBar from '../StatusBar.astro';
+import TabBar from '../TabBar.astro';
+import InnerNav from '../InnerNav.astro';
+
+const people = [
+    { i: 'C', name: 'Carla', meta: 'Último mensaje hoy', tone: 'a', dot: 'green' },
+    { i: 'P', name: 'Pedro', meta: 'Último mensaje hace 9 días', tone: 'b', dot: 'amber' },
+    { i: 'J', name: 'Juan', meta: 'No escribe hace 21 días', tone: 'a', dot: 'red', alert: true },
+    { i: 'L', name: 'Lucía', meta: 'No escribe hace 34 días', tone: 'c', dot: 'red' },
+];
+---
+<div class="app">
+    <div class="app-scroll">
+        <StatusBar />
+        <InnerNav title="Semáforo" sub="56 personas que escribieron" />
+
+        <div class="app-card summary">
+            <div class="s-col"><p class="app-big g">31</p><p class="app-meta">activos</p></div>
+            <div class="s-col"><p class="app-big a">14</p><p class="app-meta">en riesgo</p></div>
+            <div class="s-col"><p class="app-big r">11</p><p class="app-meta">inactivos</p></div>
+            <div class="sem-bar"><span class="g" style="flex:31"></span><span class="a" style="flex:14"></span><span class="r" style="flex:11"></span></div>
+        </div>
+
+        <div class="app-seg"><span class="on">Todos</span><span>En riesgo</span><span>Inactivos</span></div>
+
+        <div class="app-list people">
+            {people.map((p) => (
+                <div class:list={['app-row', p.alert && 'alert-row']}>
+                    <span class:list={['app-av', `app-av--${p.tone}`]}>{p.i}<i class:list={['app-dot', `app-dot--${p.dot}`]}></i></span>
+                    <div class="main"><p class="name">{p.name}</p><p class="meta">{p.meta}</p></div>
+                    {p.alert ? <span class="app-pill app-pill--red">Silencio</span> : <svg class="app-chev" width="8" height="14" viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m1 1 6 6-6 6"/></svg>}
+                </div>
+            ))}
+        </div>
+        <p class="app-foot">Amiva cuenta mensajes escritos: no sabe quién solo lee.</p>
+
+        <div class="app-card gone">
+            <div class="stack"><span class="app-av app-av--c">L</span><span class="app-av app-av--b">T</span><span class="app-av app-av--a">G</span></div>
+            <div class="main"><p class="app-strong">Dejaron de escribir</p><p class="app-meta">11 personas, para que decidas</p></div>
+            <svg class="app-chev" width="8" height="14" viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m1 1 6 6-6 6"/></svg>
+        </div>
+    </div>
+    <TabBar active="grupos" />
+</div>
+
+<style>
+    .summary { display: grid; grid-template-columns: repeat(3, 1fr); text-align: center; padding-bottom: 18px; }
+    .summary .app-big { margin-top: 0; }
+    .app-big.g { color: var(--green-600); } .app-big.a { color: var(--signal-amber-ink); } .app-big.r { color: var(--signal-red-ink); }
+    .sem-bar { grid-column: 1 / -1; display: flex; gap: 4px; height: 10px; margin-top: 14px; }
+    .sem-bar span { border-radius: 5px; transform-origin: left center; }
+    .sem-bar .g { background: var(--signal-green); } .sem-bar .a { background: var(--signal-amber); } .sem-bar .r { background: var(--signal-red); }
+    .people { margin-top: 14px; }
+    .people .app-row + .app-row::before { left: 68px; }
+    .alert-row { background: linear-gradient(90deg, var(--red-100), transparent 80%); }
+    .gone { display: flex; align-items: center; gap: 12px; }
+    .gone .main { flex: 1; }
+    .stack { display: flex; }
+    .stack .app-av { width: 30px; height: 30px; font-size: 13px; box-shadow: 0 0 0 2.5px var(--white); }
+    .stack .app-av + .app-av { margin-left: -9px; }
+</style>

@@ -1,0 +1,72 @@
+---
+// Réplica: salud del grupo y mapa de calor. Datos ficticios.
+import '../app.css';
+import StatusBar from '../StatusBar.astro';
+import TabBar from '../TabBar.astro';
+import InnerNav from '../InnerNav.astro';
+
+const days = ['L', 'M', 'X', 'J', 'V', 'S', 'D'];
+const hours = ['8', '10', '12', '14', '16', '18', '20', '22'];
+const heat = [
+    [0, 1, 1, 2, 1, 2, 3, 1],
+    [0, 1, 2, 2, 2, 3, 5, 2],
+    [0, 0, 1, 2, 1, 2, 3, 1],
+    [0, 1, 1, 3, 2, 3, 4, 2],
+    [0, 1, 1, 2, 2, 3, 4, 3],
+    [1, 2, 3, 2, 2, 3, 3, 2],
+    [1, 2, 2, 1, 1, 2, 2, 1],
+];
+---
+<div class="app">
+    <div class="app-scroll">
+        <StatusBar />
+        <InnerNav title="Salud" sub="Comparado con tu análisis anterior" />
+
+        <div class="app-card score">
+            <div class="ring" style="--v: 78"><span>78</span><small>de 100</small></div>
+            <div class="facts">
+                <div><p class="app-cap">Tendencia</p><p class="app-strong up">Sube +4</p></div>
+                <div><p class="app-cap">Tono</p><p class="app-strong">Positivo</p></div>
+                <div><p class="app-cap">Racha</p><p class="app-strong">12 días</p></div>
+            </div>
+        </div>
+
+        <div class="app-card heat-card">
+            <div class="hc-head"><p class="app-strong">Cuándo se mueve el grupo</p></div>
+            <div class="heat">
+                {heat.map((row, d) => (
+                    <>
+                        <span class="d">{days[d]}</span>
+                        {row.map((v, h) => <i class={`h${v}`} style={`--i:${d * 8 + h}`}></i>)}
+                    </>
+                ))}
+                <span></span>
+                {hours.map((h) => <span class="hr">{h}</span>)}
+            </div>
+            <p class="peak"><span class="peak-dot"></span>Martes a las 9 p. m. es el mejor momento para avisar algo.</p>
+        </div>
+    </div>
+    <TabBar active="grupos" />
+</div>
+
+<style>
+    .score { display: flex; align-items: center; gap: 18px; }
+    .ring {
+        flex: none; width: 112px; height: 112px; border-radius: 50%; display: grid; place-items: center; align-content: center;
+        background: radial-gradient(closest-side, var(--white) 80%, transparent 82%), conic-gradient(var(--green-600) calc(var(--v) * 3.6deg), var(--mint-100) 0);
+    }
+    .ring span { font-family: var(--font-ios-rounded); font-size: 38px; font-weight: 800; line-height: 1; letter-spacing: -0.03em; }
+    .ring small { font-size: 12px; color: var(--ios-label-2); }
+    .facts { flex: 1; display: grid; gap: 10px; }
+    .facts .app-strong { font-size: 16px; margin-top: 1px; }
+    .up { color: var(--green-600); }
+    .heat-card { padding-bottom: 14px; }
+    .heat { display: grid; grid-template-columns: 18px repeat(8, 1fr); gap: 4px; margin-top: 14px; align-items: center; }
+    .heat i { height: 27px; border-radius: 6px; }
+    .heat .d { font-size: 12px; font-weight: 600; color: var(--ios-label-2); }
+    .heat .hr { font-size: 11px; color: var(--ios-label-3); text-align: center; }
+    .h0 { background: var(--heat-0); } .h1 { background: var(--heat-1); } .h2 { background: var(--heat-2); }
+    .h3 { background: var(--heat-3); } .h4 { background: var(--heat-4); } .h5 { background: var(--heat-5); box-shadow: 0 0 0 2px var(--white), 0 0 0 4px var(--green-600); }
+    .peak { display: flex; gap: 8px; align-items: baseline; margin-top: 14px; font-size: 14px; line-height: 19px; color: var(--ios-label-2); }
+    .peak-dot { flex: none; width: 9px; height: 9px; border-radius: 50%; background: var(--heat-5); translate: 0 -1px; }
+</style>

@@ -1,0 +1,82 @@
+---
+// Marco de iPhone 16 Pro hecho en CSS. La pantalla se dibuja a tamaño real (402 × 874 puntos)
+// y se escala entera, como en una captura: así la app conserva las medidas de iOS.
+interface Props { width?: number; label: string; class?: string }
+const { width = 300, label, class: className } = Astro.props;
+---
+<div class:list={['iphone', className]} style={`--w: ${width}`} role="img" aria-label={label}>
+    <span class="btn btn-action" aria-hidden="true"></span>
+    <span class="btn btn-vol-up" aria-hidden="true"></span>
+    <span class="btn btn-vol-down" aria-hidden="true"></span>
+    <span class="btn btn-power" aria-hidden="true"></span>
+    <span class="btn btn-camera" aria-hidden="true"></span>
+    <div class="bezel" aria-hidden="true">
+        <div class="screen">
+            <div class="canvas">
+                <slot />
+            </div>
+            <span class="island"></span>
+            <span class="glass"></span>
+        </div>
+    </div>
+</div>
+
+<style>
+    .iphone {
+        /* --w: ancho del equipo en px (sin unidad). Todo lo demás sale de ahí. */
+        --band: calc(var(--w) * 0.011);
+        --bez: calc(var(--w) * 0.03);
+        --b: calc(var(--band) + var(--bez));
+        --s: calc((var(--w) - 2 * var(--b)) / 402);
+        --r-screen: calc(55 * var(--s));
+        position: relative; flex: none;
+        width: calc(var(--w) * 1px);
+        height: calc((874 * var(--s) + 2 * var(--b)) * 1px);
+        border-radius: calc((var(--r-screen) + var(--b)) * 1px);
+        background:
+            linear-gradient(90deg, var(--device-band-hi), var(--device-band-1) 6%, var(--device-band-2) 14%, var(--device-band-3) 50%, var(--device-band-2) 86%, var(--device-band-1) 94%, var(--device-band-hi));
+        box-shadow:
+            inset 0 0 0 calc(var(--w) * 0.0025px) rgb(255 255 255 / 0.35),
+            0 calc(var(--w) * 0.16px) calc(var(--w) * 0.28px) calc(var(--w) * -0.1px) rgb(7 36 26 / 0.45),
+            0 calc(var(--w) * 0.03px) calc(var(--w) * 0.06px) rgb(7 36 26 / 0.18);
+    }
+    .bezel {
+        position: absolute; inset: calc(var(--band) * 1px);
+        border-radius: calc((var(--r-screen) + var(--bez)) * 1px);
+        background: var(--device-bezel);
+        box-shadow: inset 0 0 0 calc(var(--w) * 0.003px) rgb(255 255 255 / 0.08);
+    }
+    .screen {
+        position: absolute; inset: calc(var(--bez) * 1px);
+        border-radius: calc(var(--r-screen) * 1px);
+        overflow: hidden; isolation: isolate;
+        background: var(--ios-bg);
+    }
+    .canvas {
+        position: absolute; top: 0; left: 0; width: 402px; height: 874px;
+        transform: scale(var(--s)); transform-origin: 0 0;
+        font-family: var(--font-ios); color: var(--ios-label);
+        -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+        font-synthesis: none;
+    }
+    .island {
+        position: absolute; z-index: 3; left: 50%; top: calc(11 * var(--s) * 1px);
+        width: calc(126 * var(--s) * 1px); height: calc(37 * var(--s) * 1px);
+        translate: -50% 0; border-radius: 999px; background: var(--device-island);
+    }
+    .glass {
+        position: absolute; inset: 0; z-index: 4; pointer-events: none; border-radius: inherit;
+        background: linear-gradient(120deg, rgb(255 255 255 / 0.10), transparent 32%, transparent 70%, rgb(255 255 255 / 0.04));
+    }
+    .btn {
+        position: absolute; width: calc(var(--w) * 0.011px); border-radius: 2px;
+        background: linear-gradient(90deg, var(--device-band-3), var(--device-band-1) 60%, var(--device-band-hi));
+    }
+    .btn-action, .btn-vol-up, .btn-vol-down { left: calc(var(--w) * -0.009px); border-radius: 2px 0 0 2px; }
+    .btn-power, .btn-camera { right: calc(var(--w) * -0.009px); border-radius: 0 2px 2px 0; transform: scaleX(-1); }
+    .btn-action { top: 17%; height: 5.5%; }
+    .btn-vol-up { top: 25.5%; height: 9%; }
+    .btn-vol-down { top: 36%; height: 9%; }
+    .btn-power { top: 28%; height: 13%; }
+    .btn-camera { top: 59%; height: 7.5%; }
+</style>

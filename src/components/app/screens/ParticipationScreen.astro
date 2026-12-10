@@ -1,0 +1,78 @@
+---
+// Réplica: participación del grupo. Datos y nombres ficticios.
+import '../app.css';
+import StatusBar from '../StatusBar.astro';
+import TabBar from '../TabBar.astro';
+import InnerNav from '../InnerNav.astro';
+
+const podium = [
+    { i: 'D', name: 'Diego', n: 474, h: 78, tone: 'b', place: 2 },
+    { i: 'A', name: 'Ana', n: 612, h: 100, tone: 'a', place: 1 },
+    { i: 'R', name: 'Rosa', n: 361, h: 60, tone: 'c', place: 3 },
+];
+const rest = [
+    { p: 4, i: 'M', name: 'Mateo', n: 233, w: 38 },
+    { p: 5, i: 'C', name: 'Carla', n: 198, w: 32 },
+    { p: 6, i: 'S', name: 'Sofía', n: 151, w: 25 },
+];
+---
+<div class="app">
+    <div class="app-scroll">
+        <StatusBar />
+        <InnerNav title="Participación" sub="Últimos 30 días · 4.287 mensajes" />
+        <div class="app-seg"><span class="on">Mensajes</span><span>Palabras</span><span>Menciones</span></div>
+
+        <div class="app-card podium">
+            {podium.map((p) => (
+                <div class="pod" style={`--h:${p.h}`}>
+                    <span class:list={['app-av', `app-av--${p.tone}`, p.place === 1 && 'first']}>{p.i}</span>
+                    <p class="pod-name">{p.name}</p>
+                    <div class="pod-col"><span class="pod-place">{p.place}</span><span class="pod-n">{p.n}</span></div>
+                </div>
+            ))}
+        </div>
+
+        <div class="app-tiles">
+            <div class="app-tile">
+                <p class="app-cap">Inicia conversaciones</p>
+                <p class="app-big">41<small>%</small></p>
+                <p class="app-meta">Ana, 4 de cada 10</p>
+            </div>
+            <div class="app-tile">
+                <p class="app-cap">Responde más rápido</p>
+                <p class="app-big">6<small>min</small></p>
+                <p class="app-meta">Diego, en promedio</p>
+            </div>
+        </div>
+
+        <div class="app-list rest">
+            {rest.map((r) => (
+                <div class="app-row">
+                    <span class="pos">{r.p}</span>
+                    <div class="main"><p class="name">{r.name}</p><b class="app-bar" style={`width:${r.w}%`}></b></div>
+                    <span class="end">{r.n}</span>
+                </div>
+            ))}
+        </div>
+    </div>
+    <TabBar active="grupos" />
+</div>
+
+<style>
+    .podium { display: grid; grid-template-columns: repeat(3, 1fr); align-items: end; gap: 10px; padding: 18px 16px 0; overflow: hidden; }
+    .pod { display: grid; justify-items: center; gap: 6px; }
+    .pod .app-av { width: 46px; height: 46px; font-size: 18px; }
+    .pod .first { width: 58px; height: 58px; font-size: 22px; box-shadow: 0 0 0 3px var(--white), 0 0 0 5px var(--mint-400); }
+    .pod-name { font-size: 15px; font-weight: 600; letter-spacing: -0.01em; }
+    .pod-col {
+        width: 100%; height: calc(var(--h) * 1.1px); display: grid; align-content: start; justify-items: center; padding-top: 10px;
+        border-radius: 14px 14px 0 0; background: linear-gradient(180deg, var(--mint-100), var(--mint-50)); transform-origin: bottom;
+    }
+    .pod:nth-child(2) .pod-col { background: linear-gradient(180deg, var(--green-600), var(--green-700)); color: var(--white); }
+    .pod-place { font-family: var(--font-ios-rounded); font-size: 22px; font-weight: 800; line-height: 1; }
+    .pod-n { font-size: 13px; font-weight: 600; opacity: 0.75; font-variant-numeric: tabular-nums; }
+    .rest { margin-top: 14px; }
+    .pos { width: 24px; text-align: center; font-family: var(--font-ios-rounded); font-size: 17px; font-weight: 700; color: var(--ios-label-2); }
+    .rest .app-row + .app-row::before { left: 52px; }
+    .rest .app-bar { margin-top: 6px; }
+</style>

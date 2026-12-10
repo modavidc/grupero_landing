@@ -1,0 +1,71 @@
+---
+// Réplica: eventos, preguntas repetidas y recordatorios. Datos ficticios.
+import '../app.css';
+import StatusBar from '../StatusBar.astro';
+import TabBar from '../TabBar.astro';
+import InnerNav from '../InnerNav.astro';
+---
+<div class="app">
+    <div class="app-scroll">
+        <StatusBar />
+        <InnerNav title="Eventos" sub="2 próximos · 12 detectados en el chat" />
+
+        <div class="app-card ev ev--main">
+            <span class="date"><b>JUE</b>12</span>
+            <div class="main">
+                <p class="app-strong">Reunión de padres</p>
+                <p class="app-meta">7:00 p. m. · detectado en el chat</p>
+                <div class="confirm">
+                    <span class="app-pill app-pill--green">18 confirmaron</span>
+                    <span class="app-meta">3 dijeron que no</span>
+                </div>
+            </div>
+        </div>
+        <div class="app-card ev">
+            <span class="date date--soft"><b>SÁB</b>14</span>
+            <div class="main">
+                <p class="app-strong">Kermés del colegio</p>
+                <p class="app-meta">10:00 a. m. · detectado en el chat</p>
+            </div>
+        </div>
+
+        <p class="app-head">Preguntas que se repiten</p>
+        <div class="app-list">
+            <div class="app-row q q--top">
+                <span class="times">×5</span>
+                <div class="main"><p class="name">¿A qué hora es la reunión?</p><p class="meta">5 veces esta semana</p></div>
+            </div>
+            <div class="app-row q">
+                <span class="times times--soft">×3</span>
+                <div class="main"><p class="name">¿Dónde dejo la autorización?</p><p class="meta">3 veces este mes</p></div>
+            </div>
+        </div>
+
+        <p class="app-head">Recordatorios</p>
+        <div class="app-list">
+            <div class="app-row">
+                <span class="bell">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+                </span>
+                <div class="main"><p class="name">Pago de la cuota</p><p class="meta">Se recordó 4 veces este mes</p></div>
+            </div>
+        </div>
+    </div>
+    <TabBar active="grupos" />
+</div>
+
+<style>
+    .ev { display: flex; gap: 14px; align-items: flex-start; }
+    .ev + .ev { margin-top: 10px; }
+    .ev .main { flex: 1; }
+    .date { flex: none; width: 52px; height: 58px; border-radius: 14px; display: grid; place-items: center; align-content: center; background: var(--forest-800); color: var(--white); font-family: var(--font-ios-rounded); font-size: 24px; font-weight: 700; line-height: 1; }
+    .date b { font-family: var(--font-ios); font-size: 11px; font-weight: 700; letter-spacing: 0.06em; color: var(--mint-400); margin-bottom: 4px; }
+    .date--soft { background: var(--mint-100); color: var(--green-700); }
+    .date--soft b { color: var(--green-600); }
+    .confirm { display: flex; align-items: center; gap: 10px; margin-top: 10px; }
+    .times { flex: none; width: 46px; height: 40px; border-radius: 12px; display: grid; place-items: center; font-family: var(--font-ios-rounded); font-size: 17px; font-weight: 800; color: var(--signal-amber-ink); background: var(--amber-100); }
+    .times--soft { color: var(--ios-label-2); background: var(--ios-fill); }
+    .q + .q::before { left: 74px; }
+    .q--top { background: linear-gradient(90deg, var(--amber-100), transparent 85%); }
+    .bell { flex: none; width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; color: var(--white); background: var(--green-600); }
+</style>
