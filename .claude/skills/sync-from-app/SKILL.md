@@ -12,7 +12,7 @@ La web promete; la app cumple. Este skill encuentra donde la web promete de más
 En este orden, y anota la fecha de cada uno:
 
 1. `../grupero_app/.agents/product.md`: posicionamiento, tono y qué no decir.
-2. `../grupero_app/CHANGELOG.md`: la última versión publicada para testers.
+2. `../grupero_app/CHANGELOG.md`: la última versión publicada en las tiendas.
 3. `../grupero_app/docs/features.md`: qué puede tocar el usuario.
 4. `../grupero_app/docs/internals/ia.md`: estado de la IA.
 5. `../grupero_app/android/app/src/main/AndroidManifest.xml`: permisos. Si aparece `android.permission.INTERNET`, la afirmación "la beta no tiene permiso de internet" **deja de ser cierta**.

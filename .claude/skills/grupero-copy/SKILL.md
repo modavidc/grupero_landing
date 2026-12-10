@@ -1,9 +1,9 @@
 ---
 name: grupero-copy
-description: Escribe o revisa copy de la landing de Grupero con su voz y sus reglas (veredictos en vez de listas, sin claims inventados, sin IA ni precios). Usar al escribir una sección, un título, una FAQ o una página de ayuda, y cuando piden "revisa el copy", "mejora este texto" o "¿esto suena a Grupero?".
+description: Escribe o revisa copy de la landing de Amiva con su voz y sus reglas (veredictos en vez de listas, sin claims inventados, sin IA ni precios). Usar al escribir una sección, un título, una FAQ o una página de ayuda, y cuando piden "revisa el copy", "mejora este texto" o "¿esto suena a Amiva?".
 ---
 
-# Copy de Grupero
+# Copy de Amiva
 
 Antes de escribir, lee `.agents/product-marketing.md` completo. Ahí están el público, las objeciones, la voz y la tabla de lo que se puede afirmar.
 
@@ -14,13 +14,13 @@ Antes de escribir, lee `.agents/product-marketing.md` completo. Ahí están el p
 3. **Nada inventado:** ni cifras de uso, ni ratings, ni testimonios, ni "miles de admins". Los números de los ejemplos son ilustrativos y van en un mockup con la nota "Ilustración con datos ficticios".
 4. **Privacidad con la frase exacta:** "tus mensajes nunca salen de tu teléfono". Nada de "100% offline" ni "cifrado militar".
 5. **Español neutro latinoamericano, tuteo.** Cercano y directo. Sin signos de exclamación, sin guiones largos, sin emojis en el texto.
-6. **Títulos de sección como oraciones con punto.** Botones y etiquetas sin punto. Un CTA principal: "Quiero ser tester".
+6. **Títulos de sección como oraciones con punto.** Botones y etiquetas sin punto. Un CTA principal: descargar la app (botones de App Store y Google Play).
 7. **Fuera:** potencia, revoluciona, inteligente, desbloquea, solución, experiencia, todo en uno, sin esfuerzo, "no es X, es Y", tríadas de adjetivos, cierres de una línea efectistas.
 
 ## Dónde va el copy
 
 - Home: `src/content/home.ts`. FAQ: `src/content/faq.ts`. No metas texto largo directo en los componentes.
-- Enlaces de beta y contacto: siempre desde `src/config.ts`.
+- Enlaces de tiendas y contacto: siempre desde `src/config.ts`.
 
 ## Revisión
 

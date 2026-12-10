@@ -1,23 +1,27 @@
-# Contexto de marketing de Grupero
+# Contexto de marketing de Amiva
 
 Fuente de verdad para escribir copy de la web. Lo que diga la app manda: si algo aquí choca con `grupero_app` (sobre todo `.agents/product.md`, `docs/features.md` y `CHANGELOG.md`), corre el skill `sync-from-app` y corrige este archivo.
 
-**Versión del documento:** v1
-**Última revisión:** 2026-12-09
+**Versión del documento:** v2
+**Última revisión:** 2026-12-10 (cambio de nombre: Grupero → Amiva; nuevo posicionamiento)
 
 ## Producto
 
-**En una línea:** La radiografía de tu grupo de WhatsApp para el admin: quién aparece, quién desapareció, qué eventos vienen. Sin bots y sin subir tus chats.
-**Frase de entidad (úsala igual en todas partes):** "Grupero es una app para Android que analiza la exportación de un grupo de WhatsApp en el teléfono y le muestra al admin quién participa, quién se fue apagando y qué eventos vienen."
-**Cómo funciona:** WhatsApp → Exportar chat → Sin archivos → compartir con Grupero (o abrir el .txt/.zip). El análisis corre en el teléfono.
-**Estado:** v0.1.0, beta cerrada, solo Android. Sin precios ni monetización.
-**Conversión:** tocar "Quiero ser tester" (`BETA_SIGNUP_URL` en `src/config.ts`). Alternativa: escribir por correo (`CONTACT_EMAIL`).
+**Visión (definición del fundador):** "Amiva es una herramienta para entender y cuidar comunidades a través de sus conversaciones."
+**Portada (lo que hace hoy):** "Entiende y cuida a tu comunidad." Para quienes administran grupos de WhatsApp. Visión para el nombre y el "en pocas palabras"; lo concreto ("grupos de WhatsApp") en la portada, por claridad y búsqueda.
+**Público:** admins de cualquier comunidad (deportes, colegio, vecinos, voluntariado, trabajo, varios grupos). Deportes es el primer caso de uso, no la identidad. No apuntar a familias ni amigos curiosos.
+**Palabras prohibidas extra:** "inteligencia" (suena a IA), "anticipa"/"predice"/"te avisa" (la app no vigila ni predice: ve lo que pasó hasta la última exportación), "purga", "radiografía" (copy viejo), "100 %".
+**Nombre:** Amiva se escribe así en el texto (no AMIVA). Riesgo conocido: en español B y V suenan igual, al dictarlo pueden escribir "Amiba". Validar marca y dominio antes del lanzamiento.
+**Frase de entidad (úsala igual en todas partes):** "Amiva es una herramienta para entender y cuidar comunidades a través de sus conversaciones. Hoy es una app para Android que analiza en el teléfono la exportación de un grupo de WhatsApp y le muestra al admin quién participa, quién se está apagando y qué se organizó."
+**Cómo funciona:** WhatsApp → Exportar chat → Sin archivos → compartir con Amiva (o abrir el .txt/.zip). El análisis corre en el teléfono.
+**Estado:** v0.1.0, disponible en App Store y Google Play (decisión 2026-12-10: la web la presenta como producto listo para usar, no como beta). Gratis, sin monetización.
+**Conversión:** descargar la app desde los botones de tienda (`APP_STORE_URL`, `PLAY_STORE_URL` en `src/config.ts`). Alternativa: escribir por correo (`CONTACT_EMAIL`).
 
 ## Público
 
 - **Principal:** admins de grupos deportivos y recreativos en LATAM (pichangas, vóley, ligas amateur), de 30 a 250 miembros.
 - **Secundario:** admins de grupos de colegio, barrio, comunidad y trabajo.
-- **Anti-persona:** quien quiere leer chats ajenos o espiar a una persona. Grupero es para gestionar un grupo que administras.
+- **Anti-persona:** quien quiere leer chats ajenos o espiar a una persona. Amiva es para gestionar un grupo que administras.
 
 ## Dolores (con las palabras del admin)
 
@@ -38,7 +42,7 @@ Fuente de verdad para escribir copy de la web. Lo que diga la app manda: si algo
 | Deportes: fútbol, vóley, básquet, tenis; cupos, tiempo y tasa de llenado, asistencia | CHANGELOG 0.1.0 |
 | Historial y comparación, notas, búsqueda, miembro en varios grupos | `docs/features.md` |
 | Exportar PDF/CSV, modo claro/oscuro | CHANGELOG 0.1.0 |
-| **"La beta no tiene permiso de internet"** | `android/app/src/main/AndroidManifest.xml` sin `INTERNET`. **Frágil:** deja de ser cierto cuando llegue la IA (ver abajo). |
+| **"En Android la app no tiene permiso de internet"** | `android/app/src/main/AndroidManifest.xml` sin `INTERNET`. **Frágil:** deja de ser cierto cuando llegue la IA (ver abajo). |
 
 Si una feature no está en esta tabla, no se menciona.
 
@@ -48,7 +52,7 @@ Si una feature no está en esta tabla, no se menciona.
 - **"100% offline" como eslogan.** La frase correcta es "tus mensajes nunca salen de tu teléfono".
 - Métricas de uso, ratings, descargas, testimonios, logos de clientes. **No hay ninguno publicado todavía.**
 - Precios, planes, "Pro", "gratis para siempre".
-- iPhone disponible. Soporte probado de exportaciones de iPhone (el parser no tiene cobertura real).
+- Decisión 2026-12-10: Amiva se lanza en Android y iPhone a la vez. Se puede decir "para Android y iPhone". NO decir que las exportaciones de iPhone están probadas (el parser no tiene cobertura real) ni usar el permiso de internet como prueba en iPhone: ahí la prueba es el modo avión. La web no debe publicarse antes de que exista el build de iOS.
 - Nombres de competidores.
 - Que funciona "con cualquier grupo" o en tiempos concretos ("en 30 segundos").
 
@@ -57,10 +61,10 @@ Si una feature no está en esta tabla, no se menciona.
 | Objeción | Respuesta |
 |---|---|
 | ¿Me banean de WhatsApp? | No hay razón: no se conecta a WhatsApp ni usa tu cuenta. Lee la exportación oficial. |
-| ¿Los miembros se enteran? | No. Exportar no avisa a nadie y Grupero no manda mensajes. |
-| ¿Suben mis mensajes? | No. Corre en el teléfono y la beta no tiene permiso de internet. |
-| ¿Cuánto cuesta? | Gratis durante la beta. |
-| ¿iPhone? | Todavía no. Solo Android. |
+| ¿Los miembros se enteran? | No. Exportar no avisa a nadie y Amiva no manda mensajes. |
+| ¿Suben mis mensajes? | No. Corre en el teléfono y no hay servidores. Prueba: modo avión (y en Android, sin permiso de internet). |
+| ¿Cuánto cuesta? | Gratis. |
+| ¿iPhone? | Sí, está en App Store y Google Play. Las exportaciones de iPhone tienen otro formato: si no carga, que escriban. |
 
 ## Voz
 
