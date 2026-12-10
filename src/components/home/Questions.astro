@@ -39,10 +39,10 @@ const members = [
                         <div class="w-card">
                             <p class="w-title">Ranking de participación</p>
                             <ol class="w-rank">
-                                <li><span class="pos">1</span><span class="nm">Ana</span><b style="--w:100%"></b><em>612</em></li>
-                                <li><span class="pos">2</span><span class="nm">Diego</span><b style="--w:77%"></b><em>474</em></li>
-                                <li><span class="pos">3</span><span class="nm">Rosa</span><b style="--w:59%"></b><em>361</em></li>
-                                <li><span class="pos">4</span><span class="nm">Mateo</span><b style="--w:38%"></b><em>233</em></li>
+                                <li><span class="pos">1</span><span class="nm">Ana</span><b style="--w:100%"></b><em data-count="612">612</em></li>
+                                <li><span class="pos">2</span><span class="nm">Diego</span><b style="--w:77%"></b><em data-count="474">474</em></li>
+                                <li><span class="pos">3</span><span class="nm">Rosa</span><b style="--w:59%"></b><em data-count="361">361</em></li>
+                                <li><span class="pos">4</span><span class="nm">Mateo</span><b style="--w:38%"></b><em data-count="233">233</em></li>
                             </ol>
                             <div class="w-split">
                                 <div><p class="w-k">Inicia conversaciones</p><p class="w-v">Ana · 41 %</p></div>
@@ -52,7 +52,7 @@ const members = [
                     )}
                     {item.id === 'apagando' && (
                         <div class="w-card">
-                            <p class="w-title">Semáforo de miembros</p>
+                            <p class="w-title">Semáforo de participación</p>
                             <ul class="w-members" role="list">
                                 {members.map((m) => (
                                     <li><i class={`dot dot--${m.s}`}></i><span class="nm">{m.n}</span><span class="w-d">Último mensaje {m.d}</span></li>
@@ -81,7 +81,7 @@ const members = [
                     {item.id === 'sano' && (
                         <div class="w-card">
                             <div class="w-health">
-                                <div class="w-ring"><span>78</span><small>de 100</small></div>
+                                <div class="w-ring" style="--v: 78"><span data-count="78">78</span><small>de 100</small></div>
                                 <div class="w-trend">
                                     <p class="w-k">Tendencia</p><p class="w-v">Estable</p>
                                     <p class="w-k">Tono</p><p class="w-v">Mayormente positivo</p>
@@ -92,7 +92,7 @@ const members = [
                                 {heat.map((row, d) => (
                                     <>
                                         <span class="w-day">{days[d]}</span>
-                                        {row.map((v) => <i style={`background: var(--heat-${v})`}></i>)}
+                                        {row.map((v, h) => <i style={`background: var(--heat-${v}); --i: ${d * 8 + h}`}></i>)}
                                     </>
                                 ))}
                             </div>
@@ -141,7 +141,7 @@ const members = [
     .w-date b { font-size: 10px; font-family: var(--font-body); letter-spacing: 0.06em; color: var(--mint-400); }
     .w-faq { display: grid; gap: 6px; justify-items: start; }
     .w-health { display: flex; gap: 18px; align-items: center; margin-bottom: 18px; }
-    .w-ring { width: 92px; height: 92px; flex: none; border-radius: 50%; display: grid; place-content: center; text-align: center; background: radial-gradient(closest-side, var(--white) 78%, transparent 80%), conic-gradient(var(--green-600) 281deg, var(--mint-100) 0); }
+    .w-ring { width: 92px; height: 92px; flex: none; border-radius: 50%; display: grid; place-content: center; text-align: center; background: radial-gradient(closest-side, var(--white) 78%, transparent 80%), conic-gradient(var(--green-600) calc(var(--v) * 3.6deg), var(--mint-100) 0); }
     .w-ring span { font-family: var(--font-display); font-size: 30px; font-weight: 700; line-height: 1; color: var(--ink); }
     .w-ring small { font-size: 10.5px; color: var(--ink-3); }
     .w-trend { display: grid; gap: 1px; }

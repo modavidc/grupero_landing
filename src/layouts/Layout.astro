@@ -20,17 +20,18 @@ interface Props {
 const { title, description, image = '/og-image.png', bare = false, noindex = false } = Astro.props;
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL(image, Astro.site);
-const fullTitle = title.includes('Grupero') ? title : `${title} · Grupero`;
+const fullTitle = title.includes('Amiva') ? title : `${title} · Amiva`;
 
 const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'MobileApplication',
     name: SITE.name,
-    operatingSystem: 'Android',
+    operatingSystem: 'Android, iOS',
     applicationCategory: 'UtilitiesApplication',
     inLanguage: 'es',
-    description: 'App para admins de grupos de WhatsApp: muestra quién participa, quién se fue apagando y qué eventos vienen. El análisis corre en el teléfono.',
+    description: 'Herramienta para entender y cuidar comunidades a través de sus conversaciones de WhatsApp: muestra quién participa, quién se está apagando y qué se organiza. El análisis corre en el teléfono.',
     url: SITE.url,
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
     author: { '@type': 'Person', name: SITE.maker, url: SITE.makerUrl },
 };
 ---
@@ -53,7 +54,7 @@ const jsonLd = {
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:locale" content="es_419" />
-    <meta property="og:site_name" content="Grupero" />
+    <meta property="og:site_name" content="Amiva" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={fullTitle} />
     <meta name="twitter:description" content={description} />
@@ -61,12 +62,11 @@ const jsonLd = {
 
     <link rel="preload" href={interUrl} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={bricolageUrl} as="font" type="font/woff2" crossorigin />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="sitemap" href="/sitemap-index.xml" />
 
-    <script is:inline>document.documentElement.classList.remove('no-js');</script>
+    <script is:inline>(function(d){d.classList.remove('no-js');if(!matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('motion');})(document.documentElement);</script>
     <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
     <slot name="head" />
 </head>
@@ -80,26 +80,54 @@ const jsonLd = {
 
     <script>
         // Revela elementos al entrar en pantalla. Un solo observer; sin listeners de scroll.
-        const els = document.querySelectorAll<HTMLElement>('[data-reveal]');
-        const showAll = () => els.forEach((el) => el.classList.add('is-visible'));
-        if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) {
-            showAll();
-        } else {
-            // Lo que ya está en pantalla al cargar aparece sin animar: nunca hay que esperar para leer lo primero.
-            els.forEach((el) => {
-                if (el.getBoundingClientRect().top < innerHeight) {
-                    el.style.transition = 'none';
-                    el.classList.add('is-visible');
-                }
+        const motion = document.documentElement.classList.contains('motion');
+
+        // Títulos de sección: cada palabra entra por separado. El texto queda igual para lectores de pantalla.
+        if (motion) {
+            document.querySelectorAll<HTMLElement>('[data-split]').forEach((h) => {
+                if (h.children.length) return;
+                const words = (h.textContent ?? '').trim().split(/\s+/);
+                h.setAttribute('aria-label', words.join(' '));
+                h.innerHTML = words.map((w, i) => `<span class="w" aria-hidden="true" style="--wi:${i}">${w}</span>`).join(' ');
             });
-            // Red de seguridad: si el observer no dispara (capturas, prerender, navegadores raros), se muestra todo.
-            setTimeout(showAll, 3000);
+        }
+
+        // Números que cuentan hasta su valor la primera vez que se ven.
+        const countUp = (root: Element) => {
+            root.querySelectorAll<HTMLElement>('[data-count]').forEach((el) => {
+                const end = Number(el.dataset.count);
+                const t0 = performance.now();
+                const tick = (t: number) => {
+                    const p = Math.min(1, (t - t0) / 1100);
+                    el.textContent = String(Math.round(end * (1 - Math.pow(1 - p, 3))));
+                    if (p < 1) requestAnimationFrame(tick);
+                };
+                requestAnimationFrame(tick);
+            });
+        };
+
+        // Revela elementos al entrar en pantalla. Un solo observer; sin listeners de scroll.
+        const els = document.querySelectorAll<HTMLElement>('[data-reveal]');
+        if (!motion || !('IntersectionObserver' in window)) {
+            els.forEach((el) => el.classList.add('is-visible'));
+        } else {
             const io = new IntersectionObserver((entries) => {
                 for (const e of entries) {
-                    if (e.isIntersecting) { e.target.classList.add('is-visible'); io.unobserve(e.target); }
+                    if (!e.isIntersecting) continue;
+                    e.target.classList.add('is-visible');
+                    countUp(e.target);
+                    io.unobserve(e.target);
                 }
-            }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
-            els.forEach((el) => io.observe(el));
+            }, { rootMargin: '0px 0px -10% 0px', threshold: 0.12 });
+            els.forEach((el) => {
+                // Lo que ya está en pantalla al cargar aparece sin esperar al scroll.
+                if (el.getBoundingClientRect().top < innerHeight * 0.9) {
+                    el.classList.add('is-visible');
+                } else {
+                    el.querySelectorAll<HTMLElement>('[data-count]').forEach((n) => (n.textContent = '0'));
+                    io.observe(el);
+                }
+            });
         }
     </script>
 </body>

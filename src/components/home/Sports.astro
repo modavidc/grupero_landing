@@ -11,14 +11,14 @@ const list = ['Ana', 'Diego', 'Rosa', 'Mateo', 'Carla', 'Pedro', 'Luis', 'Sofi',
                 <p class="who">Diego</p>
                 <p><b>Pichanga sábado 8 p. m. ⚽ Cancha 3</b></p>
                 <ol>
-                    {list.map((n) => <li>{n}</li>)}
-                    <li class="empty"></li>
-                    <li class="empty"></li>
+                    {list.map((n, i) => <li style={`--i:${i}`}>{n}</li>)}
+                    <li class="empty" style="--i:12"></li>
+                    <li class="empty" style="--i:13"></li>
                 </ol>
                 <span class="time">6:12 p. m.</span>
             </div>
             <div class="reading">
-                <Icon name="ball" size={16} /> Grupero leyó la lista: 12 de 14 cupos
+                <Icon name="ball" size={16} /> Amiva leyó la lista: 12 de 14 cupos
             </div>
         </div>
 

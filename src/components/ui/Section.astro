@@ -17,7 +17,7 @@ const headingId = id ? `${id}-title` : undefined;
         {(eyebrow || title || lead) && (
             <header class:list={['section-head', center && 'section-head--center']} data-reveal>
                 {eyebrow && <span class="eyebrow">{eyebrow}</span>}
-                {title && <h2 id={headingId} set:html={title} />}
+                {title && <h2 id={headingId} data-split set:html={title} />}
                 {lead && <p class="lead" set:html={lead} />}
             </header>
         )}
