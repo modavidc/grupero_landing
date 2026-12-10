@@ -8,17 +8,17 @@ icon: help
 ## "Archivo no reconocido"
 
 - Revisa que sea la exportación de un **grupo**, hecha con **Exportar chat**. Una captura o un archivo de otra app no sirve.
-- Si es un `.zip`, ábrelo tal cual: Grupero busca el `.txt` adentro.
+- Si es un `.zip`, ábrelo tal cual: Amiva busca el `.txt` adentro.
 - Vuelve a exportar eligiendo **Sin archivos**.
 
 ## El análisis sale vacío o con muy pocos mensajes
 
-- El chat puede estar en un formato que Grupero todavía no reconoce. Pasa más con exportaciones de iPhone.
+- El chat puede estar en un formato que Amiva todavía no reconoce. Pasa más con exportaciones de iPhone, que tienen un formato un poco distinto.
 - [Escríbenos](/contacto) contando desde qué teléfono y en qué idioma tienes WhatsApp. Si puedes, copia las primeras líneas del `.txt` **cambiando los nombres y números**.
 
 ## Las fechas salen mal
 
-En chats cortos donde ningún día pasa de 12, Grupero no puede saber si `3/5` es 3 de mayo o 5 de marzo. Exporta un historial más largo y se corrige solo.
+En chats cortos donde ningún día pasa de 12, Amiva no puede saber si `3/5` es 3 de mayo o 5 de marzo. Exporta un historial más largo y se corrige solo.
 
 ## Faltan mensajes de alguien
 
@@ -28,7 +28,7 @@ En chats cortos donde ningún día pasa de 12, Grupero no puede saber si `3/5` e
 
 ## Algunos mensajes no cuentan
 
-Grupero descarta los avisos del sistema ("se unió", "salió", "cambió el nombre del grupo"). En algunos casos puede descartar un mensaje normal que contiene esas palabras. Si ves algo raro, cuéntanos.
+Amiva descarta los avisos del sistema ("se unió", "salió", "cambió el nombre del grupo"). En algunos casos puede descartar un mensaje normal que contiene esas palabras. Si ves algo raro, cuéntanos.
 
 ## La app se cierra
 

@@ -1,15 +1,15 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import PageHero from '../components/PageHero.astro';
-import BetaCta from '../components/BetaCta.astro';
+import DownloadCta from '../components/DownloadCta.astro';
 
-// Refleja el CHANGELOG de grupero_app: solo lo que está en la beta. El asistente de preguntas queda fuera porque se va a reemplazar.
+// Refleja el CHANGELOG de grupero_app: solo lo que está en la versión publicada. El asistente de preguntas queda fuera porque se va a reemplazar.
 const release = {
     version: '0.1.0',
     date: '13 de abril de 2026',
     iso: '2026-04-13',
-    title: 'Primera beta cerrada',
-    lead: 'La primera versión de prueba de Grupero, para un grupo chico de testers.',
+    title: 'Primera versión',
+    lead: 'La primera versión de Amiva, para iPhone y Android.',
     groups: [
         { title: 'Importar chats', items: ['Abrir chats de WhatsApp en .txt o .zip', 'Compartir directo desde WhatsApp', 'Detección automática del formato de fecha', 'Chats en español'] },
         { title: 'Análisis del grupo', items: ['Mensajes, palabras, participantes y duración', 'Ranking por mensajes y palabras', 'Participante más activo', 'Mensajes eliminados y editados', 'Archivos y enlaces compartidos, por tipo'] },
@@ -23,12 +23,12 @@ const release = {
     ],
 };
 ---
-<Layout title="Novedades" description="Qué trae cada versión de Grupero. La beta 0.1.0 incluye importación de chats, análisis de participación, actividad, eventos, grupos deportivos y exportación.">
-    <PageHero eyebrow="Novedades" title="Qué hay en cada versión." lead="Lo que cambia en Grupero, versión por versión. Solo lo que ya está en manos de los testers." />
+<Layout title="Novedades" description="Qué trae cada versión de Amiva. La versión 0.1.0 incluye importación de chats, análisis de participación, actividad, eventos, grupos deportivos y exportación.">
+    <PageHero eyebrow="Novedades" title="Qué hay en cada versión." lead="Lo que cambia en Amiva, versión por versión. Solo lo que ya puedes usar." />
     <section class="container body" aria-label="Versiones">
         <article class="release">
             <div class="meta">
-                <span class="badge">Beta</span>
+                <span class="badge">Actual</span>
                 <p class="v">v{release.version}</p>
                 <time datetime={release.iso}>{release.date}</time>
             </div>
@@ -47,10 +47,10 @@ const release = {
         </article>
         <aside class="next">
             <h2>Lo que sigue</h2>
-            <p>La próxima versión sale de lo que nos cuenten los testers: correcciones de errores y mejoras en lo que más usen. No anunciamos funciones antes de que existan.</p>
+            <p>La próxima versión sale de lo que nos cuenten quienes la usan: correcciones de errores y mejoras en lo que más usen. No anunciamos funciones antes de que existan.</p>
         </aside>
     </section>
-    <BetaCta />
+    <DownloadCta />
 </Layout>
 <style>
     .body { padding-block: var(--space-7) var(--space-6); display: grid; gap: var(--space-6); }

@@ -7,8 +7,8 @@ import { mailto } from '../../config';
 
 const articles = (await getCollection('ayuda')).sort((a, b) => a.data.order - b.data.order);
 ---
-<Layout title="Centro de ayuda" description="Guías para exportar un chat de WhatsApp, entender el análisis de Grupero, grupos deportivos, privacidad y solución de errores.">
-    <PageHero eyebrow="Centro de ayuda" title="¿En qué te ayudamos?" lead="Guías cortas para sacarle el jugo a Grupero. Si no encuentras lo que buscas, escríbenos y te respondemos." />
+<Layout title="Centro de ayuda" description="Guías para exportar un chat de WhatsApp, entender el análisis de Amiva, grupos deportivos, privacidad y solución de errores.">
+    <PageHero eyebrow="Centro de ayuda" title="¿En qué te ayudamos?" lead="Guías cortas para sacarle el jugo a Amiva. Si no encuentras lo que buscas, escríbenos y te respondemos." />
     <section class="container section-sm" aria-label="Artículos">
         <ul class="grid" role="list">
             {articles.map((a) => (
@@ -27,9 +27,9 @@ const articles = (await getCollection('ayuda')).sort((a, b) => a.data.order - b.
         <div class="help-box">
             <div>
                 <h2>¿No encontraste tu respuesta?</h2>
-                <p>Mira las <a href="/faq">preguntas frecuentes</a> o escríbenos. Te responde una persona.</p>
+                <p>Mira las <a href="/faq">preguntas frecuentes</a> o escríbenos.</p>
             </div>
-            <a class="btn" href={mailto('Ayuda con Grupero')}><Icon name="mail" /> Escribir</a>
+            <a class="btn" href={mailto('Ayuda con Amiva')}><Icon name="mail" /> Escribir</a>
         </div>
     </section>
 </Layout>

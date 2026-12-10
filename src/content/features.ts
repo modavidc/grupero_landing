@@ -12,7 +12,7 @@ export const featureGroups = [
         ['Puntaje de salud', 'Un número de 0 a 100 basado en participación y actividad.'],
         ['Semáforo', 'Verde activos, amarillo en riesgo, rojo inactivos.'],
         ['Alertas de silencio', 'Personas que participaban y dejaron de escribir.'],
-        ['Lista de purga', 'Inactivos que podrías considerar sacar. La decisión es tuya.'],
+        ['Quienes dejaron de escribir', 'Personas que participaban y ya no escriben, para que decidas qué hacer. Amiva ve quién escribe, no quién lee.'],
         ['Tendencia', 'Si la actividad del grupo sube o baja.'],
         ['Sentimiento', 'Tono general: positivo, negativo o neutral.'],
     ] },
@@ -24,7 +24,7 @@ export const featureGroups = [
     ] },
     { id: 'eventos', icon: 'calendar', title: 'Eventos y organización', lead: 'Lo que se organiza en el chat.', items: [
         ['Detección de eventos', 'Convocatorias con fecha u hora y sus respuestas.'],
-        ['Confirmaciones', 'Quién dijo que va, quién no y quién no respondió.'],
+        ['Confirmaciones', 'Quién dijo que va y quién dijo que no.'],
         ['Patrones de recordatorios', 'A quién hay que mencionar seguido para que responda.'],
         ['Preguntas frecuentes', 'Lo que el grupo pregunta una y otra vez.'],
     ] },

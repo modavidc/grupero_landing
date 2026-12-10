@@ -2,16 +2,16 @@
 import Layout from '../layouts/Layout.astro';
 import PageHero from '../components/PageHero.astro';
 import Icon from '../components/ui/Icon.astro';
-import { BETA_SIGNUP_URL, CONTACT_EMAIL, mailto } from '../config';
+import { CONTACT_EMAIL, mailto } from '../config';
 
 const reasons = [
-    { icon: 'ball', title: 'Quiero ser tester', body: 'Cuéntanos qué grupo administras y de cuántas personas. Te mandamos el enlace de la beta.', subject: 'Quiero probar Grupero', cta: 'Pedir acceso' },
-    { icon: 'help', title: 'Algo no funciona', body: 'Dinos el modelo de tu teléfono, el idioma de tu WhatsApp y qué pasó. No mandes el chat: si hace falta un ejemplo, cambia los nombres y números.', subject: 'Problema con Grupero', cta: 'Reportar un problema' },
-    { icon: 'note', title: 'Tengo una idea', body: '¿Qué te gustaría saber de tu grupo que Grupero todavía no te dice? Las mejores ideas salen de admins.', subject: 'Idea para Grupero', cta: 'Proponer una idea' },
+    { icon: 'ball', title: 'Tengo una duda', body: 'Antes de instalarla o mientras la usas. Cuéntanos qué grupo administras y te ayudamos a sacarle provecho.', subject: 'Duda sobre Amiva', cta: 'Preguntar' },
+    { icon: 'help', title: 'Algo no funciona', body: 'Dinos el modelo de tu teléfono, el idioma de tu WhatsApp y qué pasó. No mandes el chat: si hace falta un ejemplo, cambia los nombres y números.', subject: 'Problema con Amiva', cta: 'Reportar un problema' },
+    { icon: 'note', title: 'Tengo una idea', body: '¿Qué te gustaría saber de tu grupo que Amiva todavía no te dice? Las mejores ideas salen de admins.', subject: 'Idea para Amiva', cta: 'Proponer una idea' },
 ] as const;
 ---
-<Layout title="Contacto" description="Escríbele al equipo de Grupero para entrar a la beta, reportar un problema o proponer una idea.">
-    <PageHero eyebrow="Contacto" title="Escríbenos. Te responde una persona." lead="Grupero lo hace una persona, no un call center. Sin formularios con datos de más: un correo y listo." />
+<Layout title="Contacto" description="Escríbele al equipo de Amiva para resolver una duda, reportar un problema o proponer una idea.">
+    <PageHero eyebrow="Contacto" title="Escríbenos." lead="¿Una duda, un problema o una idea? Un correo y listo, sin formularios ni datos de más." />
     <section class="container body" aria-label="Motivos de contacto">
         <ul class="grid" role="list">
             {reasons.map((r) => (
@@ -24,7 +24,7 @@ const reasons = [
             ))}
         </ul>
         <div class="direct">
-            <p>También puedes escribir directo a <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>, o anotarte a la beta desde el <a href={BETA_SIGNUP_URL} target="_blank" rel="noopener">formulario de testers</a>.</p>
+            <p>También puedes escribir directo a <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
         </div>
     </section>
 </Layout>

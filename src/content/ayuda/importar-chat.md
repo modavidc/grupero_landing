@@ -1,27 +1,27 @@
 ---
 title: Cómo exportar un chat
-description: Paso a paso para exportar un grupo de WhatsApp en Android o iPhone y abrirlo en Grupero.
+description: Paso a paso para exportar un grupo de WhatsApp en Android o iPhone y abrirlo en Amiva.
 order: 2
 icon: download
 ---
 
-Grupero trabaja con la función **Exportar chat** que WhatsApp ya trae. No se conecta a tu cuenta ni entra al grupo: solo lee el archivo que tú generas.
+Amiva trabaja con la función **Exportar chat** que WhatsApp ya trae. No se conecta a tu cuenta ni entra al grupo: solo lee el archivo que tú generas.
 
 ## En Android
 
 1. Abre el grupo en WhatsApp.
 2. Toca el menú **⋮** (arriba a la derecha) → **Más** → **Exportar chat**.
-3. Elige **Sin archivos**. Es más liviano y Grupero no necesita las fotos ni los audios.
-4. En el menú de compartir, toca **Grupero**.
+3. Elige **Sin archivos**. Es más liviano y Amiva no necesita las fotos ni los audios.
+4. En el menú de compartir, toca **Amiva**.
 
 ## En iPhone
 
 1. Abre el grupo en WhatsApp y toca el nombre del grupo arriba.
 2. Baja hasta el final y toca **Exportar chat**.
 3. Elige **Sin archivos**.
-4. Guarda el `.zip` en Archivos o mándatelo, y ábrelo con Grupero en un teléfono Android.
+4. En el menú de compartir elige **Amiva**. También puedes guardar el `.zip` en Archivos y abrirlo desde la app.
 
-La beta todavía no tiene versión para iPhone. Además, Grupero está probado sobre todo con exportaciones de Android: si un archivo de iPhone no carga bien, [escríbenos](/contacto) y lo revisamos.
+Las exportaciones de iPhone tienen un formato un poco distinto al de Android. Si un archivo no carga bien, [escríbenos](/contacto) y lo revisamos.
 
 ## Formatos que lee
 
@@ -32,7 +32,7 @@ La beta todavía no tiene versión para iPhone. Además, Grupero está probado s
 
 ## Actualizar un grupo que ya analizaste
 
-Exporta el grupo de nuevo e impórtalo. Grupero te pregunta si quieres actualizar el análisis existente y guarda el anterior en el historial para que puedas comparar.
+Exporta el grupo de nuevo e impórtalo. Amiva te pregunta si quieres actualizar el análisis existente y guarda el anterior en el historial para que puedas comparar.
 
 ## Si algo falla
 

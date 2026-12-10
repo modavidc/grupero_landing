@@ -1,18 +1,18 @@
 ---
 title: Privacidad y seguridad
-description: Dónde se guardan tus datos, qué no hace Grupero y cómo borrar todo.
+description: Dónde se guardan tus datos, qué no hace Amiva y cómo borrar todo.
 order: 7
 icon: shield
 ---
 
-**Tus mensajes nunca salen de tu teléfono.** Grupero procesa el chat en el dispositivo y no tiene servidores que lo reciban.
+**Tus mensajes nunca salen de tu teléfono.** Amiva procesa el chat en el dispositivo y no tiene servidores que lo reciban.
 
-## La beta no tiene permiso de internet
+## Funciona sin internet
 
-Sin ese permiso, Android no deja que una app se conecte a nada. Puedes comprobarlo:
+Amiva no necesita conexión para analizar nada. Puedes comprobarlo:
 
-- En Google Play, en la ficha de Grupero → **Información de la app** → **Permisos**: no aparece "acceso completo a la red".
-- O usándola en modo avión: todo funciona igual.
+- **En Android y iPhone:** úsala en modo avión. Todo funciona igual.
+- **En Android, además:** la app no pide el permiso de internet, y sin ese permiso Android no deja que una app se conecte a nada. Lo ves en **Ajustes → Apps → Amiva → Permisos**.
 
 ## Dónde se guardan los datos
 
@@ -22,7 +22,7 @@ En el almacenamiento interno de la app, en tu teléfono:
 - Los mensajes del chat, para la búsqueda y para recalcular.
 - Tus notas sobre miembros y tus preferencias (como el modo oscuro).
 
-## Lo que Grupero no hace
+## Lo que Amiva no hace
 
 - No te pide cuenta, correo ni teléfono.
 - No se conecta a WhatsApp ni usa tu cuenta.
@@ -32,7 +32,7 @@ En el almacenamiento interno de la app, en tu teléfono:
 ## Cómo borrar tus datos
 
 - **Un grupo:** en la pestaña Grupos, desliza el grupo y confirma.
-- **Todo:** desinstala la app o borra sus datos desde Ajustes de Android → Apps → Grupero → Almacenamiento → Borrar datos.
+- **Todo:** desinstala la app. En Android también puedes borrar sus datos desde Ajustes → Apps → Amiva → Almacenamiento → Borrar datos.
 
 No hay copias en ningún otro lugar, así que lo que borras no se puede recuperar.
 
