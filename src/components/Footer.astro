@@ -1,75 +1,75 @@
 ---
----
+import Logo from './ui/Logo.astro';
+import { SITE, mailto } from '../config';
 
-<footer>
-  <div class="wrap">
-    <div class="footer-grid">
-      <div class="footer-brand">
-        <a class="nav-brand" href="#">
-          <svg class="nav-logo" viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <rect width="220" height="220" rx="48" fill="#0f3d2e"/>
-            <circle cx="72" cy="142" r="10" fill="#00d67e"/>
-            <path d="M56,174 C56,150 88,150 88,174Z" fill="#00d67e"/>
-            <circle cx="148" cy="142" r="10" fill="#00d67e"/>
-            <path d="M132,174 C132,150 164,150 164,174Z" fill="#00d67e"/>
-            <circle cx="110" cy="134" r="13" fill="#00d67e"/>
-            <path d="M85,174 C85,144 135,144 135,174Z" fill="#00d67e"/>
-            <polygon points="82,72 68,108 94,88" fill="#00d67e"/>
-            <circle cx="116" cy="60" r="36" fill="#00d67e"/>
-            <polyline points="102,70 110,64 116,68 124,55 130,50" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-            <circle cx="130" cy="50" r="4" fill="#fff"/>
-          </svg>Grupero
-        </a>
-        <p>La radiografía de tus grupos de WhatsApp. Análisis con IA, 100% local.</p>
-        <div class="footer-human">
-          <div class="footer-avatar">M</div>
-          <div class="footer-human-text"><b>Soy Moisés</b>, el que hizo esta app.<br>Respondo personalmente en &lt;24h: <a href="mailto:moises@modavidc.com" style="color:var(--brand);font-weight:500">moises@modavidc.com</a></div>
+const cols = [
+    { title: 'Producto', links: [
+        { href: '/#como-funciona', label: 'Cómo funciona' },
+        { href: '/features', label: 'Todo lo que calcula' },
+        { href: '/#deportes', label: 'Grupos deportivos' },
+        { href: '/changelog', label: 'Novedades' },
+    ] },
+    { title: 'Ayuda', links: [
+        { href: '/ayuda', label: 'Centro de ayuda' },
+        { href: '/faq', label: 'Preguntas frecuentes' },
+        { href: '/ayuda/importar-chat', label: 'Cómo exportar un chat' },
+        { href: '/contacto', label: 'Contacto' },
+    ] },
+    { title: 'Legal', links: [
+        { href: '/privacidad', label: 'Privacidad' },
+        { href: '/terminos', label: 'Términos' },
+        { href: '/cookies', label: 'Cookies' },
+    ] },
+];
+const year = new Date().getFullYear();
+---
+<footer class="site-footer on-dark">
+    <div class="container">
+        <div class="grid">
+            <div class="brand-col">
+                <a href="/" class="brand" aria-label="Grupero, inicio"><Logo size={36} /></a>
+                <p class="tagline">Quién aparece, quién desapareció y qué eventos vienen en tu grupo de WhatsApp. Tus mensajes nunca salen de tu teléfono.</p>
+                <div class="human">
+                    <span class="avatar" aria-hidden="true">M</span>
+                    <p>Soy Moisés y hago Grupero. Si algo no funciona o se te ocurre una idea, <a href={mailto('Hola desde la web de Grupero')}>escríbeme</a> y te respondo yo.</p>
+                </div>
+            </div>
+            {cols.map((c) => (
+                <nav class="col" aria-label={c.title}>
+                    <h2 class="col-title">{c.title}</h2>
+                    <ul role="list">
+                        {c.links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+                    </ul>
+                </nav>
+            ))}
         </div>
-      </div>
-      <div class="footer-col">
-        <h5>Producto</h5>
-        <ul>
-          <li><a href="#como-usar">Cómo se usa</a></li>
-          <li><a href="#features">Funciones</a></li>
-          <li><a href="#precios">Precios</a></li>
-          <li><a href="#descargar">Descargar</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h5>Soporte</h5>
-        <ul>
-          <li><a href="/faq">FAQ</a></li>
-          <li><a href="/ayuda">Centro de ayuda</a></li>
-          <li><a href="/contacto">Contacto</a></li>
-          <li><a href="/changelog">Changelog</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h5>Legal</h5>
-        <ul>
-          <li><a href="/privacidad">Privacidad</a></li>
-          <li><a href="/terminos">Términos</a></li>
-          <li><a href="/cookies">Cookies</a></li>
-        </ul>
-      </div>
+        <div class="bottom">
+            <p>© {year} Grupero · Hecho por <a href={SITE.makerUrl}>{SITE.maker}</a></p>
+            <p>Esta web no usa cookies de rastreo ni analytics.</p>
+        </div>
+        <p class="disclaimer">Grupero no está afiliado, asociado ni respaldado por WhatsApp ni por Meta. WhatsApp es una marca de WhatsApp LLC.</p>
     </div>
-    <div class="footer-bottom">
-      <div>© 2026 Grupero · Hecho por <a style="color:var(--brand);font-weight:500" href="https://modavidc.com" target="_blank" rel="noopener noreferrer">Moisés Cedeño</a></div>
-      <div>"No es mucho, pero es trabajo honesto" 🌾</div>
-    </div>
-  </div>
 </footer>
 
-<!-- Floating CTA for mobile -->
-<a class="float-cta" id="floatCta" href="#descargar">
-  <span>Descarga Grupero gratis</span>
-  <span class="arr">→</span>
-</a>
-
-<script>
-  const floatCta = document.getElementById('floatCta');
-  window.addEventListener('scroll', () => {
-    floatCta.classList.toggle('show', window.scrollY > 600);
-  });
-</script>
-
+<style>
+    .site-footer { background: var(--forest-950); padding-block: var(--space-8) var(--space-6); font-size: var(--text-sm); }
+    .grid { display: grid; gap: var(--space-7) var(--space-5); grid-template-columns: repeat(2, 1fr); }
+    .brand-col { grid-column: 1 / -1; display: grid; gap: var(--space-5); max-width: 420px; }
+    .brand { color: var(--white); text-decoration: none; width: fit-content; }
+    .tagline { color: var(--on-dark-2); line-height: 1.6; }
+    .human { display: flex; gap: var(--space-3); align-items: flex-start; padding: var(--space-4); border-radius: var(--radius-lg); background: rgb(255 255 255 / 0.05); border: 1px solid rgb(255 255 255 / 0.08); }
+    .human p { color: var(--on-dark); line-height: 1.55; }
+    .human a { color: var(--mint-400); font-weight: 600; }
+    .avatar { flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: var(--radius-full); background: var(--mint-400); color: var(--forest-950); font-family: var(--font-display); font-weight: 700; }
+    .col-title { font-family: var(--font-body); font-size: var(--text-xs); font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--on-dark-2); margin-bottom: var(--space-4); }
+    .col ul { display: grid; gap: var(--space-3); }
+    .col a { color: var(--on-dark); text-decoration: none; }
+    .col a:hover { color: var(--mint-400); text-decoration: underline; text-underline-offset: 3px; }
+    .bottom { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); justify-content: space-between; margin-top: var(--space-8); padding-top: var(--space-5); border-top: 1px solid rgb(255 255 255 / 0.1); color: var(--on-dark-2); }
+    .bottom a { color: var(--on-dark); }
+    .disclaimer { margin-top: var(--space-4); color: var(--on-dark-2); font-size: var(--text-xs); opacity: 0.85; }
+    @media (min-width: 900px) {
+        .grid { grid-template-columns: 1.6fr repeat(3, 1fr); }
+        .brand-col { grid-column: auto; }
+    }
+</style>

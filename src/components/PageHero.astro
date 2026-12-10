@@ -1,0 +1,30 @@
+---
+interface Props { eyebrow?: string; title: string; lead?: string; crumbs?: { href: string; label: string }[] }
+const { eyebrow, title, lead, crumbs } = Astro.props;
+---
+<header class="page-hero">
+    <div class="container">
+        {crumbs && (
+            <nav aria-label="Ruta" class="crumbs">
+                <ol role="list">
+                    <li><a href="/">Inicio</a></li>
+                    {crumbs.map((c) => <li><a href={c.href}>{c.label}</a></li>)}
+                </ol>
+            </nav>
+        )}
+        {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+        <h1>{title}</h1>
+        {lead && <p class="lead">{lead}</p>}
+        <slot />
+    </div>
+</header>
+
+<style>
+    .page-hero { padding-block: clamp(40px, 6vw, 88px) clamp(32px, 4vw, 56px); border-bottom: 1px solid var(--line); background: var(--paper); }
+    .container { display: grid; gap: var(--space-4); justify-items: start; }
+    h1 { font-size: var(--text-4xl); max-width: 18ch; }
+    .crumbs ol { display: flex; flex-wrap: wrap; gap: 6px; font-size: var(--text-sm); color: var(--ink-3); }
+    .crumbs li + li::before { content: '/'; margin-right: 6px; color: var(--line-strong); }
+    .crumbs a { color: var(--ink-3); text-decoration: none; }
+    .crumbs a:hover { color: var(--green-700); text-decoration: underline; }
+</style>

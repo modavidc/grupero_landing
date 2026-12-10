@@ -1,0 +1,31 @@
+---
+interface Props {
+    id?: string;
+    eyebrow?: string;
+    title?: string;
+    lead?: string;
+    tone?: 'paper' | 'white' | 'dark';
+    center?: boolean;
+    narrow?: boolean;
+    class?: string;
+}
+const { id, eyebrow, title, lead, tone = 'paper', center = false, narrow = false, class: className } = Astro.props;
+const headingId = id ? `${id}-title` : undefined;
+---
+<section id={id} class:list={['section', `tone-${tone}`, tone === 'dark' && 'on-dark', className]} aria-labelledby={title ? headingId : undefined}>
+    <div class:list={['container', narrow && 'container--narrow']}>
+        {(eyebrow || title || lead) && (
+            <header class:list={['section-head', center && 'section-head--center']} data-reveal>
+                {eyebrow && <span class="eyebrow">{eyebrow}</span>}
+                {title && <h2 id={headingId} set:html={title} />}
+                {lead && <p class="lead" set:html={lead} />}
+            </header>
+        )}
+        <slot />
+    </div>
+</section>
+
+<style>
+    .tone-white { background: var(--white); }
+    .tone-paper { background: var(--paper); }
+</style>
