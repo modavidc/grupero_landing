@@ -9,7 +9,7 @@ name: Deploy
 #   SSH_KEY          llave privada de deploy (solo para esto)
 #   SSH_KNOWN_HOSTS  salida de `ssh-keyscan -H <host>`, para no confiar a ciegas en el servidor
 # Variables:
-#   DEPLOY_PATH      carpeta del repo en el servidor (ej.: /home/<usuario>/grupero_landing)
+#   DEPLOY_PATH      carpeta del repo en el servidor (ej.: /home/<usuario>/<carpeta-del-repo>)
 #   SITE_URL         URL pública para la verificación final (ej.: https://amiva.modavidc.com)
 #   SSH_PORT         opcional, 22 por defecto
 

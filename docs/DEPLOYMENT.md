@@ -1,4 +1,4 @@
-# Deployment Guide - Grupero Landing
+# Guía de despliegue: landing de Amiva
 
 ## Stack
 

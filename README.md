@@ -145,8 +145,8 @@ Para producción con Traefik:
 **Resumen rápido:**
 ```bash
 # En el servidor
-git clone <repo> grupero-landing
-cd grupero-landing
+git clone <repo> amiva-landing
+cd amiva-landing
 cp .env.example .env  # Edita DOMAIN
 docker network create web  # Si no existe
 docker-compose -f docker-compose.prod.yml up -d --build

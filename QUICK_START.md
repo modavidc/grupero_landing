@@ -19,8 +19,8 @@ git push -u origin main
 ```bash
 # Clonar proyecto
 cd /ruta/donde/quieres/el/proyecto
-git clone <tu-repositorio-git> grupero-landing
-cd grupero-landing
+git clone <tu-repositorio-git> amiva-landing
+cd amiva-landing
 
 # Configurar dominio
 cp .env.example .env

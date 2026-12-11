@@ -1,5 +1,5 @@
 ---
-name: grupero-copy
+name: amiva-copy
 description: Escribe o revisa copy de la landing de Amiva con su voz y sus reglas (veredictos en vez de listas, sin claims inventados, sin IA ni precios). Usar al escribir una sección, un título, una FAQ o una página de ayuda, y cuando piden "revisa el copy", "mejora este texto" o "¿esto suena a Amiva?".
 ---
 
