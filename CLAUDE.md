@@ -1,6 +1,6 @@
 # Amiva landing (antes Grupero)
 
-Astro 6, sitio estático. Se despliega con Docker + Traefik (no tocar `Dockerfile*`, `docker-compose*.yml` ni desplegar).
+Astro 6, sitio estático. Se despliega con Docker + Traefik mediante `.github/workflows/deploy.yml`, que dispara y aprueba una persona. Un agente no toca `Dockerfile*` ni `docker-compose*.yml`, no corre el workflow de deploy y no despliega a mano.
 
 ## Comandos
 - `npm run dev`: servidor local en `localhost:4321`

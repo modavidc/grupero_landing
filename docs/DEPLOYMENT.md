@@ -23,6 +23,8 @@ Acceder en: `http://localhost:4321`
 
 ## Producción
 
+> Camino recomendado: GitHub → Actions → **Deploy** → Run workflow, desde `main`. Corre el CI, entra por SSH y hace los pasos de "Actualizar" de abajo, y al final comprueba que la web responde. Los secretos y variables que necesita están al inicio de `.github/workflows/deploy.yml`. Lo de abajo queda como camino manual.
+
 ### Primer Deploy
 
 ```bash
