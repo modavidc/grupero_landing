@@ -37,7 +37,7 @@
 - Capturas reales de la app con un grupo de prueba (sin números reales) para reemplazar o acompañar las réplicas.
 - Fecha real en `/changelog` cuando salga en las tiendas.
 - Revisión legal de términos y privacidad.
-- `public/images/amiva-icon-1024.png` (900 KB) no lo usa ninguna página.
+- El ícono en alta (`docs/brand/amiva-icon-1024.png`) queda fuera de `public/`: es la fuente para generar otros tamaños, no se publica.
 - Medir de nuevo el Slop Score en antiwebslop.com después de publicar.
 
 ## Lo que la app tiene que cumplir para que la web sea cierta
