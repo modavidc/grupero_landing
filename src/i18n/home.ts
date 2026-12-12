@@ -37,7 +37,7 @@ const en: HomeCopy = {
         titleMark: 'not just your messages.',
         lead: 'Community intelligence for WhatsApp groups. Understand participation, discover activities, track engagement and ask AI about your communities.',
         trust: ['No account', 'No bots in your groups', 'Local-first analytics'],
-        phoneLabel: 'AMIVA on an iPhone: the group "Grade 3B Parents" with health 78 out of 100, 31 active, 14 at risk and 11 inactive members, and silence alerts for Juan, Lucía and Pedro.',
+        phoneLabel: 'AMIVA on an iPhone: the group "Grade 3B Parents" with health 78 out of 100, 38 active, 11 at risk and 7 inactive members, and silence alerts for Juan, Lucía and Tomás.',
     },
     problem: {
         title: 'Your community has a lot to say. Are you keeping up?',
@@ -156,7 +156,7 @@ const es: HomeCopy = {
         titleMark: 'no solo tus mensajes.',
         lead: 'Inteligencia comunitaria para grupos de WhatsApp. Entiende la participación, descubre actividades, sigue el compromiso de tu gente y pregúntale a la IA sobre tus comunidades.',
         trust: ['Sin cuenta', 'Sin bots en tus grupos', 'Analítica local primero'],
-        phoneLabel: 'AMIVA en un iPhone: el grupo Padres 3.º B con salud 78 de 100, 31 activos, 14 en riesgo y 11 inactivos, y alertas de silencio de Juan, Lucía y Pedro.',
+        phoneLabel: 'AMIVA en un iPhone: el grupo Padres 3.º B con salud 78 de 100, 38 activos, 11 en riesgo y 7 inactivos, y alertas de silencio de Juan, Lucía y Tomás.',
     },
     problem: {
         title: 'Tu comunidad tiene mucho que decir. ¿Estás al día?',

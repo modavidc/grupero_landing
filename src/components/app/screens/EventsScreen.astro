@@ -1,5 +1,6 @@
 ---
-// Réplica: eventos, preguntas repetidas y recordatorios. Datos ficticios.
+// Réplica: actividades del grupo como línea de tiempo (pasado, confirmado, propuesto),
+// con el mensaje de origen, preguntas que se repiten y anuncios. Datos ficticios.
 import '../app.css';
 import StatusBar from '../StatusBar.astro';
 import TabBar from '../TabBar.astro';
@@ -12,26 +13,40 @@ const t = screens[langFromUrl(Astro.url)].events;
     <div class="app-scroll">
         <StatusBar />
         <InnerNav title={t.title} sub={t.sub} />
-
-        <div class="app-card ev ev--main">
-            <span class="date"><b>{t.e1[0]}</b>12</span>
-            <div class="main">
-                <p class="app-strong">{t.e1[1]}</p>
-                <p class="app-meta">{t.e1[2]}</p>
-                <div class="confirm">
-                    <span class="app-pill app-pill--green">{t.e1[3]}</span>
-                    <span class="app-meta">{t.e1[4]}</span>
+        <div class="app-card tl">
+            <span class="rail" aria-hidden="true"></span>
+            {t.tl.map((e, i) => (
+                <div class:list={['ev', `ev--${e.status}`]} style={`--i:${i}`}>
+                    <span class="node" aria-hidden="true">
+                        {e.status === 'past' && <svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m2.5 6.5 2.5 2.5 4.5-5.5"/></svg>}
+                    </span>
+                    <div class="ev-body">
+                        <div class="ev-top">
+                            <p class="day">{e.day}</p>
+                            <span class={`st st--${e.status}`}>{t.status[e.status as keyof typeof t.status]}</span>
+                        </div>
+                        <p class="ev-title">{e.title}</p>
+                        <p class="app-meta">{e.meta}</p>
+                        {e.status === 'confirmed' && (
+                            <>
+                                <div class="rsvp">
+                                    <div class="faces"><span class="app-av app-av--a">A</span><span class="app-av app-av--b">D</span><span class="app-av app-av--c">R</span><span class="more">+15</span></div>
+                                    <span class="yes">{t.confirmed}</span>
+                                    <span class="app-meta">{t.declined}</span>
+                                </div>
+                                <div class="quote">
+                                    <p class="q-who">{t.quote[0]}</p>
+                                    <p class="q-txt">{t.quote[1]}</p>
+                                    <span class="q-link">{t.source}
+                                        <svg width="7" height="11" viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m1 1 6 6-6 6"/></svg>
+                                    </span>
+                                </div>
+                            </>
+                        )}
+                    </div>
                 </div>
-            </div>
+            ))}
         </div>
-        <div class="app-card ev">
-            <span class="date date--soft"><b>{t.e2[0]}</b>14</span>
-            <div class="main">
-                <p class="app-strong">{t.e2[1]}</p>
-                <p class="app-meta">{t.e2[2]}</p>
-            </div>
-        </div>
-
         <p class="app-head">{t.qHead}</p>
         <div class="app-list">
             <div class="app-row q q--top">
@@ -43,14 +58,13 @@ const t = screens[langFromUrl(Astro.url)].events;
                 <div class="main"><p class="name">{t.q2[0]}</p><p class="meta">{t.q2[1]}</p></div>
             </div>
         </div>
-
-        <p class="app-head">{t.rHead}</p>
+        <p class="app-head">{t.aHead}</p>
         <div class="app-list">
-            <div class="app-row">
-                <span class="bell">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+            <div class="app-row ann">
+                <span class="pin">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 17v5"/><path d="M9 10.8V4h6v6.8l3 3.2v2H6v-2Z"/></svg>
                 </span>
-                <div class="main"><p class="name">{t.r1[0]}</p><p class="meta">{t.r1[1]}</p></div>
+                <div class="main"><p class="name">{t.a1[0]}</p><p class="meta">{t.a1[1]}</p></div>
             </div>
         </div>
     </div>
@@ -58,17 +72,36 @@ const t = screens[langFromUrl(Astro.url)].events;
 </div>
 
 <style>
-    .ev { display: flex; gap: 14px; align-items: flex-start; }
-    .ev + .ev { margin-top: 10px; }
-    .ev .main { flex: 1; }
-    .date { flex: none; width: 52px; height: 58px; border-radius: 14px; display: grid; place-items: center; align-content: center; background: var(--forest-800); color: var(--white); font-family: var(--font-ios-rounded); font-size: 24px; font-weight: 700; line-height: 1; }
-    .date b { font-family: var(--font-ios); font-size: 11px; font-weight: 700; letter-spacing: 0.06em; color: var(--mint-400); margin-bottom: 4px; }
-    .date--soft { background: var(--mint-100); color: var(--green-700); }
-    .date--soft b { color: var(--green-600); }
-    .confirm { display: flex; align-items: center; gap: 10px; margin-top: 10px; }
+    .tl { position: relative; padding: 16px 16px 6px; }
+    .rail { position: absolute; left: 27px; top: 26px; bottom: 30px; width: 2px; border-radius: 1px; background: linear-gradient(180deg, var(--ios-label-3), var(--green-600) 30%, var(--green-600) 72%, var(--mint-200)); transform-origin: top; }
+    .ev { position: relative; display: flex; gap: 14px; padding-bottom: 14px; }
+    .node { position: relative; z-index: 1; flex: none; width: 24px; height: 24px; margin-top: 0; border-radius: 50%; display: grid; place-items: center; }
+    .ev--past .node { background: var(--ios-fill); color: var(--ios-label-2); box-shadow: 0 0 0 3px var(--white); }
+    .ev--confirmed .node { background: var(--green-600); box-shadow: 0 0 0 3px var(--white), 0 0 0 6px var(--mint-100); }
+    .ev--confirmed .node::after { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--white); }
+    .ev--proposed .node { background: var(--white); box-shadow: inset 0 0 0 2px var(--green-500), 0 0 0 3px var(--white); }
+    .ev-body { flex: 1; min-width: 0; }
+    .ev-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .day { font-size: 12px; font-weight: 700; letter-spacing: 0.05em; color: var(--ios-label-2); line-height: 24px; }
+    .st { font-size: 11.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px; }
+    .st--past { color: var(--ios-label-2); background: var(--ios-fill); }
+    .st--confirmed { color: var(--green-700); background: var(--mint-100); }
+    .st--proposed { color: var(--signal-amber-ink); background: var(--amber-100); }
+    .ev-title { font-size: 17px; font-weight: 600; letter-spacing: -0.02em; line-height: 22px; }
+    .ev--past .ev-title { color: var(--ios-label-2); }
+    .rsvp { display: flex; align-items: center; gap: 8px; margin-top: 10px; }
+    .faces { display: flex; align-items: center; }
+    .faces .app-av { width: 24px; height: 24px; font-size: 11px; box-shadow: 0 0 0 2px var(--white); }
+    .faces .app-av + .app-av { margin-left: -7px; }
+    .more { margin-left: -7px; height: 24px; padding: 0 6px; border-radius: 12px; display: grid; place-items: center; font-size: 10.5px; font-weight: 700; color: var(--green-700); background: var(--mint-100); box-shadow: 0 0 0 2px var(--white); }
+    .yes { font-size: 13px; font-weight: 700; color: var(--green-700); }
+    .quote { margin-top: 10px; padding: 9px 12px 10px; border-radius: 4px 16px 16px 16px; background: var(--mint-50); box-shadow: inset 2.5px 0 0 var(--green-600); }
+    .q-who { font-size: 12.5px; font-weight: 700; color: var(--green-700); }
+    .q-txt { font-size: 14px; line-height: 19px; margin-top: 1px; }
+    .q-link { display: inline-flex; align-items: center; gap: 5px; margin-top: 6px; font-size: 13px; font-weight: 600; color: var(--green-600); }
     .times { flex: none; width: 46px; height: 40px; border-radius: 12px; display: grid; place-items: center; font-family: var(--font-ios-rounded); font-size: 17px; font-weight: 800; color: var(--signal-amber-ink); background: var(--amber-100); }
     .times--soft { color: var(--ios-label-2); background: var(--ios-fill); }
     .q + .q::before { left: 74px; }
     .q--top { background: linear-gradient(90deg, var(--amber-100), transparent 85%); }
-    .bell { flex: none; width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; color: var(--white); background: var(--green-600); }
+    .pin { flex: none; width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; color: var(--white); background: var(--green-600); }
 </style>

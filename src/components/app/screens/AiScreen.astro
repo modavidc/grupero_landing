@@ -1,21 +1,39 @@
 ---
-// Réplica: AMIVA AI. La respuesta separa lo medido, la interpretación y la sugerencia (principio 7 del brief). Datos ficticios.
+// Réplica: AMIVA AI. Muestra qué herramientas usó, separa lo medido, la interpretación y la
+// sugerencia (principio 7 del brief) y avisa que es IA en la nube. Datos ficticios.
 import '../app.css';
 import StatusBar from '../StatusBar.astro';
 import InnerNav from '../InnerNav.astro';
 import { langFromUrl } from '../../../i18n';
 import { screens } from '../../../i18n/screens';
 const t = screens[langFromUrl(Astro.url)].ai;
+// Mensajes por semana: la semana 2 cae 18 %.
+const weeks = [1180, 968, 1032, 1107];
+const lo = 800, hi = 1200; // eje recortado para que la caída se vea
 ---
 <div class="app ai">
     <div class="app-scroll">
         <StatusBar />
         <InnerNav title={t.title} sub={t.sub} />
-
         <p class="ask">{t.question}</p>
-
+        <div class="used">
+            <span class="spark-ico" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.2 6.3L20.5 10.5l-6.3 2.2L12 19l-2.2-6.3L3.5 10.5l6.3-2.2Z"/></svg>
+            </span>
+            <span class="used-label">{t.used}</span>
+            {t.tools.map((x) => <span class="tool">{x}</span>)}
+        </div>
         <div class="app-card answer">
             <p class="kind kind--data"><i></i>{t.evidence}</p>
+            <div class="weeks" aria-hidden="true">
+                {weeks.map((v, i) => (
+                    <div class:list={['wk', i === 1 && 'wk--low']} style={`--h:${((v - lo) / (hi - lo)).toFixed(3)}; --i:${i}`}>
+                        <span class="wk-bar"></span>
+                        <span class="wk-l">{t.weeks[i]}</span>
+                    </div>
+                ))}
+                <span class="drop">−18 %</span>
+            </div>
             <ul class="facts">
                 {t.facts.map((f) => <li>{f}</li>)}
             </ul>
@@ -27,47 +45,62 @@ const t = screens[langFromUrl(Astro.url)].ai;
         </div>
     </div>
     <div class="composer">
-        <span class="cloud">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.7-9h1.8a4.5 4.5 0 1 1 0 9Z"/></svg>
-            {t.cloud}
-        </span>
+        <div class="chips">
+            {t.chips.map((c) => <span class="chip">{c}</span>)}
+        </div>
         <div class="field">
             <span>{t.input}</span>
             <span class="send">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5m-6 6 6-6 6 6"/></svg>
             </span>
         </div>
+        <span class="cloud">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.7-9h1.8a4.5 4.5 0 1 1 0 9Z"/></svg>
+            {t.cloud}
+        </span>
         <span class="app-home"></span>
     </div>
 </div>
 
 <style>
-    .ai .app-scroll { padding-bottom: 150px; }
+    .ai .app-scroll { padding-bottom: 190px; }
     .ask {
-        margin: 14px 16px 12px auto; max-width: 290px; width: fit-content;
+        margin: 12px 16px 10px auto; max-width: 290px; width: fit-content;
         padding: 11px 15px; border-radius: 20px 20px 6px 20px;
         background: var(--green-600); color: var(--white);
         font-size: 16px; font-weight: 500; line-height: 1.35;
     }
-    .answer { margin: 0 16px; padding: 16px 16px 14px; display: grid; gap: 8px; }
+    .used { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin: 0 16px 10px; }
+    .spark-ico { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; color: var(--white); background: linear-gradient(135deg, var(--mint-400), var(--green-700)); }
+    .used-label { font-size: 13px; color: var(--ios-label-2); }
+    .tool { font-size: 12px; font-weight: 600; padding: 3px 8px; border-radius: 999px; color: var(--green-700); background: var(--mint-100); }
+    .answer { margin: 0 16px; padding: 14px 16px 12px; display: grid; gap: 7px; }
     .kind { display: flex; align-items: center; gap: 7px; font-size: 12px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ios-label-2); margin-top: 6px; }
     .kind:first-child { margin-top: 0; }
     .kind i { width: 8px; height: 8px; border-radius: 50%; }
     .kind--data i { background: var(--green-600); }
     .kind--read i { background: var(--signal-amber); }
     .kind--tip i { background: var(--ios-label-3); }
-    .facts { display: grid; gap: 6px; padding-left: 0; list-style: none; margin: 0; }
-    .facts li { position: relative; padding-left: 14px; font-size: 15px; line-height: 1.35; color: var(--ios-label); }
+    .weeks { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; height: 84px; padding-top: 20px; align-items: end; margin: 2px 0 4px; }
+    .wk { display: grid; grid-template-rows: 1fr auto; height: 100%; gap: 4px; }
+    .wk-bar { align-self: end; height: calc(8px + var(--h) * 44px); border-radius: 6px 6px 3px 3px; background: linear-gradient(180deg, var(--mint-400), var(--green-600)); transform-origin: bottom; }
+    .wk--low .wk-bar { background: linear-gradient(180deg, var(--signal-amber), var(--signal-amber-ink)); }
+    .wk-l { font-size: 11px; color: var(--ios-label-2); text-align: center; }
+    .drop { position: absolute; left: calc(25% + 2px); top: 0; padding: 2px 7px; border-radius: 999px; font-size: 11.5px; font-weight: 700; color: var(--signal-amber-ink); background: var(--amber-100); }
+    .facts { display: grid; gap: 5px; padding-left: 0; list-style: none; margin: 0; }
+    .facts li { position: relative; padding-left: 14px; font-size: 14.5px; line-height: 1.35; color: var(--ios-label); }
     .facts li::before { content: ''; position: absolute; left: 2px; top: 8px; width: 5px; height: 5px; border-radius: 50%; background: var(--ios-label-3); }
-    .txt { font-size: 15px; line-height: 1.38; color: var(--ios-label); }
-    .src { margin-top: 6px; padding-top: 10px; border-top: 0.5px solid var(--ios-separator); font-size: 12.5px; color: var(--ios-label-2); }
+    .txt { font-size: 14.5px; line-height: 1.38; color: var(--ios-label); }
+    .src { margin-top: 4px; padding-top: 9px; border-top: 0.5px solid var(--ios-separator); font-size: 12px; color: var(--ios-label-2); }
     .composer {
         position: absolute; left: 0; right: 0; bottom: 0; z-index: 3;
-        padding: 10px 16px 34px; display: grid; gap: 8px;
+        padding: 10px 16px 30px; display: grid; gap: 8px;
         background: var(--ios-bar); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
         border-top: 0.5px solid var(--ios-separator);
     }
-    .cloud { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: var(--ios-label-2); }
+    .chips { display: flex; gap: 7px; overflow: hidden; }
+    .chip { flex: none; padding: 7px 12px; border-radius: 999px; font-size: 13px; font-weight: 600; background: var(--white); box-shadow: 0 0 0 0.5px var(--ios-separator); }
     .field { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 7px 7px 7px 16px; border-radius: 22px; background: var(--white); border: 0.5px solid var(--ios-separator); font-size: 16px; color: var(--ios-label-3); }
     .send { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--green-600); color: var(--white); }
+    .cloud { display: inline-flex; align-items: center; justify-content: center; gap: 6px; font-size: 11.5px; font-weight: 500; color: var(--ios-label-2); }
 </style>

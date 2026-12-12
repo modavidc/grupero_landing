@@ -65,6 +65,19 @@ const SCREENS = { participation: ParticipationScreen, engagement: ActivityScreen
         const mobile = matchMedia('(max-width: 959px)');
         let current = 0;
         let timer = 0;
+        // Los números de la pantalla que entra cuentan desde cero, como en Salud de iOS.
+        const countUp = (scope: HTMLElement) => {
+            scope.querySelectorAll<HTMLElement>('[data-count]').forEach((el) => {
+                const end = Number(el.dataset.count);
+                const t0 = performance.now();
+                const tick = (t: number) => {
+                    const p = Math.min(1, (t - t0) / 900);
+                    el.textContent = String(Math.round(end * (1 - Math.pow(1 - p, 3))));
+                    if (p < 1) requestAnimationFrame(tick);
+                };
+                requestAnimationFrame(tick);
+            });
+        };
         const AUTO = 6500;
 
         const show = (i: number, fromUser = false) => {
@@ -75,7 +88,17 @@ const SCREENS = { participation: ParticipationScreen, engagement: ActivityScreen
                 t.setAttribute('aria-selected', String(on));
                 t.tabIndex = on ? 0 : -1;
             });
-            screens.forEach((s) => s.classList.toggle('is-active', s.dataset.screen === tabs[current].dataset.target));
+            screens.forEach((s) => {
+                const on = s.dataset.screen === tabs[current].dataset.target;
+                if (on && !s.classList.contains('is-active') && !reduce) {
+                    // Arranca desde la derecha y en el siguiente cuadro pasa a su lugar.
+                    s.classList.add('is-entering');
+                    void s.offsetWidth;
+                    s.classList.remove('is-entering');
+                    countUp(s);
+                }
+                s.classList.toggle('is-active', on);
+            });
             if (mobile.matches && fromUser) {
                 const t = tabs[current];
                 list.scrollTo({ left: t.offsetLeft - (list.clientWidth - t.clientWidth) / 2, behavior: reduce ? 'auto' : 'smooth' });
@@ -125,8 +148,17 @@ const SCREENS = { participation: ParticipationScreen, engagement: ActivityScreen
     .feats { display: grid; gap: var(--space-6); justify-items: center; }
     .phone-col { display: grid; justify-items: center; gap: var(--space-3); }
     .screens { position: absolute; inset: 0; }
-    .screen { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity 0.45s var(--ease), visibility 0s linear 0.45s; }
-    .screen.is-active { opacity: 1; visibility: visible; transition: opacity 0.45s var(--ease), visibility 0s; }
+    /* Cambio de pantalla como un push de iOS: la nueva entra desde la derecha con un resorte suave,
+       la anterior se corre un poco a la izquierda y se desvanece. */
+    .screen {
+        position: absolute; inset: 0; opacity: 0; visibility: hidden; transform: translateX(-6%) scale(0.98);
+        transition: opacity 0.35s var(--ease), transform 0.5s var(--ease), visibility 0s linear 0.5s;
+    }
+    .screen.is-active {
+        opacity: 1; visibility: visible; transform: none;
+        transition: opacity 0.4s var(--ease), transform 0.7s var(--ease-ios, var(--ease)), visibility 0s;
+    }
+    .screen.is-entering { transform: translateX(9%); opacity: 0; transition: none; }
 
     .list { width: 100%; display: flex; gap: var(--space-3); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding: 4px var(--gutter) 8px; margin-inline: calc(var(--gutter) * -1); }
     .list::-webkit-scrollbar { display: none; }

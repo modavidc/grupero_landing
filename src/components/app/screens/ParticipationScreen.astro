@@ -14,10 +14,13 @@ const podium = [
     { i: 'R', name: 'Rosa', n: 361, h: 60, tone: 'c', place: 3 },
 ];
 const rest = [
-    { p: 4, i: 'M', name: 'Mateo', n: 233, w: 38 },
-    { p: 5, i: 'C', name: 'Carla', n: 198, w: 32 },
-    { p: 6, i: 'S', name: 'Sofía', n: 151, w: 25 },
+    { p: 4, i: 'M', name: 'Mateo', n: 233, w: 38, tr: [4, 5, 5, 6, 7, 8] },
+    { p: 5, i: 'C', name: 'Carla', n: 198, w: 32, tr: [7, 6, 7, 6, 6, 7] },
+    { p: 6, i: 'S', name: 'Sofía', n: 151, w: 25, tr: [8, 7, 6, 4, 3, 2] },
 ];
+// Tendencia de cada persona: 6 semanas en una línea chica.
+const spark = (v: number[]) => v.map((y, i) => `${i ? 'L' : 'M'}${(i * 9).toFixed(0)} ${(20 - y * 2).toFixed(0)}`).join(' ');
+const dir = (v: number[]) => (v[v.length - 1] > v[0] + 1 ? 'up' : v[v.length - 1] < v[0] - 1 ? 'down' : 'flat');
 ---
 <div class="app">
     <div class="app-scroll">
@@ -53,6 +56,7 @@ const rest = [
                 <div class="app-row">
                     <span class="pos">{r.p}</span>
                     <div class="main"><p class="name">{r.name}</p><b class="app-bar" style={`width:${r.w}%`}></b></div>
+                    <svg class:list={['trend', `trend--${dir(r.tr)}`]} width="46" height="22" viewBox="-1 0 47 22" aria-hidden="true"><path d={spark(r.tr)} pathLength="1" /></svg>
                     <span class="end">{r.n}</span>
                 </div>
             ))}
@@ -78,4 +82,9 @@ const rest = [
     .pos { width: 24px; text-align: center; font-family: var(--font-ios-rounded); font-size: 17px; font-weight: 700; color: var(--ios-label-2); }
     .rest .app-row + .app-row::before { left: 52px; }
     .rest .app-bar { margin-top: 6px; }
+    .trend path { fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .trend--up path { stroke: var(--green-600); }
+    .trend--flat path { stroke: var(--ios-label-3); }
+    .trend--down path { stroke: var(--signal-amber); }
+    .rest .end { min-width: 38px; text-align: right; }
 </style>

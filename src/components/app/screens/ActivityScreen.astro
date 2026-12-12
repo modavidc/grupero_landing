@@ -10,8 +10,8 @@ const t = screens[langFromUrl(Astro.url)].activity;
 
 const people = [
     { i: 'C', name: 'Carla', meta: t.people[0], tone: 'a', dot: 'green' },
-    { i: 'P', name: 'Pedro', meta: t.people[1], tone: 'b', dot: 'amber' },
-    { i: 'J', name: 'Juan', meta: t.people[2], tone: 'a', dot: 'red', alert: true },
+    { i: 'P', name: 'Pedro', meta: t.people[1], tone: 'b', dot: 'green' },
+    { i: 'J', name: 'Juan', meta: t.people[2], tone: 'a', dot: 'amber', alert: true },
     { i: 'L', name: 'Lucía', meta: t.people[3], tone: 'c', dot: 'red' },
 ];
 ---
@@ -21,10 +21,11 @@ const people = [
         <InnerNav title={t.title} sub={t.sub} />
 
         <div class="app-card summary">
-            <div class="s-col"><p class="app-big g">31</p><p class="app-meta">{t.legend[0]}</p></div>
-            <div class="s-col"><p class="app-big a">14</p><p class="app-meta">{t.legend[1]}</p></div>
-            <div class="s-col"><p class="app-big r">11</p><p class="app-meta">{t.legend[2]}</p></div>
-            <div class="sem-bar"><span class="g" style="flex:31"></span><span class="a" style="flex:14"></span><span class="r" style="flex:11"></span></div>
+            <div class="s-col"><p class="app-big g" data-count="38">38</p><p class="app-meta">{t.legend[0]}</p></div>
+            <div class="s-col"><p class="app-big a" data-count="11">11</p><p class="app-meta">{t.legend[1]}</p></div>
+            <div class="s-col"><p class="app-big r" data-count="7">7</p><p class="app-meta">{t.legend[2]}</p></div>
+            <div class="sem-bar"><span class="g" style="flex:38"></span><span class="a" style="flex:11"></span><span class="r" style="flex:7"></span></div>
+            <p class="rule">{t.rule}</p>
         </div>
 
         <div class="app-seg"><span class="on">{t.seg[0]}</span><span>{t.seg[1]}</span><span>{t.seg[2]}</span></div>
@@ -34,7 +35,7 @@ const people = [
                 <div class:list={['app-row', p.alert && 'alert-row']}>
                     <span class:list={['app-av', `app-av--${p.tone}`]}>{p.i}<i class:list={['app-dot', `app-dot--${p.dot}`]}></i></span>
                     <div class="main"><p class="name">{p.name}</p><p class="meta">{p.meta}</p></div>
-                    {p.alert ? <span class="app-pill app-pill--red">{t.silence}</span> : <svg class="app-chev" width="8" height="14" viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m1 1 6 6-6 6"/></svg>}
+                    {p.alert ? <span class="app-pill app-pill--amber">{t.silence}</span> : <svg class="app-chev" width="8" height="14" viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m1 1 6 6-6 6"/></svg>}
                 </div>
             ))}
         </div>
@@ -58,7 +59,8 @@ const people = [
     .sem-bar .g { background: var(--signal-green); } .sem-bar .a { background: var(--signal-amber); } .sem-bar .r { background: var(--signal-red); }
     .people { margin-top: 14px; }
     .people .app-row + .app-row::before { left: 68px; }
-    .alert-row { background: linear-gradient(90deg, var(--red-100), transparent 80%); }
+    .alert-row { background: linear-gradient(90deg, var(--amber-100), transparent 80%); }
+    .rule { grid-column: 1 / -1; margin-top: 10px; font-size: 12px; color: var(--ios-label-2); }
     .gone { display: flex; align-items: center; gap: 12px; }
     .gone .main { flex: 1; }
     .stack { display: flex; }

@@ -203,3 +203,55 @@
 .motion .feat-phone .screen.is-active .ring { animation: ring-fill 1.4s var(--ease-out) 200ms both; }
 .motion .feat-phone .screen.is-active .heat i { animation: pop-in 0.45s var(--ease-out) both; animation-delay: calc(250ms + var(--i, 0) * 9ms); }
 @keyframes pop-in { from { opacity: 0; transform: scale(0.4); } }
+
+/* ---------- Resorte de iOS ---------- */
+/* Curva de resorte crítico-suave, parecida a la de UIKit (respuesta 0.5, amortiguación 0.85). */
+:root {
+    --ease-ios: linear(0, 0.006, 0.025 2.8%, 0.101 6.1%, 0.539 18.9%, 0.721 25.3%, 0.849 31.5%, 0.937 38.1%, 0.968 41.8%, 0.991 45.7%, 1.006 50.1%, 1.015 55%, 1.017 63.9%, 1.001 85.9%, 1);
+}
+@keyframes arc-draw { from { stroke-dasharray: 0 1; } }
+@keyframes line-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes rise-soft { from { opacity: 0; transform: translateY(10px); } }
+@keyframes node-pop { 0% { transform: scale(0); } 60% { transform: scale(1.18); } 100% { transform: scale(1); } }
+@keyframes bubble-in { from { opacity: 0; transform: translateY(14px) scale(0.92); transform-origin: right bottom; } }
+
+/* Pantallas del hero y de "Qué te dice": cada gráfico se dibuja al entrar. */
+.motion .feat-phone .screen.is-active .rings .arc { animation: arc-draw 1.5s var(--ease-ios) both; animation-delay: calc(250ms + var(--i, 0) * 140ms); }
+.motion .feat-phone .screen.is-active .part { animation: rise-soft 0.6s var(--ease-out) both; }
+.motion .feat-phone .screen.is-active .part:nth-of-type(2) { animation-delay: 350ms; }
+.motion .feat-phone .screen.is-active .part:nth-of-type(3) { animation-delay: 480ms; }
+.motion .feat-phone .screen.is-active .part:nth-of-type(4) { animation-delay: 610ms; }
+.motion .feat-phone .screen.is-active .chip { animation: chip-in 0.55s var(--ease-ios) both; }
+.motion .feat-phone .screen.is-active .chip:nth-child(2) { animation-delay: 70ms; }
+.motion .feat-phone .screen.is-active .chip:nth-child(3) { animation-delay: 140ms; }
+
+/* Línea de tiempo: el riel crece y los puntos aparecen con rebote. */
+.motion .feat-phone .screen.is-active .rail { animation: grow-y-top 0.9s var(--ease-out) 150ms both; }
+@keyframes grow-y-top { from { transform: scaleY(0); } }
+.motion .feat-phone .screen.is-active .ev { animation: rise-soft 0.55s var(--ease-out) both; animation-delay: calc(200ms + var(--i, 0) * 160ms); }
+.motion .feat-phone .screen.is-active .node { animation: node-pop 0.5s var(--ease-out) both; animation-delay: calc(260ms + var(--i, 0) * 160ms); }
+.motion .feat-phone .screen.is-active .quote { animation: bubble-in 0.6s var(--ease-ios) 700ms both; }
+.motion .feat-phone .screen.is-active .faces > * { animation: node-pop 0.45s var(--ease-out) both; }
+.motion .feat-phone .screen.is-active .faces > :nth-child(1) { animation-delay: 520ms; }
+.motion .feat-phone .screen.is-active .faces > :nth-child(2) { animation-delay: 580ms; }
+.motion .feat-phone .screen.is-active .faces > :nth-child(3) { animation-delay: 640ms; }
+.motion .feat-phone .screen.is-active .faces > :nth-child(4) { animation-delay: 700ms; }
+
+/* AMIVA AI: la pregunta entra como un mensaje enviado y la respuesta se arma por partes. */
+.motion .feat-phone .screen.is-active .ask { animation: bubble-in 0.55s var(--ease-ios) 100ms both; }
+.motion .feat-phone .screen.is-active .used > * { animation: chip-in 0.45s var(--ease-ios) both; animation-delay: 380ms; }
+.motion .feat-phone .screen.is-active .used > :nth-child(n+3) { animation-delay: 460ms; }
+.motion .feat-phone .screen.is-active .used > :nth-child(n+4) { animation-delay: 540ms; }
+.motion .feat-phone .screen.is-active .answer > * { animation: rise-soft 0.5s var(--ease-out) both; animation-delay: 650ms; }
+.motion .feat-phone .screen.is-active .answer > :nth-child(n+3) { animation-delay: 900ms; }
+.motion .feat-phone .screen.is-active .answer > :nth-child(n+4) { animation-delay: 1150ms; }
+.motion .feat-phone .screen.is-active .answer > :nth-child(n+6) { animation-delay: 1400ms; }
+.motion .feat-phone .screen.is-active .answer > :nth-child(n+8) { animation-delay: 1600ms; }
+.motion .feat-phone .screen.is-active .wk-bar { animation: grow-y 0.8s var(--ease-ios) both; animation-delay: calc(750ms + var(--i, 0) * 90ms); }
+.motion .feat-phone .screen.is-active .drop { animation: chip-in 0.5s var(--ease-ios) 1150ms both; }
+
+/* Líneas de tendencia que se dibujan. */
+.motion .feat-phone .screen.is-active :is(.ln--in, .trend path) { stroke-dasharray: 1; animation: line-draw 1.3s var(--ease-out) 300ms both; }
+.motion .feat-phone .screen.is-active .ln--out { animation: fade-in 0.9s var(--ease-out) 250ms both; }
+.motion .feat-phone .screen.is-active .end--in { transform-box: fill-box; transform-origin: center; animation: node-pop 0.5s var(--ease-out) 1500ms both; }
+.motion .feat-phone .screen.is-active .move { animation: bubble-in 0.6s var(--ease-ios) 150ms both; }

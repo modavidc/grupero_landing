@@ -18,7 +18,7 @@ const [lx, ly] = pts[pts.length - 1];
 
 const others = [
     { i: 'L', name: h.others[0], meta: h.others[1], tone: 'violet', dot: 'red' },
-    { i: 'P', name: h.others[2], meta: h.others[3], tone: 'blue', dot: 'amber' },
+    { i: 'T', name: h.others[2], meta: h.others[3], tone: 'blue', dot: 'amber' },
 ];
 ---
 <div class="app group">
@@ -68,18 +68,18 @@ const others = [
                 <circle class="spark-dot" cx={lx} cy={ly} r="4.5" />
             </svg>
             <div class="hc-axis">{h.axis.map((a) => <span>{a}</span>)}</div>
-            <div class="sem-bar"><span class="g" style="flex:31"></span><span class="a" style="flex:14"></span><span class="r" style="flex:11"></span></div>
+            <div class="sem-bar"><span class="g" style="flex:38"></span><span class="a" style="flex:11"></span><span class="r" style="flex:7"></span></div>
             <div class="sem-legend">
-                <span><i class="g"></i><b>31</b> {h.legend[0]}</span>
-                <span><i class="a"></i><b>14</b> {h.legend[1]}</span>
-                <span><i class="r"></i><b>11</b> {h.legend[2]}</span>
+                <span><i class="g"></i><b>38</b> {h.legend[0]}</span>
+                <span><i class="a"></i><b>11</b> {h.legend[1]}</span>
+                <span><i class="r"></i><b>7</b> {h.legend[2]}</span>
             </div>
         </div>
 
         <p class="app-head">{h.review}</p>
         <div class="app-list review">
             <div class="app-row alert focus">
-                <span class="av av--teal">J<i class="dot dot--red"></i></span>
+                <span class="av av--teal">J<i class="dot dot--amber"></i></span>
                 <div class="main">
                     <p class="name"><b>{h.juan[0]}</b> {h.juan[1]}</p>
                     <p class="meta">{h.juanMeta}</p>
@@ -158,7 +158,7 @@ const others = [
     .dot { position: absolute; right: -1px; bottom: -1px; width: 13px; height: 13px; border-radius: 50%; border: 2.5px solid var(--white); }
     .dot--red { background: var(--signal-red); } .dot--amber { background: var(--signal-amber); }
     .review .app-row + .app-row::before { left: 68px; }
-    .focus { background: linear-gradient(90deg, var(--red-100), transparent 75%); }
+    .focus { background: linear-gradient(90deg, var(--amber-100), transparent 75%); }
     .focus .name { font-size: 16px; }
     .focus .name b { font-weight: 700; }
 
