@@ -1,0 +1,71 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import PageHero from '../../components/PageHero.astro';
+import DownloadCta from '../../components/DownloadCta.astro';
+
+// Refleja el CHANGELOG de grupero_app: solo lo que está en la versión publicada. El asistente de preguntas queda fuera porque se va a reemplazar.
+const release = {
+    version: '0.1.0',
+    date: '13 de abril de 2026',
+    iso: '2026-04-13',
+    title: 'Primera versión',
+    lead: 'La primera versión de AMIVA, para iPhone y Android.',
+    groups: [
+        { title: 'Importar chats', items: ['Abrir chats de WhatsApp en .txt o .zip', 'Compartir directo desde WhatsApp', 'Detección automática del formato de fecha', 'Chats en español'] },
+        { title: 'Análisis del grupo', items: ['Mensajes, palabras, participantes y duración', 'Ranking por mensajes y palabras', 'Participante más activo', 'Mensajes eliminados y editados', 'Archivos y enlaces compartidos, por tipo'] },
+        { title: 'Actividad en el tiempo', items: ['Actividad por hora del día y por día de la semana', 'Gráfico de mensajes por fecha', 'Días más activos'] },
+        { title: 'Emojis y palabras', items: ['Emojis más usados, en el grupo y por persona', 'Palabras más frecuentes', 'Nube de palabras'] },
+        { title: 'Detección', items: ['Tipo de grupo: general o deportivo', 'Eventos en el chat', 'Patrones de recordatorios', 'Preguntas frecuentes'] },
+        { title: 'Grupos deportivos', items: ['Detección de grupos de fútbol, vóley, básquet y tenis', 'Análisis de eventos deportivos', 'Tiempo promedio de llenado de cupos', 'Tasa de llenado'] },
+        { title: 'Historial', items: ['Análisis guardados', 'Comparación entre análisis del mismo grupo', 'Cuántas veces analizaste un grupo y desde cuándo'] },
+        { title: 'Exportar', items: ['PDF del análisis', 'Datos en CSV', 'Compartir resultados'] },
+        { title: 'Interfaz', items: ['Modo claro y oscuro', 'Navegación por pestañas: Grupos, Importar y Perfil', 'Gráficos interactivos'] },
+    ],
+};
+---
+<Layout title="Novedades" description="Qué trae cada versión de AMIVA. La versión 0.1.0 incluye importación de chats, análisis de participación, actividad, eventos, grupos deportivos y exportación.">
+    <PageHero title="Qué hay en cada versión." lead="Lo que cambia en AMIVA, versión por versión. Solo lo que ya puedes usar." />
+    <section class="container body" aria-label="Versiones">
+        <article class="release">
+            <div class="meta">
+                <span class="badge">Actual</span>
+                <p class="v">v{release.version}</p>
+                <time datetime={release.iso}>{release.date}</time>
+            </div>
+            <div class="content">
+                <h2>{release.title}</h2>
+                <p class="lead">{release.lead}</p>
+                <div class="groups">
+                    {release.groups.map((g) => (
+                        <section>
+                            <h3>{g.title}</h3>
+                            <ul>{g.items.map((i) => <li>{i}</li>)}</ul>
+                        </section>
+                    ))}
+                </div>
+            </div>
+        </article>
+        <aside class="next">
+            <h2>Lo que sigue</h2>
+            <p>La próxima versión sale de lo que nos cuenten quienes la usan: correcciones de errores y mejoras en lo que más usen. No anunciamos funciones antes de que existan.</p>
+        </aside>
+    </section>
+    <DownloadCta />
+</Layout>
+<style>
+    .body { padding-block: var(--space-7) var(--space-6); display: grid; gap: var(--space-6); }
+    .release { display: grid; gap: var(--space-5); padding: clamp(20px, 4vw, 40px); background: var(--white); border: 1px solid var(--line); border-radius: var(--radius-2xl); }
+    .meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
+    .v { font-family: var(--font-display); font-weight: 700; font-size: var(--text-2xl); }
+    time { color: var(--ink-3); font-size: var(--text-sm); }
+    .content { display: grid; gap: var(--space-3); }
+    .groups { display: grid; gap: var(--space-5); margin-top: var(--space-4); }
+    .groups h3 { font-size: var(--text-base); font-family: var(--font-body); font-weight: 600; letter-spacing: 0; margin-bottom: var(--space-2); }
+    .groups ul { padding-left: 1.1em; color: var(--ink-2); font-size: var(--text-sm); display: grid; gap: 4px; }
+    .groups li::marker { color: var(--green-600); }
+    .next { padding: var(--space-5) var(--space-6); border-radius: var(--radius-xl); background: var(--paper-2); }
+    .next h2 { font-size: var(--text-xl); margin-bottom: var(--space-2); }
+    .next p { color: var(--ink-2); max-width: 65ch; }
+    @media (min-width: 720px) { .groups { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1000px) { .release { grid-template-columns: 200px 1fr; } .meta { flex-direction: column; align-items: flex-start; } .groups { grid-template-columns: repeat(3, 1fr); } }
+</style>

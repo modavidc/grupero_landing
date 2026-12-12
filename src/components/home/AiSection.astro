@@ -1,0 +1,46 @@
+---
+import Section from '../ui/Section.astro';
+import IPhone from '../device/IPhone.astro';
+import AiScreen from '../app/screens/AiScreen.astro';
+import { langFromUrl, ui } from '../../i18n';
+import { home } from '../../i18n/home';
+const lang = langFromUrl(Astro.url);
+const ai = home[lang].ai;
+---
+<Section id={ai.id} tone="dark" title={ai.title} lead={ai.lead}>
+    <div class="layout">
+        <figure class="phone" data-reveal>
+            <IPhone width={300} label={ai.phoneLabel}><AiScreen /></IPhone>
+            <figcaption class="illustration-note">{ui[lang].illustration}</figcaption>
+        </figure>
+        <div class="side">
+            <ul class="points" role="list">
+                {ai.points.map((p, i) => (
+                    <li data-reveal style={`--i:${i}`}><h3>{p.title}</h3><p>{p.body}</p></li>
+                ))}
+            </ul>
+            <aside class="disclosure" data-reveal>
+                <h3>{ai.disclosure.title}</h3>
+                <p>{ai.disclosure.body}</p>
+            </aside>
+        </div>
+    </div>
+</Section>
+
+<style>
+    .layout { display: grid; gap: var(--space-7); align-items: start; }
+    .phone { margin: 0; display: grid; justify-items: center; gap: var(--space-3); }
+    .side { display: grid; gap: var(--space-6); }
+    .points { display: grid; border-top: 1px solid rgb(255 255 255 / 0.25); }
+    .points li { padding: var(--space-5) 0; border-bottom: 1px solid rgb(255 255 255 / 0.15); }
+    .points h3 { font-size: var(--text-lg); color: var(--white); margin-bottom: 4px; }
+    .points p { color: var(--on-dark-2); }
+    .disclosure { padding: var(--space-5); border: 1px solid var(--mint-400); border-radius: var(--radius-lg); }
+    .disclosure h3 { font-size: var(--text-base); color: var(--mint-400); margin-bottom: var(--space-2); }
+    .disclosure p { color: var(--on-dark); }
+    @media (min-width: 900px) {
+        .layout { grid-template-columns: auto 1fr; gap: var(--space-8); }
+        .phone { position: sticky; top: 96px; }
+    }
+    @media (max-width: 380px) { .phone :global(.iphone) { --w: 272 !important; } }
+</style>

@@ -1,0 +1,18 @@
+---
+import Icon from './Icon.astro';
+interface Props {
+    href: string;
+    variant?: 'primary' | 'ghost' | 'light';
+    size?: 'sm' | 'md' | 'lg';
+    arrow?: boolean;
+    external?: boolean;
+    class?: string;
+}
+const { href, variant = 'primary', size = 'md', arrow = false, external = false, class: className } = Astro.props;
+const classes = ['btn', variant !== 'primary' && `btn--${variant}`, size !== 'md' && `btn--${size}`, className].filter(Boolean).join(' ');
+---
+<a href={href} class={classes} {...(external ? { target: '_blank', rel: 'noopener' } : {})}>
+    <slot />
+    {arrow && <Icon name="arrow-right" class="arrow" />}
+    {external && <span class="sr-only">(se abre en otra pestaña)</span>}
+</a>

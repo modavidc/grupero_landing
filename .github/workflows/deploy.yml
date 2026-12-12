@@ -1,0 +1,77 @@
+name: Deploy
+
+# Publica main en el servidor. Por ahora solo se dispara a mano (Actions → Deploy → Run workflow)
+# y pide aprobación en el entorno "production". Un agente nunca lo dispara.
+#
+# Secretos (Settings → Secrets and variables → Actions):
+#   SSH_HOST         IP o nombre del servidor
+#   SSH_USER         usuario con acceso al repo y a docker
+#   SSH_KEY          llave privada de deploy (solo para esto)
+#   SSH_KNOWN_HOSTS  salida de `ssh-keyscan -H <host>`, para no confiar a ciegas en el servidor
+# Variables:
+#   DEPLOY_PATH      carpeta del repo en el servidor (ej.: /home/<usuario>/<carpeta-del-repo>)
+#   SITE_URL         URL pública para la verificación final (ej.: https://amiva.modavidc.com)
+#   SSH_PORT         opcional, 22 por defecto
+
+on:
+    workflow_dispatch:
+
+permissions:
+    contents: read
+
+concurrency:
+    group: deploy-production
+    cancel-in-progress: false
+
+jobs:
+    ci:
+        name: CI
+        uses: ./.github/workflows/ci.yml
+
+    deploy:
+        name: Publicar main
+        needs: ci
+        if: github.ref == 'refs/heads/main'
+        runs-on: ubuntu-latest
+        timeout-minutes: 20
+        environment:
+            name: production
+            url: ${{ vars.SITE_URL }}
+        steps:
+            - name: Configurar SSH
+              env:
+                  SSH_KEY: ${{ secrets.SSH_KEY }}
+                  SSH_KNOWN_HOSTS: ${{ secrets.SSH_KNOWN_HOSTS }}
+              run: |
+                  install -m 700 -d ~/.ssh
+                  printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy_key
+                  chmod 600 ~/.ssh/deploy_key
+                  printf '%s\n' "$SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts
+
+            # Los mismos pasos de docs/DEPLOYMENT.md. No cambia Docker ni Traefik.
+            - name: Actualizar y reconstruir en el servidor
+              env:
+                  HOST: ${{ secrets.SSH_HOST }}
+                  USER: ${{ secrets.SSH_USER }}
+                  PORT: ${{ vars.SSH_PORT || '22' }}
+                  DEPLOY_PATH: ${{ vars.DEPLOY_PATH }}
+                  SHA: ${{ github.sha }}
+              run: |
+                  ssh -i ~/.ssh/deploy_key -p "$PORT" -o StrictHostKeyChecking=yes "$USER@$HOST" \
+                    "set -e; cd '$DEPLOY_PATH'; git fetch --quiet origin main; git checkout --quiet main; git merge --ff-only --quiet '$SHA'; docker-compose -f docker-compose.prod.yml up -d --build"
+
+            - name: Verificar que la web responde
+              env:
+                  SITE_URL: ${{ vars.SITE_URL }}
+              run: |
+                  for i in 1 2 3 4 5 6; do
+                    if curl --fail --silent --show-error --max-time 15 "$SITE_URL" -o page.html; then break; fi
+                    echo "Todavía no responde, reintento ($i)"; sleep 10
+                  done
+                  test -s page.html || { echo "::error::$SITE_URL no respondió"; exit 1; }
+                  grep -q '<title>Amiva' page.html || { echo "::error::La página no tiene el título de Amiva"; exit 1; }
+                  echo "OK: $SITE_URL responde con la versión ${GITHUB_SHA::7}"
+
+            - name: Borrar la llave
+              if: always()
+              run: rm -f ~/.ssh/deploy_key

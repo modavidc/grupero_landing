@@ -36,8 +36,8 @@ docker-compose -f docker-compose.prod.yml up -d
 
 ```bash
 # En tu máquina local o CI/CD
-docker build -t tu-usuario/grupero-landing:latest .
-docker push tu-usuario/grupero-landing:latest
+docker build -t tu-usuario/amiva-landing:latest .
+docker push tu-usuario/amiva-landing:latest
 ```
 
 #### 2.2 Usar imagen pre-construida en docker-compose
@@ -47,7 +47,7 @@ Edita `docker-compose.prod.yml`:
 ```yaml
 services:
   grupero-landing:
-    image: tu-usuario/grupero-landing:latest  # En lugar de build
+    image: tu-usuario/amiva-landing:latest  # En lugar de build
     # ... resto de configuración
 ```
 
@@ -64,14 +64,14 @@ docker-compose -f docker-compose.prod.yml up -d
 
 ```bash
 # En tu máquina local
-docker build -t grupero-landing:latest .
-docker save grupero-landing:latest -o grupero-landing.tar
+docker build -t amiva-landing:latest .
+docker save amiva-landing:latest -o amiva-landing.tar
 
 # Subir al servidor
-scp grupero-landing.tar usuario@servidor:/ruta/
+scp amiva-landing.tar usuario@servidor:/ruta/
 
 # En el servidor
-docker load -i grupero-landing.tar
+docker load -i amiva-landing.tar
 docker-compose -f docker-compose.prod.yml up -d
 ```
 
@@ -94,8 +94,8 @@ git push -u origin main
 ```bash
 # Clonar el repositorio
 cd /ruta/donde/quieres/el/proyecto
-git clone <tu-repositorio-git> grupero-landing
-cd grupero-landing
+git clone <tu-repositorio-git> amiva-landing
+cd amiva-landing
 
 # Crear archivo .env con tu dominio
 cp .env.example .env
@@ -136,7 +136,7 @@ docker-compose -f docker-compose.prod.yml up -d
 
 ```bash
 # En tu máquina local, comprimir el proyecto
-tar -czf grupero-landing.tar.gz \
+tar -czf amiva-landing.tar.gz \
   --exclude='node_modules' \
   --exclude='dist' \
   --exclude='.astro' \
@@ -145,12 +145,12 @@ tar -czf grupero-landing.tar.gz \
   .
 
 # Subir al servidor (usando scp, rsync, etc.)
-scp grupero-landing.tar.gz usuario@servidor:/ruta/destino/
+scp amiva-landing.tar.gz usuario@servidor:/ruta/destino/
 
 # En el servidor
 cd /ruta/destino
-tar -xzf grupero-landing.tar.gz
-cd grupero-landing
+tar -xzf amiva-landing.tar.gz
+cd amiva-landing
 cp .env.example .env
 nano .env  # Configura tu dominio
 
@@ -176,7 +176,7 @@ docker-compose -f docker-compose.prod.yml up -d --build
 ### Ver imágenes construidas
 
 ```bash
-docker images | grep grupero-landing
+docker images | grep amiva-landing
 ```
 
 ### Limpiar imágenes antiguas (liberar espacio)

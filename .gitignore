@@ -24,4 +24,7 @@ pnpm-debug.log*
 .idea/
 
 # claude
-.claude/
+.claude/settings.local.json
+
+# Informes locales de Lighthouse CI
+.lighthouseci/

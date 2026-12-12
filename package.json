@@ -1,5 +1,5 @@
 {
-  "name": "grupero_landing",
+  "name": "amiva-landing",
   "type": "module",
   "version": "0.0.1",
   "engines": {
@@ -9,10 +9,29 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "check": "astro check && node scripts/check-claims.mjs",
+    "check:claims": "node scripts/check-claims.mjs",
+    "check:links": "node scripts/check-links.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.2",
+    "@fontsource-variable/atkinson-hyperlegible-next": "^5.3.1",
+    "@fontsource-variable/bricolage-grotesque": "^5.3.1",
     "astro": "^6.1.5"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "typescript": "^5.9.3"
+  },
+  "allowScripts": {
+    "esbuild@0.27.7": true,
+    "sharp@0.34.5": true,
+    "fsevents@2.3.3": true
+  },
+  "overrides": {
+    "@astrojs/check": {
+      "@astrojs/language-server": "2.16.16"
+    }
   }
 }

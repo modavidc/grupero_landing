@@ -1,0 +1,176 @@
+---
+// Réplica de la pantalla de un grupo en Amiva (pestaña Resumen). Datos y nombres ficticios.
+import './app.css';
+import StatusBar from './StatusBar.astro';
+import TabBar from './TabBar.astro';
+import { langFromUrl } from '../../i18n';
+import { screens } from '../../i18n/screens';
+const s = screens[langFromUrl(Astro.url)];
+const h = s.hero;
+
+// Mensajes por día en los últimos 30 días: picos los martes y una caída a mitad de mes.
+const days = [120, 194, 128, 131, 134, 136, 137, 138, 208, 136, 134, 97, 93, 90, 86, 152, 113, 109, 106, 104, 103, 102, 172, 103, 125, 128, 131, 135, 139, 213];
+const W = 338, H = 64, max = 230;
+const pts = days.map((v, i) => [ (i / (days.length - 1)) * W, H - (v / max) * H ] as const);
+const line = pts.map(([x, y], i) => `${i ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}`).join(' ');
+const area = `${line} L${W} ${H} L0 ${H} Z`;
+const [lx, ly] = pts[pts.length - 1];
+
+const others = [
+    { i: 'L', name: h.others[0], meta: h.others[1], tone: 'violet', dot: 'red' },
+    { i: 'T', name: h.others[2], meta: h.others[3], tone: 'blue', dot: 'amber' },
+];
+---
+<div class="app group">
+    <div class="app-scroll">
+        <StatusBar />
+        <div class="bar">
+            <span class="back">
+                <svg width="12" height="20" viewBox="0 0 13 21" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M10.5 2.5 2.5 10.5l8 8"/></svg>
+            </span>
+            <span class="g-avatar">3B</span>
+            <div class="g-id">
+                <p class="g-name">{s.group}</p>
+                <p class="g-meta">{h.meta}</p>
+            </div>
+            <span class="app-circle">
+                <svg width="18" height="4" viewBox="0 0 18 4" fill="currentColor"><circle cx="2" cy="2" r="2"/><circle cx="9" cy="2" r="2"/><circle cx="16" cy="2" r="2"/></svg>
+            </span>
+        </div>
+
+        <div class="range">
+            <span class="range-pill">{h.range}
+                <svg width="10" height="6" viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m1 1 4 4 4-4"/></svg>
+            </span>
+            <span class="range-meta">{h.analyzed}</span>
+        </div>
+
+        <div class="hero-card">
+            <div class="hc-top">
+                <div>
+                    <p class="hc-label">{h.health}</p>
+                    <p class="hc-score"><span data-count="78">78</span><small>/100</small></p>
+                </div>
+                <span class="hc-trend">
+                    <svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9 6 5l2 2 3-4"/><path d="M8 3h3v3"/></svg>
+                    {h.trend}
+                </span>
+            </div>
+            <svg class="spark" viewBox={`0 -6 ${W} ${H + 10}`} preserveAspectRatio="none" aria-hidden="true">
+                <defs>
+                    <linearGradient id="spark-fill" x1="0" x2="0" y1="0" y2="1">
+                        <stop offset="0" stop-color="currentColor" stop-opacity="0.35" />
+                        <stop offset="1" stop-color="currentColor" stop-opacity="0" />
+                    </linearGradient>
+                </defs>
+                <path class="spark-area" d={area} fill="url(#spark-fill)" />
+                <path class="spark-line" d={line} fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" pathLength="1" />
+                <circle class="spark-dot" cx={lx} cy={ly} r="4.5" />
+            </svg>
+            <div class="hc-axis">{h.axis.map((a) => <span>{a}</span>)}</div>
+            <div class="sem-bar"><span class="g" style="flex:38"></span><span class="a" style="flex:11"></span><span class="r" style="flex:7"></span></div>
+            <div class="sem-legend">
+                <span><i class="g"></i><b>38</b> {h.legend[0]}</span>
+                <span><i class="a"></i><b>11</b> {h.legend[1]}</span>
+                <span><i class="r"></i><b>7</b> {h.legend[2]}</span>
+            </div>
+        </div>
+
+        <p class="app-head">{h.review}</p>
+        <div class="app-list review">
+            <div class="app-row alert focus">
+                <span class="av av--teal">J<i class="dot dot--amber"></i></span>
+                <div class="main">
+                    <p class="name"><b>{h.juan[0]}</b> {h.juan[1]}</p>
+                    <p class="meta">{h.juanMeta}</p>
+                </div>
+                <svg class="app-chev" width="8" height="14" viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m1 1 6 6-6 6"/></svg>
+            </div>
+            {others.map((p) => (
+                <div class="app-row alert">
+                    <span class:list={['av', `av--${p.tone}`]}>{p.i}<i class:list={['dot', `dot--${p.dot}`]}></i></span>
+                    <div class="main"><p class="name">{p.name}</p><p class="meta">{p.meta}</p></div>
+                    <svg class="app-chev" width="8" height="14" viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m1 1 6 6-6 6"/></svg>
+                </div>
+            ))}
+        </div>
+
+        <div class="tiles">
+            <div class="tile">
+                <p class="t-label">{h.topLabel}</p>
+                <div class="stack"><span class="av av--teal">A</span><span class="av av--blue">D</span><span class="av av--violet">R</span></div>
+                <p class="t-strong">{h.topValue}</p>
+                <p class="t-meta">{h.topMeta}</p>
+            </div>
+            <div class="tile">
+                <p class="t-label">{h.peakLabel}</p>
+                <div class="heat">
+                    {[1, 2, 3, 5, 4, 2, 1].map((h) => <i style={`--h:${h}`}></i>)}
+                </div>
+                <p class="t-strong">{h.peakValue}</p>
+                <p class="t-meta">{h.peakMeta}</p>
+            </div>
+        </div>
+    </div>
+    <TabBar active="grupos" />
+</div>
+
+<style>
+    /* Encabezado compacto, como un chat de iOS */
+    .bar { display: flex; align-items: center; gap: 10px; height: 52px; padding: 0 16px 0 10px; }
+    .back { color: var(--green-600); display: grid; place-items: center; width: 22px; }
+    .g-avatar { flex: none; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; font-size: 15px; font-weight: 700; color: var(--green-700); background: var(--mint-100); }
+    .g-id { flex: 1; min-width: 0; }
+    .g-name { font-size: 19px; font-weight: 700; letter-spacing: -0.02em; line-height: 23px; }
+    .g-meta { font-size: 13px; color: var(--ios-label-2); line-height: 17px; }
+
+    .range { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px 0 16px; }
+    .range-pill { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; background: var(--white); font-size: 14px; font-weight: 600; box-shadow: 0 0 0 0.5px var(--ios-separator); }
+    .range-meta { font-size: 13px; color: var(--ios-label-2); }
+
+    /* Tarjeta protagonista */
+    .hero-card {
+        margin: 14px 16px 0; padding: 18px 18px 16px; border-radius: 26px; color: var(--on-dark);
+        background: radial-gradient(120% 90% at 100% 0%, var(--forest-700), transparent 60%), linear-gradient(165deg, var(--forest-800), var(--forest-950));
+        box-shadow: 0 14px 30px -14px rgb(7 36 26 / 0.55), inset 0 0.5px 0 rgb(255 255 255 / 0.12);
+    }
+    .hc-top { display: flex; align-items: flex-start; justify-content: space-between; }
+    .hc-label { font-size: 13px; font-weight: 600; color: var(--on-dark-2); text-transform: uppercase; letter-spacing: 0.04em; }
+    .hc-score { margin-top: 2px; font-family: var(--font-ios-rounded); font-size: 52px; font-weight: 700; line-height: 1; letter-spacing: -0.03em; color: var(--white); font-variant-numeric: tabular-nums; }
+    .hc-score small { font-size: 20px; font-weight: 600; color: var(--on-dark-2); letter-spacing: 0; margin-left: 2px; }
+    .hc-trend { display: inline-flex; align-items: center; gap: 5px; margin-top: 4px; padding: 5px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; color: var(--mint-400); background: rgb(0 214 126 / 0.14); }
+    .spark { display: block; width: 100%; height: 74px; margin-top: 12px; color: var(--mint-400); overflow: visible; }
+    .spark-dot { fill: var(--mint-400); stroke: var(--forest-900); stroke-width: 3; }
+    .hc-axis { display: flex; justify-content: space-between; margin-top: 6px; font-size: 11px; color: var(--on-dark-2); }
+    .sem-bar { display: flex; gap: 4px; height: 8px; margin: 16px 0 10px; }
+    .sem-bar span { border-radius: 4px; }
+    .g { background: var(--signal-green); } .a { background: var(--signal-amber); } .r { background: var(--signal-red); }
+    .sem-legend { display: flex; justify-content: space-between; font-size: 13px; color: var(--on-dark-2); }
+    .sem-legend span { display: inline-flex; align-items: center; gap: 6px; }
+    .sem-legend b { color: var(--white); font-weight: 600; font-variant-numeric: tabular-nums; }
+    .sem-legend i { width: 7px; height: 7px; border-radius: 50%; }
+
+    /* Personas: avatares con colores de contacto y el estado como punto */
+    .av { position: relative; flex: none; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; font-size: 16px; font-weight: 600; color: var(--white); }
+    .av--teal { background: linear-gradient(180deg, var(--green-500), var(--green-700)); }
+    .av--blue { background: linear-gradient(180deg, var(--heat-3), var(--forest-700)); }
+    .av--violet { background: linear-gradient(180deg, var(--ink-3), var(--ink-2)); }
+    .dot { position: absolute; right: -1px; bottom: -1px; width: 13px; height: 13px; border-radius: 50%; border: 2.5px solid var(--white); }
+    .dot--red { background: var(--signal-red); } .dot--amber { background: var(--signal-amber); }
+    .review .app-row + .app-row::before { left: 68px; }
+    .focus { background: linear-gradient(90deg, var(--amber-100), transparent 75%); }
+    .focus .name { font-size: 16px; }
+    .focus .name b { font-weight: 700; }
+
+    /* Datos chicos */
+    .tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 14px 16px 0; }
+    .tile { padding: 14px; border-radius: 20px; background: var(--white); box-shadow: 0 1px 2px rgb(13 31 23 / 0.05), 0 0 0 0.5px rgb(13 31 23 / 0.04); }
+    .t-label { font-size: 12px; font-weight: 600; color: var(--ios-label-2); text-transform: uppercase; letter-spacing: 0.03em; }
+    .t-strong { margin-top: 8px; font-size: 17px; font-weight: 700; letter-spacing: -0.02em; }
+    .t-meta { font-size: 13px; color: var(--ios-label-2); }
+    .stack { display: flex; margin-top: 10px; height: 30px; }
+    .stack .av { width: 30px; height: 30px; font-size: 13px; box-shadow: 0 0 0 2.5px var(--white); }
+    .stack .av + .av { margin-left: -8px; }
+    .heat { display: flex; gap: 4px; align-items: flex-end; height: 30px; margin-top: 10px; }
+    .heat i { flex: 1; height: calc(var(--h) * 6px); border-radius: 3px; background: var(--heat-3); opacity: calc(0.3 + var(--h) * 0.14); }
+</style>

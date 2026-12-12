@@ -1,0 +1,39 @@
+---
+import Logo from './ui/Logo.astro';
+import StoreBadges from './ui/StoreBadges.astro';
+import { mailto } from '../config';
+import { langFromUrl } from '../i18n';
+import { home } from '../i18n/home';
+const finalCta = home[langFromUrl(Astro.url)].cta;
+interface Props { title?: string; lead?: string }
+const { title = finalCta.title, lead = finalCta.lead } = Astro.props;
+---
+<section id={finalCta.id} class="cta on-dark" aria-labelledby="cta-title">
+    <div class="container">
+        <div class="box" data-reveal>
+            <Logo size={88} wordmark={false} class="cta-icon" />
+            <h2 id="cta-title">{title}</h2>
+            <p class="lead">{lead}</p>
+            <StoreBadges tone="light" class="cta-stores" />
+            <p class="note">{finalCta.note} <a class="alt" href={mailto(finalCta.contactSubject)}>{finalCta.contact}</a></p>
+        </div>
+    </div>
+</section>
+
+<style>
+    .cta { background: var(--paper); padding-block: var(--section-y); scroll-margin-top: 72px; }
+    .box {
+        display: grid; justify-items: start; text-align: left; gap: var(--space-4);
+        background: var(--forest-800);
+        background-image: radial-gradient(60% 80% at 100% 0%, rgb(0 214 126 / 0.2), transparent 70%);
+        border-radius: var(--radius-2xl); padding: clamp(40px, 7vw, 88px) clamp(20px, 5vw, 64px);
+        color: var(--on-dark);
+    }
+    .box :global(.cta-icon img) { box-shadow: 0 0 0 1px rgb(0 214 126 / 0.35), 0 18px 40px -10px rgb(0 0 0 / 0.5); }
+    h2 { font-size: var(--text-4xl); max-width: 16ch; }
+    .lead { max-width: 52ch; }
+    .box :global(.cta-stores) { margin-top: var(--space-3); }
+    .note { font-size: var(--text-sm); color: var(--on-dark-2); }
+    .alt { color: var(--on-dark); font-weight: 600; text-underline-offset: 4px; }
+    .alt:hover { color: var(--mint-400); }
+</style>

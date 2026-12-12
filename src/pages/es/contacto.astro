@@ -1,0 +1,39 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import PageHero from '../../components/PageHero.astro';
+import { CONTACT_EMAIL, mailto } from '../../config';
+
+const reasons = [
+    { icon: 'ball', title: 'Tengo una duda', body: 'Antes de instalarla o mientras la usas. Cuéntanos qué grupo administras y te ayudamos a sacarle provecho.', subject: 'Duda sobre AMIVA', cta: 'Preguntar' },
+    { icon: 'help', title: 'Algo no funciona', body: 'Dinos el modelo de tu teléfono, el idioma de tu WhatsApp y qué pasó. No mandes el chat: si hace falta un ejemplo, cambia los nombres y números.', subject: 'Problema con AMIVA', cta: 'Reportar un problema' },
+    { icon: 'note', title: 'Tengo una idea', body: '¿Qué te gustaría saber de tu grupo que AMIVA todavía no te dice? Las mejores ideas salen de admins.', subject: 'Idea para AMIVA', cta: 'Proponer una idea' },
+] as const;
+---
+<Layout title="Contacto" description="Escríbele al equipo de AMIVA para resolver una duda, reportar un problema o proponer una idea.">
+    <PageHero title="Escríbenos." lead="¿Una duda, un problema o una idea? Un correo y listo, sin formularios ni datos de más." />
+    <section class="container body" aria-label="Motivos de contacto">
+        <ul class="grid" role="list">
+            {reasons.map((r) => (
+                <li class="card item">
+                    <h2>{r.title}</h2>
+                    <p>{r.body}</p>
+                    <a class="btn btn--ghost btn--sm" href={mailto(r.subject)}>{r.cta}</a>
+                </li>
+            ))}
+        </ul>
+        <div class="direct">
+            <p>También puedes escribir directo a <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
+        </div>
+    </section>
+</Layout>
+<style>
+    .body { padding-block: var(--space-7) var(--section-y); }
+    .grid { display: grid; gap: var(--space-4); }
+    .item { display: grid; gap: var(--space-3); align-content: start; justify-items: start; padding: var(--space-6); }
+    .item h2 { font-size: var(--text-xl); }
+    .item p { color: var(--ink-2); flex: 1; }
+    .item .btn { margin-top: var(--space-2); }
+    .direct { margin-top: var(--space-7); padding: var(--space-5); border-radius: var(--radius-lg); background: var(--paper-2); color: var(--ink-2); }
+    .direct a { color: var(--green-700); font-weight: 600; word-break: break-all; }
+    @media (min-width: 860px) { .grid { grid-template-columns: repeat(3, 1fr); } }
+</style>

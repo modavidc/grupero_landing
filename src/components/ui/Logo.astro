@@ -1,0 +1,16 @@
+---
+// Ícono oficial de AMIVA (public/images/amiva-icon-*) + wordmark.
+interface Props { size?: number; wordmark?: boolean; class?: string }
+const { size = 32, wordmark = true, class: className } = Astro.props;
+const src = size > 64 ? '/images/amiva-icon-256.webp' : '/images/amiva-icon-128.png';
+---
+<span class:list={['logo', className]}>
+    <img src={src} width={size} height={size} alt="" decoding="async" style="border-radius: 22.5%" />
+    {wordmark && <span class="logo-word">AMIVA</span>}
+</span>
+
+<style>
+    .logo { display: inline-flex; align-items: center; gap: 10px; }
+    .logo img { flex: none; display: block; border-radius: 22.5%; }
+    .logo-word { font-family: var(--font-display); font-weight: 700; font-size: 1.3rem; letter-spacing: -0.03em; color: currentColor; }
+</style>

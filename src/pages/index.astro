@@ -1,34 +1,24 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import Header from '../components/Header.astro';
-import Hero from '../components/Hero.astro';
-import Marquee from '../components/Marquee.astro';
-import HowItWorks from '../components/HowItWorks.astro';
-import BeforeAfter from '../components/BeforeAfter.astro';
-import PrivacyExplainer from '../components/PrivacyExplainer.astro';
-import Features from '../components/Features.astro';
-import Testimonials from '../components/Testimonials.astro';
-import Personas from '../components/Personas.astro';
-import Pricing from '../components/Pricing.astro';
-import FAQ from '../components/FAQ.astro';
-import CTA from '../components/CTA.astro';
-import Footer from '../components/Footer.astro';
-import IosModal from '../components/IosModal.astro';
+import Hero from '../components/home/Hero.astro';
+import Problem from '../components/home/Problem.astro';
+import Features from '../components/home/Features.astro';
+import HowItWorks from '../components/home/HowItWorks.astro';
+import AiSection from '../components/home/AiSection.astro';
+import Privacy from '../components/home/Privacy.astro';
+import Audiences from '../components/home/Audiences.astro';
+import DownloadCta from '../components/DownloadCta.astro';
+import { home } from '../i18n/home';
+// Estructura de .agents/product-brief.md. La versión en español es src/pages/es/index.astro.
+const { meta } = home.en;
 ---
-
-<Layout title="Grupero — La radiografía de tus grupos de WhatsApp">
-    <Header />
+<Layout title={meta.title} description={meta.description}>
     <Hero />
-    <Marquee />
-    <HowItWorks />
-    <BeforeAfter />
-    <PrivacyExplainer />
+    <Problem />
     <Features />
-    <Testimonials />
-    <Personas />
-    <Pricing />
-    <FAQ />
-    <CTA />
-    <Footer />
-    <IosModal />
+    <HowItWorks />
+    <AiSection />
+    <Privacy />
+    <Audiences />
+    <DownloadCta />
 </Layout>

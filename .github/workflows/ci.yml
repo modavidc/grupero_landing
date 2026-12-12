@@ -1,0 +1,75 @@
+name: CI
+
+# Revisa cada PR y cada push. No publica nada: el deploy va en otro workflow.
+on:
+    pull_request:
+    push:
+        branches: ['**']
+    workflow_dispatch:
+    # El deploy lo llama antes de publicar.
+    workflow_call:
+
+permissions:
+    contents: read
+
+concurrency:
+    group: ci-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+    cancel-in-progress: true
+
+jobs:
+    check:
+        name: Check, build y enlaces
+        runs-on: ubuntu-latest
+        timeout-minutes: 10
+        steps:
+            - uses: actions/checkout@v7
+
+            - uses: actions/setup-node@v7
+              with:
+                  node-version: 22
+                  cache: npm
+
+            - run: npm ci
+
+            # astro check + claims prohibidos (IA, precios, beta, métricas inventadas)
+            - run: npm run check
+
+            - run: npm run build
+
+            - name: Enlaces internos
+              run: node scripts/check-links.mjs
+
+            - uses: actions/upload-artifact@v7
+              with:
+                  name: dist
+                  path: dist
+                  retention-days: 3
+
+    lighthouse:
+        name: Lighthouse
+        # Solo en PRs: es lo que decide si algo se puede mergear.
+        if: github.event_name == 'pull_request'
+        needs: check
+        runs-on: ubuntu-latest
+        timeout-minutes: 15
+        steps:
+            - uses: actions/checkout@v7
+
+            - uses: actions/setup-node@v7
+              with:
+                  node-version: 22
+
+            - uses: actions/download-artifact@v8
+              with:
+                  name: dist
+                  path: dist
+
+            # Umbrales en lighthouserc.json. Los informes quedan como artefacto del run, no en un servidor público.
+            - run: npx --yes @lhci/cli@0.17 autorun
+
+            - uses: actions/upload-artifact@v7
+              if: always()
+              with:
+                  name: lighthouse
+                  path: .lighthouseci
+                  retention-days: 7

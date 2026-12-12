@@ -1,143 +1,72 @@
-# Grupero Landing Page
+# Amiva: landing
 
-Landing page construida con Astro, Docker y Traefik para producción.
+[![CI](https://github.com/modavidc/amiva_landing/actions/workflows/ci.yml/badge.svg)](https://github.com/modavidc/amiva_landing/actions/workflows/ci.yml)
 
-## 🚀 Estructura del Proyecto
+Sitio web de [Amiva](https://amiva.modavidc.com), una app para entender y cuidar comunidades a través de sus conversaciones. Exportas el chat de un grupo de WhatsApp y en segundos ves quién participa, quién se está apagando y qué se organizó. Todo se calcula en el teléfono.
+
+La app vive en otro repo, [`grupero_app`](https://github.com/modavidc/grupero_app). Este repo es solo la web.
+
+## Stack
+
+- [Astro 6](https://astro.build), sitio estático, sin frameworks de UI.
+- Fuentes autoalojadas: Bricolage Grotesque y Atkinson Hyperlegible Next.
+- Sin analytics, trackers ni cookies de terceros.
+- Docker + Traefik en producción, con deploy desde GitHub Actions.
+
+## Empezar
+
+Requiere Node 22.12 o superior.
+
+```bash
+npm install
+npm run dev        # http://localhost:4321
+```
+
+| Comando | Qué hace |
+| --- | --- |
+| `npm run dev` | Servidor local con recarga |
+| `npm run build` | Build de producción en `dist/` |
+| `npm run preview` | Sirve el build para revisarlo antes de publicar |
+| `npm run check` | `astro check` y revisión de afirmaciones prohibidas (IA, precios, beta, métricas inventadas) |
+| `node scripts/check-links.mjs` | Revisa los enlaces internos de `dist/` (después del build) |
+| `npx @lhci/cli@0.17 autorun` | Lighthouse con los umbrales de `lighthouserc.json` (después del build) |
+
+## Estructura
 
 ```text
-/
-├── public/
-│   ├── images/             # Imágenes estáticas
-│   └── favicon.svg
-├── src/
-│   ├── components/      # Componentes Astro
-│   ├── layouts/          # Layouts
-│   └── pages/           # Páginas (routing automático)
-├── docker-compose.dev.yml    # Desarrollo local
-├── docker-compose.prod.yml   # Producción con Traefik
-├── Dockerfile                 # Build de producción
-├── Dockerfile.dev             # Desarrollo con hot reload
-├── .env.example               # Variables de entorno ejemplo
-├── QUICK_START.md             # Guía rápida de despliegue
-└── DEPLOY.md                  # Documentación completa de despliegue
+src/
+├── components/
+│   ├── home/        Secciones de la home
+│   ├── app/         Réplicas de las pantallas de la app
+│   ├── device/      Marco de iPhone en CSS
+│   └── ui/          Botones, íconos, badges de tiendas
+├── content/         Copy de la home y el FAQ (.ts) y centro de ayuda (.md)
+├── config.ts        Dominio, links de las tiendas y correo de contacto
+├── styles/          tokens.css, global.css, motion.css
+├── layouts/
+└── pages/
+scripts/             check-claims, check-links y hooks de Claude Code
+docs/                Despliegue, aprendizajes y el ícono en alta
 ```
 
-## 🧞 Commands
+Lo que cambia seguido está en un solo lugar: el dominio y los links en `src/config.ts`, el copy en `src/content/`, los colores y tamaños en `src/styles/tokens.css`.
 
-All commands are run from the root of the project, from a terminal:
+## Cómo se trabaja
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
+1. Rama nueva desde `main` y commits en [Conventional Commits](https://www.conventionalcommits.org/es/), en español.
+2. PR contra `main` con la plantilla. El CI corre check, build y enlaces en cada push, y Lighthouse en cada PR.
+3. Con el CI en verde, merge a `main`.
+4. Deploy desde Actions → **Deploy** → Run workflow. Detalle en [docs/DEPLOYMENT.md](./docs/DEPLOYMENT.md).
 
-## 🐳 Docker
+## Reglas del contenido
 
-### Desarrollo Local
+La web solo afirma lo que la app hace hoy: nada de métricas, testimonios o IA inventados, sin precios, y la privacidad describe lo que la app hace de verdad. Las reglas completas están en [CLAUDE.md](./CLAUDE.md) y la voz en [.agents/product-marketing.md](./.agents/product-marketing.md).
 
-Para desarrollo local con hot reload:
+## Documentación
 
-```bash
-docker-compose -f docker-compose.dev.yml up
-```
+- [STATUS.md](./STATUS.md): estado actual y lo que falta para publicar.
+- [DESIGN.md](./DESIGN.md): sistema de diseño y reglas anti-slop.
+- [docs/DEPLOYMENT.md](./docs/DEPLOYMENT.md): despliegue y DNS.
+- [docs/learnings/](./docs/learnings/): aprendizajes por etapa.
 
-O en background:
-```bash
-docker-compose -f docker-compose.dev.yml up -d
-```
-
-Esto:
-- Usa `Dockerfile.dev` para desarrollo
-- Monta el código fuente como volumen para hot reload
-- Expone el puerto 4321 en `localhost:4321`
-- Crea una red local `web` automáticamente
-
-La aplicación estará disponible en: `http://localhost:4321`
-
-### Producción
-
-Para producción con Traefik:
-
-1. **Asegúrate de tener la red externa `web` creada** (si no existe):
-   ```bash
-   docker network create web
-   ```
-
-2. **Configura las variables de entorno**. Tienes dos opciones:
-
-   **Opción A: Crear archivo `.env` (recomendado)**
-   ```bash
-   cp .env.example .env
-   # Edita .env con tus valores (especialmente el DOMAIN)
-   ```
-
-   **Opción B: Exportar variables directamente**
-   ```bash
-   export DOMAIN=grupero.modavidc.com
-   export PORT=3000
-   export SERVICE_PORT=3000
-   ```
-
-3. **Construye y ejecuta en producción**:
-   ```bash
-   # Docker Compose carga automáticamente el archivo .env si existe
-   docker-compose -f docker-compose.prod.yml up -d --build
-
-   # O especifica el archivo explícitamente
-   docker-compose --env-file .env -f docker-compose.prod.yml up -d --build
-   ```
-
-4. **Verificar que esté corriendo**:
-   ```bash
-   docker-compose -f docker-compose.prod.yml ps
-   docker-compose -f docker-compose.prod.yml logs -f
-   ```
-
-5. **Para detener**:
-   ```bash
-   docker-compose -f docker-compose.prod.yml down
-   ```
-
-**Notas importantes:**
-- Usa `docker-compose.dev.yml` para desarrollo y `docker-compose.prod.yml` para producción
-- Traefik detectará automáticamente el contenedor gracias a los labels
-- El certificado SSL se generará automáticamente con Let's Encrypt
-- Asegúrate de que el dominio apunte al servidor donde corre Traefik
-
-## 📸 Dónde guardar imágenes
-
-- **`public/images/`**: Imágenes estáticas (logos, hero, etc.)
-  - Acceso directo: `/images/logo.png`
-  - Se copian tal cual al build
-
-- **`src/assets/`**: Imágenes que se optimizan automáticamente
-  - Se importan en componentes
-  - Astro las comprime y optimiza
-
-**Recomendación**: Usa `public/images/` para la mayoría de imágenes.
-
-## 🚀 Despliegue
-
-**Para empezar rápido:** Ver [QUICK_START.md](./QUICK_START.md) - Método más sencillo
-
-**Documentación completa:** Ver [DEPLOY.md](./DEPLOY.md) - Todas las opciones
-
-**Resumen rápido:**
-```bash
-# En el servidor
-git clone <repo> grupero-landing
-cd grupero-landing
-cp .env.example .env  # Edita DOMAIN
-docker network create web  # Si no existe
-docker-compose -f docker-compose.prod.yml up -d --build
-```
-
-## 📚 Documentación Adicional
-
-- [QUICK_START.md](./QUICK_START.md) - Inicio rápido para despliegue
-- [DEPLOY.md](./DEPLOY.md) - Guía completa de despliegue
-- [Astro Documentation](https://docs.astro.build) - Documentación oficial de Astro
+Hecho por [modavidc](https://modavidc.com).

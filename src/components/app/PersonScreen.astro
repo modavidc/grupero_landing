@@ -1,0 +1,103 @@
+---
+// Réplica de la vista de una persona en varios grupos. Datos y nombres ficticios.
+import './app.css';
+import StatusBar from './StatusBar.astro';
+import TabBar from './TabBar.astro';
+import { langFromUrl } from '../../i18n';
+import { screens } from '../../i18n/screens';
+const t = screens[langFromUrl(Astro.url)].person;
+
+// Mensajes por semana en los dos grupos: uno se apaga mientras el otro se enciende.
+const fut = [18, 16, 17, 14, 9, 5, 2, 0, 0, 0];
+const vol = [0, 0, 1, 3, 8, 14, 19, 22, 24, 26];
+const W = 338, H = 84, M = 28;
+const path = (vals: number[]) => vals.map((v, i) => `${i ? 'L' : 'M'}${((i / (vals.length - 1)) * W).toFixed(1)} ${(H - (v / M) * H).toFixed(1)}`).join(' ');
+const groups = [
+    { name: t.groups[0][0], msgs: 212, w: 100, tone: 'green', meta: t.groups[0][1] },
+    { name: t.groups[1][0], msgs: 47, w: 22, tone: 'amber', meta: t.groups[1][1] },
+    { name: t.groups[2][0], msgs: 6, w: 4, tone: 'red', meta: t.groups[2][1] },
+];
+---
+<div class="app person">
+    <div class="app-scroll">
+        <StatusBar />
+        <div class="app-nav">
+            <span class="app-back">
+                <svg width="13" height="21" viewBox="0 0 13 21" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M10.5 2.5 2.5 10.5l8 8"/></svg>
+                {t.back}
+            </span>
+        </div>
+        <div class="who">
+            <span class="big-avatar">R</span>
+            <p class="who-name">Rosa</p>
+            <p class="app-sub">{t.sub}</p>
+        </div>
+
+        <div class="app-card move">
+            <span class="move-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg>
+            </span>
+            <div>
+                <p class="move-title">{t.moveTitle}</p>
+                <p class="move-meta">{t.move[0]} <b>{t.groups[2][0]}</b> {t.move[1]} <b>{t.groups[0][0]}</b>.</p>
+            </div>
+        </div>
+
+        <div class="app-card chart">
+            <p class="app-cap">{t.chart}</p>
+            <svg class="lines" viewBox={`0 -6 ${W} ${H + 12}`} preserveAspectRatio="none" aria-hidden="true">
+                <path class="ln ln--out" d={path(fut)} pathLength="1" />
+                <path class="ln ln--in" d={path(vol)} pathLength="1" />
+                <circle class="end end--in" cx={W} cy={H - (vol[9] / M) * H} r="5" />
+            </svg>
+            <div class="axis">{t.weeks.map((w) => <span>{w}</span>)}</div>
+            <div class="legend">
+                <span><i class="lg lg--in"></i>{t.groups[0][0]}</span>
+                <span><i class="lg lg--out"></i>{t.groups[2][0]}</span>
+            </div>
+        </div>
+        <p class="app-head">{t.byGroup}</p>
+        <div class="app-list groups">
+            {groups.map((g, i) => (
+                <div class="app-row g-row" style={`--i:${i}`}>
+                    <span class:list={['dot', `dot--${g.tone}`]}></span>
+                    <div class="main">
+                        <div class="line"><p class="name">{g.name}</p><span class="end"><span data-count={g.msgs}>{g.msgs}</span> {t.msgs}</span></div>
+                        <b class="bar" style={`--w:${g.w}%`}></b>
+                        <p class="meta">{g.meta}</p>
+                    </div>
+                </div>
+            ))}
+        </div>
+    </div>
+    <TabBar active="perfil" />
+</div>
+
+<style>
+    .who { display: grid; justify-items: center; padding: 4px 16px 0; text-align: center; }
+    .big-avatar { width: 72px; height: 72px; border-radius: 50%; display: grid; place-items: center; font-size: 36px; font-weight: 600; color: var(--white); background: linear-gradient(180deg, var(--green-500), var(--green-700)); }
+    .who-name { margin-top: 8px; font-size: 28px; font-weight: 700; letter-spacing: -0.02em; }
+    .who .app-sub { padding: 0; }
+    .chart { padding: 14px 16px 12px; }
+    .lines { display: block; width: 100%; height: 92px; margin-top: 10px; overflow: visible; }
+    .ln { fill: none; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+    .ln--in { stroke: var(--green-600); }
+    .ln--out { stroke: var(--signal-red); opacity: 0.55; stroke-dasharray: 0.02 0.015; }
+    .end--in { fill: var(--green-600); stroke: var(--white); stroke-width: 3; }
+    .axis { display: flex; justify-content: space-between; margin-top: 6px; font-size: 11px; color: var(--ios-label-3); }
+    .legend { display: flex; gap: 14px; margin-top: 8px; font-size: 12.5px; color: var(--ios-label-2); }
+    .legend span { display: inline-flex; align-items: center; gap: 6px; }
+    .lg { width: 14px; height: 3px; border-radius: 2px; }
+    .lg--in { background: var(--green-600); } .lg--out { background: var(--signal-red); opacity: 0.55; }
+    .move { display: flex; gap: 12px; align-items: flex-start; margin-top: 16px; background: var(--mint-50); box-shadow: inset 0 0 0 1px var(--mint-200); }
+    .move-icon { flex: none; width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; background: var(--green-600); color: var(--white); }
+    .move-title { font-size: 17px; font-weight: 600; letter-spacing: -0.02em; }
+    .move-meta { font-size: 15px; color: var(--ios-label-2); line-height: 20px; margin-top: 2px; }
+    .move-meta b { color: var(--ios-label); font-weight: 600; }
+    .g-row { align-items: flex-start; padding-block: 12px; }
+    .g-row + .g-row::before { left: 40px; }
+    .dot { flex: none; width: 12px; height: 12px; margin-top: 5px; border-radius: 50%; }
+    .dot--green { background: var(--signal-green); } .dot--amber { background: var(--signal-amber); } .dot--red { background: var(--signal-red); }
+    .line { display: flex; justify-content: space-between; gap: 8px; }
+    .bar { display: block; height: 6px; width: var(--w); min-width: 6px; margin: 8px 0 6px; border-radius: 3px; background: var(--green-600); }
+</style>

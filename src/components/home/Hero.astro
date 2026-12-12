@@ -1,0 +1,64 @@
+---
+import Icon from '../ui/Icon.astro';
+import IPhone from '../device/IPhone.astro';
+import GroupScreen from '../app/GroupScreen.astro';
+import { langFromUrl, ui } from '../../i18n';
+import { home } from '../../i18n/home';
+const lang = langFromUrl(Astro.url);
+const hero = home[lang].hero;
+import StoreBadges from '../ui/StoreBadges.astro';
+---
+<section class="hero" aria-labelledby="hero-title">
+    <div class="glow" aria-hidden="true"></div>
+    <div class="container grid">
+        <div class="copy">
+            <h1 id="hero-title">
+                {hero.titleLead} <span class="mark">{hero.titleMark}</span>
+            </h1>
+            <p class="lead">{hero.lead}</p>
+            <StoreBadges class="ctas" />
+            <ul class="trust" role="list">
+                {hero.trust.map((t) => <li><Icon name="check" size={16} />{t}</li>)}
+            </ul>
+        </div>
+
+        <div class="visual">
+            <IPhone width={320} class="hero-phone" label={hero.phoneLabel}><GroupScreen /></IPhone>
+            <p class="illustration-note">{ui[lang].illustration}</p>
+        </div>
+    </div>
+</section>
+
+<style>
+    .hero { position: relative; overflow: hidden; padding-block: clamp(32px, 5vw, 72px) clamp(56px, 7vw, 112px); }
+    .glow {
+        position: absolute; inset: -20% -10% auto auto; width: 70vw; max-width: 900px; aspect-ratio: 1;
+        background: radial-gradient(closest-side, var(--mint-100), transparent 70%);
+        pointer-events: none;
+    }
+    .grid { position: relative; display: grid; gap: var(--space-8); align-items: center; }
+    .copy { display: grid; gap: var(--space-5); justify-items: start; }
+    .copy :global(.ctas) { margin-top: var(--space-2); }
+    h1 { font-size: clamp(2.5rem, 1.4rem + 3.6vw, 4.25rem); line-height: 1.02; letter-spacing: -0.035em; max-width: 14ch; text-wrap: balance; }
+    .mark {
+        -webkit-box-decoration-break: clone; box-decoration-break: clone;
+        background: linear-gradient(var(--mint-200), var(--mint-200)) no-repeat left 88% / 100% 0.3em;
+        animation: mark-in 900ms var(--ease) 300ms both;
+    }
+    @keyframes mark-in { from { background-size: 0% 0.3em; } }
+    .lead { font-size: clamp(1.05rem, 1rem + 0.3vw, 1.2rem); max-width: 54ch; }
+    .ctas { display: flex; flex-wrap: wrap; gap: var(--space-3); width: 100%; }
+    .trust { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); font-size: var(--text-sm); color: var(--ink-2); }
+    .trust li { display: inline-flex; align-items: center; gap: 6px; }
+    .trust :global(svg) { color: var(--green-600); }
+
+    .visual { position: relative; display: grid; justify-items: center; }
+
+    @media (max-width: 599px) {
+        .ctas :global(.btn) { flex: 1 1 100%; }
+    }
+    @media (min-width: 960px) {
+        .grid { grid-template-columns: 1.15fr 0.85fr; gap: var(--space-7); }
+    }
+    @media (max-width: 380px) { .visual :global(.iphone) { --w: 272 !important; } }
+</style>

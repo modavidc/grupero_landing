@@ -1,0 +1,32 @@
+---
+import Section from '../ui/Section.astro';
+import { langFromUrl } from '../../i18n';
+import { home } from '../../i18n/home';
+const how = home[langFromUrl(Astro.url)].how;
+---
+<Section id={how.id} tone="white" title={how.title} lead={how.lead}>
+    <ol class="steps" role="list">
+        {how.steps.map((s, i) => (
+            <li class:list={['step', i === how.steps.length - 1 && 'step--ai']} data-reveal style={`--i:${i}`}>
+                <span class="n" aria-hidden="true">{i + 1}</span>
+                <div><h3>{s.title}</h3><p>{s.body}</p></div>
+            </li>
+        ))}
+    </ol>
+    <p class="note" data-reveal>{how.note}</p>
+</Section>
+
+<style>
+    .steps { display: grid; border-top: 2px solid var(--ink); }
+    .step { display: grid; grid-template-columns: 2.5rem 1fr; gap: var(--space-4); padding: var(--space-5) 0; border-bottom: 1px solid var(--line-strong); }
+    .n { font-family: var(--font-display); font-size: var(--text-2xl); font-weight: 700; color: var(--green-700); line-height: 1.1; }
+    .step h3 { font-size: var(--text-lg); margin-bottom: 4px; }
+    .step p { color: var(--ink-2); }
+    .step--ai .n { color: var(--ink-3); }
+    .note { margin-top: var(--space-5); font-weight: 600; color: var(--ink); }
+    @media (min-width: 900px) {
+        .steps { grid-template-columns: repeat(5, 1fr); border-top: none; gap: var(--space-5); }
+        .step { grid-template-columns: 1fr; gap: var(--space-3); padding: var(--space-5) 0 0; border-bottom: none; border-top: 2px solid var(--ink); }
+        .step--ai { border-top-style: dashed; }
+    }
+</style>

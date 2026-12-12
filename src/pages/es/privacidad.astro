@@ -1,0 +1,60 @@
+---
+import LegalLayout from '../../layouts/LegalLayout.astro';
+import { CONTACT_EMAIL, SITE } from '../../config';
+---
+<LegalLayout
+    title="Política de privacidad"
+    description="Cómo trata AMIVA tus datos: la analítica corre en tu teléfono, sin cuenta. AMIVA AI es opcional, necesita internet y envía tu pregunta y estadísticas, con los nombres cambiados por alias, a un proveedor de IA."
+    updated="11 de diciembre de 2026"
+    lead="La versión corta: la analítica se hace en tu teléfono. Si usas AMIVA AI, tu pregunta y estadísticas de tu análisis, con los nombres cambiados, van a un proveedor de IA en la nube. Tus mensajes no se envían."
+>
+    <blockquote><p><strong>Resumen.</strong> AMIVA analiza en tu teléfono el chat que tú exportas de WhatsApp. No pide cuenta. La analítica no sube tu historial a ningún servidor. AMIVA AI, el asistente, es opcional: necesita internet, te pide permiso antes y, cuando le preguntas algo, envía tu pregunta y estadísticas de tu análisis a un proveedor externo de IA, con los nombres cambiados por alias. Tus mensajes no se envían. Este sitio web no usa cookies de rastreo ni analytics.</p></blockquote>
+
+    <h2>Quién es responsable</h2>
+    <p>AMIVA es un proyecto de {SITE.maker}. Para cualquier consulta sobre privacidad, escribe a <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
+
+    <h2>Analítica: en tu teléfono</h2>
+    <p>Cuando compartes con AMIVA la exportación de un grupo de WhatsApp, la app:</p>
+    <ul>
+        <li>Lee el archivo y calcula participación, compromiso, actividades y salud en tu teléfono.</li>
+        <li>Guarda el análisis, los mensajes del archivo (para la búsqueda y para recalcular) y tus notas en el almacenamiento interno de la app.</li>
+        <li>No sube el historial a ningún servidor para hacer la analítica. Funciona en modo avión.</li>
+    </ul>
+
+    <h2>AMIVA AI: en la nube, cuando la usas</h2>
+    <p>AMIVA AI es un asistente opcional para hacer preguntas sobre tus comunidades.</p>
+    <ul>
+        <li>Necesita conexión a internet.</li>
+        <li>Te pide permiso la primera vez que la usas. Puedes retirarlo en Ajustes.</li>
+        <li>Cuando preguntas algo, AMIVA envía tu pregunta y las estadísticas necesarias para responder (por ejemplo, conteos de participación, fechas e indicadores de salud) a un proveedor externo de inferencia de IA.</li>
+        <li>Antes de enviar, los nombres se reemplazan por alias en tu teléfono (Persona A, Persona B) y la respuesta se traduce de vuelta en tu teléfono. El texto de tus mensajes no se envía.</li>
+        <li>Ese proveedor procesa la información para generar la respuesta según sus propias condiciones. La app te indica cuándo una función usa la nube.</li>
+        <li>Si no usas AMIVA AI, no se envía nada para eso. El resto de AMIVA funciona sin ella.</li>
+    </ul>
+
+    <h2>Qué no recopilamos</h2>
+    <ul>
+        <li>No te pedimos nombre, correo, teléfono ni ningún registro.</li>
+        <li>No usamos identificadores de publicidad, analytics ni rastreadores.</li>
+        <li>No accedemos a tu cuenta de WhatsApp ni a tus contactos, y AMIVA no entra a tus grupos.</li>
+    </ul>
+
+    <h2>Datos de otras personas</h2>
+    <p>Un chat de grupo contiene nombres, números y mensajes de otros miembros. AMIVA los procesa en tu teléfono para mostrarte el análisis, y cuando usas AMIVA AI solo envía estadísticas, con alias en vez de nombres. Eres tú quien decide exportar el chat y qué hacer con los resultados. Te pedimos usarlos para administrar el grupo y no para exponer o perjudicar a nadie, y respetar las leyes de protección de datos de tu país.</p>
+
+    <h2>Cuando compartes resultados</h2>
+    <p>Si exportas un PDF o un CSV y lo compartes, ese archivo sale de tu teléfono por la app que elijas (WhatsApp, correo, Drive, etc.). Desde ese momento lo rigen las políticas de esa app. AMIVA no recibe una copia.</p>
+
+    <h2>Cuánto tiempo se guardan</h2>
+    <p>Hasta que tú los borres. Puedes eliminar un grupo desde la app o borrar todo desinstalándola. En Android también puedes hacerlo desde Ajustes → Apps → AMIVA → Almacenamiento → Borrar datos. AMIVA no guarda copias en otro lugar, así que lo borrado no se puede recuperar.</p>
+
+    <h2>Este sitio web</h2>
+    <p>Este sitio es estático. No usa cookies, analytics, píxeles de redes sociales ni fuentes cargadas desde terceros. El servidor que lo aloja puede registrar datos técnicos de cada visita (dirección IP, navegador, página pedida) para funcionar y protegerse de abusos, como cualquier servidor web. Más detalle en la <a href="/es/cookies">política de cookies</a>.</p>
+    <p>Si descargas AMIVA desde la App Store o Google Play, esas tiendas tratan tus datos según sus propias políticas. Si nos escribes por correo, usamos tu dirección solo para responderte.</p>
+
+    <h2>Niños</h2>
+    <p>AMIVA está pensado para personas que administran grupos y no está dirigido a menores de 13 años.</p>
+
+    <h2>Cambios en esta política</h2>
+    <p>Si una versión futura cambia qué datos salen del teléfono, lo vamos a explicar aquí y en la app antes de que ocurra. La fecha de arriba indica la última actualización.</p>
+</LegalLayout>

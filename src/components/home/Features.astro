@@ -1,0 +1,206 @@
+---
+// Funciones del brief, con un solo iPhone fijo que cambia de pantalla según la función elegida.
+// El marco no se mueve: solo cambia la pantalla (patrón de tryoutlayr.com).
+import Section from '../ui/Section.astro';
+import Icon from '../ui/Icon.astro';
+import IPhone from '../device/IPhone.astro';
+import ParticipationScreen from '../app/screens/ParticipationScreen.astro';
+import ActivityScreen from '../app/screens/ActivityScreen.astro';
+import EventsScreen from '../app/screens/EventsScreen.astro';
+import HealthScreen from '../app/screens/HealthScreen.astro';
+import PersonScreen from '../app/PersonScreen.astro';
+import AiScreen from '../app/screens/AiScreen.astro';
+import { langFromUrl, ui } from '../../i18n';
+import { home } from '../../i18n/home';
+const lang = langFromUrl(Astro.url);
+const f = home[lang].features;
+const SCREENS = { participation: ParticipationScreen, engagement: ActivityScreen, activities: EventsScreen, health: HealthScreen, multi: PersonScreen, assistant: AiScreen } as const;
+---
+<Section id={f.id} title={f.title} lead={f.lead}>
+    <div class="feats" data-feats>
+        <div class="phone-col">
+            <IPhone width={320} class="feat-phone" label={f.phoneLabel}>
+                <div class="screens">
+                    {f.items.map((item, i) => {
+                        const Screen = SCREENS[item.id as keyof typeof SCREENS];
+                        return <div class:list={['screen', i === 0 && 'is-active']} data-screen={item.id}><Screen /></div>;
+                    })}
+                </div>
+            </IPhone>
+            <p class="illustration-note">{ui[lang].illustration}</p>
+        </div>
+
+        <div class="list" role="tablist" aria-label={f.tabsLabel} aria-orientation="vertical" data-list>
+            {f.items.map((item, i) => (
+                <button
+                    type="button" role="tab" class:list={['feat', i === 0 && 'is-active']}
+                    id={`feature-${item.id}`} aria-selected={i === 0 ? 'true' : 'false'} data-target={item.id}
+                >
+                    <span class="num" aria-hidden="true">0{i + 1}</span>
+                    <span class="q">{item.title}</span>
+                    <span class="verdict">{item.verdict}</span>
+                    <span class="more">
+                        <span class="more-in">
+                            <span class="body">{item.body}</span>
+                            <span class="points">
+                                {item.points.map((p) => <span class="pt"><Icon name="check" size={15} />{p}</span>)}
+                            </span>
+                        </span>
+                    </span>
+                    <span class="progress" aria-hidden="true"></span>
+                </button>
+            ))}
+        </div>
+    </div>
+    {f.seeAll && <p class="see-all"><a href={f.seeAll.href}>{f.seeAll.label} <Icon name="arrow-right" size={16} /></a></p>}
+</Section>
+
+<script>
+    const root = document.querySelector<HTMLElement>('[data-feats]');
+    if (root) {
+        const tabs = [...root.querySelectorAll<HTMLButtonElement>('[data-target]')];
+        const screens = [...root.querySelectorAll<HTMLElement>('[data-screen]')];
+        const list = root.querySelector<HTMLElement>('[data-list]')!;
+        const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const mobile = matchMedia('(max-width: 959px)');
+        let current = 0;
+        let timer = 0;
+        // Los números de la pantalla que entra cuentan desde cero, como en Salud de iOS.
+        const countUp = (scope: HTMLElement) => {
+            scope.querySelectorAll<HTMLElement>('[data-count]').forEach((el) => {
+                const end = Number(el.dataset.count);
+                const t0 = performance.now();
+                const tick = (t: number) => {
+                    const p = Math.min(1, (t - t0) / 900);
+                    el.textContent = String(Math.round(end * (1 - Math.pow(1 - p, 3))));
+                    if (p < 1) requestAnimationFrame(tick);
+                };
+                requestAnimationFrame(tick);
+            });
+        };
+        const AUTO = 6500;
+
+        const show = (i: number, fromUser = false) => {
+            current = (i + tabs.length) % tabs.length;
+            tabs.forEach((t, k) => {
+                const on = k === current;
+                t.classList.toggle('is-active', on);
+                t.setAttribute('aria-selected', String(on));
+                t.tabIndex = on ? 0 : -1;
+            });
+            screens.forEach((s) => {
+                const on = s.dataset.screen === tabs[current].dataset.target;
+                if (on && !s.classList.contains('is-active') && !reduce) {
+                    // Arranca desde la derecha y en el siguiente cuadro pasa a su lugar.
+                    s.classList.add('is-entering');
+                    void s.offsetWidth;
+                    s.classList.remove('is-entering');
+                    countUp(s);
+                }
+                s.classList.toggle('is-active', on);
+            });
+            if (mobile.matches && fromUser) {
+                const t = tabs[current];
+                list.scrollTo({ left: t.offsetLeft - (list.clientWidth - t.clientWidth) / 2, behavior: reduce ? 'auto' : 'smooth' });
+            }
+            restart();
+        };
+        // Avanza solo mientras la sección está a la vista; si el usuario elige una pregunta, se reinicia el tiempo.
+        let visible = false;
+        const restart = () => {
+            clearTimeout(timer);
+            root.style.setProperty('--auto', `${AUTO}ms`);
+            tabs.forEach((t) => t.classList.remove('is-running'));
+            if (reduce || !visible) return;
+            void tabs[current].offsetWidth;
+            tabs[current].classList.add('is-running');
+            timer = window.setTimeout(() => show(current + 1), AUTO);
+        };
+        tabs.forEach((t, i) => {
+            t.addEventListener('click', () => show(i, true));
+            t.addEventListener('keydown', (e) => {
+                const k = e.key;
+                if (!['ArrowDown', 'ArrowUp', 'ArrowLeft', 'ArrowRight'].includes(k)) return;
+                e.preventDefault();
+                show(i + (k === 'ArrowDown' || k === 'ArrowRight' ? 1 : -1), true);
+                tabs[current].focus();
+            });
+        });
+        root.addEventListener('pointerenter', () => { clearTimeout(timer); tabs.forEach((t) => t.classList.remove('is-running')); });
+        root.addEventListener('pointerleave', restart);
+        new IntersectionObserver(([e]) => { visible = e.isIntersecting; restart(); }, { threshold: 0.35 }).observe(root);
+        // En mobile, deslizar las tarjetas también cambia la pantalla.
+        let scrollT = 0;
+        list.addEventListener('scroll', () => {
+            if (!mobile.matches) return;
+            clearTimeout(scrollT);
+            scrollT = window.setTimeout(() => {
+                const mid = list.scrollLeft + list.clientWidth / 2;
+                const i = tabs.reduce((best, t, k) => Math.abs(t.offsetLeft + t.clientWidth / 2 - mid) < Math.abs(tabs[best].offsetLeft + tabs[best].clientWidth / 2 - mid) ? k : best, 0);
+                if (i !== current) show(i);
+            }, 120);
+        }, { passive: true });
+        tabs.forEach((t, k) => (t.tabIndex = k === 0 ? 0 : -1));
+    }
+</script>
+
+<style>
+    .feats { display: grid; gap: var(--space-6); justify-items: center; }
+    .phone-col { display: grid; justify-items: center; gap: var(--space-3); }
+    .screens { position: absolute; inset: 0; }
+    /* Cambio de pantalla como un push de iOS: la nueva entra desde la derecha con un resorte suave,
+       la anterior se corre un poco a la izquierda y se desvanece. */
+    .screen {
+        position: absolute; inset: 0; opacity: 0; visibility: hidden; transform: translateX(-6%) scale(0.98);
+        transition: opacity 0.35s var(--ease), transform 0.5s var(--ease), visibility 0s linear 0.5s;
+    }
+    .screen.is-active {
+        opacity: 1; visibility: visible; transform: none;
+        transition: opacity 0.4s var(--ease), transform 0.7s var(--ease-ios, var(--ease)), visibility 0s;
+    }
+    .screen.is-entering { transform: translateX(9%); opacity: 0; transition: none; }
+
+    .list { width: 100%; display: flex; gap: var(--space-3); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding: 4px var(--gutter) 8px; margin-inline: calc(var(--gutter) * -1); }
+    .list::-webkit-scrollbar { display: none; }
+    .feat {
+        position: relative; flex: 0 0 82%; scroll-snap-align: center; overflow: hidden;
+        display: grid; gap: 6px; align-content: start; text-align: left;
+        padding: var(--space-5); border-radius: var(--radius-xl); cursor: pointer;
+        background: var(--white); border: 1px solid var(--line); color: var(--ink-2); font: inherit;
+        transition: border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease), background-color var(--dur) var(--ease);
+    }
+    .feat:focus-visible { outline: 3px solid var(--green-600); outline-offset: 3px; }
+    .feat.is-active { border-color: var(--green-600); box-shadow: var(--shadow-md); }
+    .num { font-family: var(--font-mono); font-size: var(--text-xs); color: var(--ink-3); letter-spacing: 0.08em; }
+    .q { font-family: var(--font-display); font-size: var(--text-xl); font-weight: 700; color: var(--ink); letter-spacing: -0.02em; line-height: 1.2; }
+    .verdict { font-weight: 600; color: var(--green-700); }
+    .more { display: grid; grid-template-rows: 1fr; }
+    .more-in { min-height: 0; overflow: hidden; display: grid; gap: var(--space-3); padding-top: var(--space-2); }
+    .body { color: var(--ink-2); font-size: var(--text-sm); line-height: 1.6; }
+    .points { display: grid; gap: 6px; }
+    .pt { display: inline-flex; align-items: center; gap: 8px; font-size: var(--text-sm); font-weight: 600; color: var(--ink); }
+    .pt :global(svg) { color: var(--green-600); flex: none; }
+    .progress { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--green-600); transform-origin: left; transform: scaleX(0); }
+    .feat.is-running .progress { animation: feat-progress var(--auto, 6500ms) linear both; }
+    @keyframes feat-progress { to { transform: scaleX(1); } }
+
+    .see-all { margin-top: var(--space-6); }
+    .see-all a { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; color: var(--green-700); text-underline-offset: 4px; }
+
+    @media (max-width: 380px) { .phone-col :global(.iphone) { --w: 272 !important; } }
+
+    @media (min-width: 960px) {
+        .feats { grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: var(--space-8); justify-items: stretch; }
+        .phone-col { order: 2; position: sticky; top: 96px; }
+        .list { order: 1; flex-direction: column; overflow: visible; padding: 0; margin: 0; scroll-snap-type: none; }
+        .feat { flex: none; padding: var(--space-5) var(--space-6); background: transparent; border-color: transparent; }
+        .feat:hover:not(.is-active) { background: var(--white); border-color: var(--line); }
+        .feat.is-active { background: var(--white); }
+        .feat:not(.is-active) .verdict { color: var(--ink-3); font-weight: 500; }
+        .more { grid-template-rows: 0fr; transition: grid-template-rows 0.45s var(--ease); }
+        .feat.is-active .more { grid-template-rows: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+        .screen, .screen.is-active, .more { transition: none; }
+    }
+</style>

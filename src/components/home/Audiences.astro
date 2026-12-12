@@ -1,0 +1,30 @@
+---
+import Section from '../ui/Section.astro';
+import { langFromUrl } from '../../i18n';
+import { home } from '../../i18n/home';
+const audiences = home[langFromUrl(Astro.url)].useCases;
+---
+<Section id={audiences.id} title={audiences.title} lead={audiences.lead}>
+    <dl class="table" data-reveal>
+        {audiences.items.map((a) => (
+            <div class="row">
+                <dt><span class="t">{a.title}</span><span class="who">{a.who}</span></dt>
+                <dd>{a.example}</dd>
+            </div>
+        ))}
+    </dl>
+</Section>
+
+<style>
+    .table { border-top: 2px solid var(--ink); }
+    .row { display: grid; gap: var(--space-2); padding: var(--space-5) 0; border-bottom: 1px solid var(--line-strong); }
+    dt { display: grid; gap: 2px; }
+    .t { font-family: var(--font-display); font-size: var(--text-xl); font-weight: 700; color: var(--ink); letter-spacing: -0.015em; }
+    .who { font-size: var(--text-sm); color: var(--ink-3); }
+    dd { margin: 0; font-size: var(--text-lg); font-weight: 600; color: var(--green-700); line-height: 1.4; }
+    dd::before { content: '“'; }
+    dd::after { content: '”'; }
+    @media (min-width: 800px) {
+        .row { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: var(--space-6); align-items: baseline; }
+    }
+</style>

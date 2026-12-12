@@ -1,0 +1,117 @@
+/* Tokens de diseño de Amiva. Derivados de grupero_app/lib/core/theme y del ícono.
+   Los componentes usan solo estas variables: nada de hex sueltos fuera de este archivo. */
+:root {
+    /* Marca */
+    --forest-950: #07241a;
+    --forest-900: #0b2e22;
+    --forest-800: #0f3d2e; /* fondo del ícono */
+    --forest-700: #134e3a;
+    --green-700: #0e7535;
+    --green-600: #128c3e; /* primary de la app */
+    --green-500: #16a34a;
+    --mint-400: #00d67e; /* acento del ícono, solo sobre fondo oscuro */
+    --mint-200: #bbf7d0;
+    --mint-100: #dcfce7;
+    --mint-50: #f0fdf4;
+
+    /* Neutros con un toque verde */
+    --paper: #f7f8f3;
+    --paper-2: #eef1e8;
+    --white: #ffffff;
+    --ink: #0d1f17;
+    --ink-2: #24312a;
+    --ink-3: #3c4a42; /* texto secundario: contraste alto (≈ 9:1 sobre --paper) */
+    --line: #dfe5da;
+    --line-strong: #c9d2c3;
+    --on-dark: #f2f7ef;
+    --on-dark-2: #d3dfcd; /* texto secundario sobre fondo oscuro, con más contraste */
+
+    /* Semáforo */
+    --signal-green: #16a34a;
+    --signal-amber: #f59e0b;
+    --signal-amber-ink: #8a5300;
+    --signal-red: #e5484d;
+    --signal-red-ink: #b42318;
+    --amber-100: #fef3c7;
+    --red-100: #fee4e2;
+
+    /* Heatmap (app_colors.dart) */
+    --heat-0: #eef4ea;
+    --heat-1: #bbf7d0;
+    --heat-2: #86efac;
+    --heat-3: #4ade80;
+    --heat-4: #16a34a;
+    --heat-5: #0e7535;
+
+    /* Marco de iPhone para las réplicas de la app (titanio negro, vidrio y pantalla) */
+    --device-band-hi: #9a9aa0;
+    --device-band-1: #5a5a5f;
+    --device-band-2: #2c2c2f;
+    --device-band-3: #1b1b1d;
+    --device-bezel: #030303;
+    --device-island: #000000;
+
+    /* iOS: colores del sistema que usa la réplica de la app */
+    --ios-label: #000000;
+    --ios-label-2: rgb(60 60 67 / 0.6);
+    --ios-label-3: rgb(60 60 67 / 0.3);
+    --ios-separator: rgb(60 60 67 / 0.16);
+    --ios-fill: rgb(118 118 128 / 0.12);
+    --ios-bg: #f2f2f7;
+    --app-bg: #f3f5ef; /* fondo de la réplica: el gris de iOS con el tono cálido de la marca */
+    --ios-bar: rgb(250 250 250 / 0.82);
+
+    /* Tipografía. Los fallback con métricas ajustadas evitan que el texto salte cuando cargan las fuentes. */
+    --font-display: 'Bricolage Grotesque Variable', 'Bricolage Fallback', system-ui, sans-serif;
+    --font-body: 'Atkinson Hyperlegible Next Variable', 'Atkinson Fallback', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    --font-ios: -apple-system, 'SF Pro Text', 'SF Pro', 'Atkinson Hyperlegible Next Variable', system-ui, sans-serif;
+    --font-ios-rounded: ui-rounded, 'SF Pro Rounded', -apple-system, 'Atkinson Hyperlegible Next Variable', system-ui, sans-serif;
+    --font-mono: ui-monospace, 'SF Mono', 'JetBrains Mono', Menlo, monospace;
+
+    --text-xs: 0.75rem;
+    --text-sm: 0.875rem;
+    --text-base: 1rem;
+    --text-lg: 1.125rem;
+    --text-xl: 1.25rem;
+    --text-2xl: clamp(1.375rem, 1.2rem + 0.8vw, 1.625rem);
+    --text-3xl: clamp(1.75rem, 1.4rem + 1.6vw, 2.375rem);
+    --text-4xl: clamp(2.125rem, 1.5rem + 2.8vw, 3.5rem);
+    --text-hero: clamp(2.6rem, 1.6rem + 4.4vw, 4.75rem);
+
+    /* Espaciado (múltiplos de 4, como app_spacing.dart) */
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-5: 24px;
+    --space-6: 32px;
+    --space-7: 48px;
+    --space-8: 64px;
+    --space-9: 96px;
+    --section-y: clamp(64px, 8vw, 128px);
+    --container: 1180px;
+    --gutter: clamp(20px, 4vw, 40px);
+
+    /* Radios */
+    /* Redondeo con intención: la web casi recta; solo el producto (iPhone y app) y las pastillas son redondos. */
+    --radius-sm: 4px;
+    --radius-md: 6px;
+    --radius-lg: 8px;
+    --radius-xl: 10px;
+    --radius-2xl: 12px;
+    --radius-full: 999px;
+
+    /* Sombras: una suave y una para elementos flotantes */
+    --shadow-sm: 0 1px 2px rgb(13 31 23 / 0.06), 0 1px 1px rgb(13 31 23 / 0.04);
+    --shadow-md: 0 12px 32px -12px rgb(13 31 23 / 0.18), 0 2px 6px rgb(13 31 23 / 0.06);
+    --shadow-lg: 0 32px 64px -24px rgb(7 36 26 / 0.35), 0 8px 20px -8px rgb(7 36 26 / 0.15);
+
+    /* Movimiento */
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --dur-fast: 150ms;
+    --dur: 300ms;
+    --dur-slow: 700ms;
+}
+
+@font-face { font-family: 'Atkinson Fallback'; src: local('Arial'), local('Helvetica'); size-adjust: 104%; ascent-override: 95%; descent-override: 25%; line-gap-override: 0%; }
+@font-face { font-family: 'Bricolage Fallback'; src: local('Arial'), local('Helvetica'); size-adjust: 102%; ascent-override: 92%; descent-override: 26%; line-gap-override: 0%; }

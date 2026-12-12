@@ -1,0 +1,18 @@
+---
+// Encabezado de una pantalla interna del grupo: volver, título grande y subtítulo.
+interface Props { title: string; sub?: string; back?: string }
+import { langFromUrl } from '../../i18n';
+import { screens } from '../../i18n/screens';
+const { title, sub, back = screens[langFromUrl(Astro.url)].group } = Astro.props;
+---
+<div class="app-nav">
+    <span class="app-back">
+        <svg width="13" height="21" viewBox="0 0 13 21" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M10.5 2.5 2.5 10.5l8 8"/></svg>
+        {back}
+    </span>
+    <span class="app-circle">
+        <svg width="18" height="4" viewBox="0 0 18 4" fill="currentColor"><circle cx="2" cy="2" r="2"/><circle cx="9" cy="2" r="2"/><circle cx="16" cy="2" r="2"/></svg>
+    </span>
+</div>
+<p class="app-title">{title}</p>
+{sub && <p class="app-sub">{sub}</p>}

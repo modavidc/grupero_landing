@@ -1,0 +1,51 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import PageHero from '../../components/PageHero.astro';
+import Icon from '../../components/ui/Icon.astro';
+import DownloadCta from '../../components/DownloadCta.astro';
+import { featureGroups } from '../../content/features';
+const total = featureGroups.reduce((n, g) => n + g.items.length, 0);
+---
+<Layout title="Todo lo que calcula AMIVA" description="La lista completa de lo que AMIVA calcula sobre tu grupo de WhatsApp: participación, salud, actividad, eventos, grupos deportivos, AMIVA AI y más. La analítica se hace en tu teléfono.">
+    <PageHero title="Todo lo que calcula, en un solo lugar." lead={`${total} cosas que AMIVA saca de la exportación de tu grupo. La analítica se calcula en tu teléfono, sin conexión. AMIVA AI es opcional y usa la nube.`}>
+        <nav class="jump" aria-label="Ir a una categoría">
+            {featureGroups.map((g) => <a href={`#${g.id}`}>{g.title}</a>)}
+        </nav>
+    </PageHero>
+    <div class="container groups">
+        {featureGroups.map((g) => (
+            <section id={g.id} class="group" aria-labelledby={`${g.id}-t`} data-reveal>
+                <header>
+                    <h2 id={`${g.id}-t`}>{g.title}</h2>
+                    <p>{g.lead}</p>
+                </header>
+                <ul role="list">
+                    {g.items.map(([t, d]) => (
+                        <li><Icon name="check" size={18} class="ok" /><div><h3>{t}</h3><p>{d}</p></div></li>
+                    ))}
+                </ul>
+            </section>
+        ))}
+        <p class="note">¿Te falta algo? La lista crece con lo que nos cuentan quienes la usan. <a href="/es/contacto">Propón una idea</a>.</p>
+    </div>
+    <DownloadCta />
+</Layout>
+
+<style>
+    .jump { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-3); }
+    .jump a { padding: 6px 14px; border-radius: var(--radius-full); border: 1px solid var(--line-strong); background: var(--white); text-decoration: none; font-size: var(--text-sm); font-weight: 500; color: var(--ink-2); }
+    .jump a:hover { border-color: var(--green-600); color: var(--green-700); }
+    .groups { display: grid; gap: var(--space-5); padding-block: var(--space-7) var(--space-8); }
+    .group { display: grid; gap: var(--space-5); padding: clamp(20px, 4vw, 40px); background: var(--white); border: 1px solid var(--line); border-radius: var(--radius-2xl); scroll-margin-top: 90px; }
+    .group header { display: grid; gap: var(--space-2); align-content: start; }
+    .group header p { color: var(--ink-3); }
+    .group ul { display: grid; gap: var(--space-4) var(--space-6); }
+    .group li { display: flex; gap: var(--space-3); }
+    .group li :global(.ok) { flex: none; color: var(--green-600); margin-top: 3px; }
+    .group h3 { font-family: var(--font-body); font-size: var(--text-base); font-weight: 600; letter-spacing: 0; }
+    .group li p { font-size: var(--text-sm); color: var(--ink-2); }
+    .note { color: var(--ink-2); margin-top: var(--space-5); }
+    .note a { color: var(--green-700); font-weight: 600; }
+    @media (min-width: 760px) { .group ul { grid-template-columns: 1fr 1fr; } }
+    @media (min-width: 1000px) { .group { grid-template-columns: 280px 1fr; } }
+</style>
