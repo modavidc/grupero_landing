@@ -17,7 +17,7 @@ Astro 6, sitio estático. Se despliega con Docker + Traefik mediante `.github/wo
 
 ## Reglas duras
 - Cero datos inventados: nada de métricas, ratings, testimonios ni social proof que no existan.
-- Cero promesas de IA. La app publicada no tiene IA.
+- Cero promesas de IA mientras la app publicada no la tenga. Se sacó para lanzar rápido y va a volver: cuando salga, se describe por la tarea que hace y por dónde corre (en el teléfono o en la nube), nunca como etiqueta ("inteligencia comunitaria", "con IA").
 - Sin precios ni planes. La app es gratis. El CTA es descargarla: botones de App Store y Google Play (`StoreBadges`).
 - La privacidad describe lo que hace la app: procesamiento local, sin servidores, sin cuentas, sin rastreo. La web tampoco carga trackers, analytics ni cookies de terceros.
 - No inventar capturas de la app: usar las reales o mockups HTML/CSS claramente ilustrativos.

@@ -34,6 +34,12 @@
 
 ## Pendiente, no bloquea
 
+- **Decisión: dónde corre la IA cuando vuelva.** Se sacó de la v0.1 para lanzar rápido.
+  - En el teléfono (Apple Foundation Models, Gemini Nano): mantiene "tus mensajes nunca salen de tu teléfono", pero solo en celulares recientes.
+  - En la nube (el modo OpenAI actual): obliga a cambiar la privacidad de la web y de la app, y a pedir permiso por análisis.
+  - Recomendado: en el teléfono por defecto, nube solo como opción explícita y apagada de fábrica.
+- **Web en inglés (`/en`)**: cuando la app tenga interfaz en inglés y el parser lea exportaciones en inglés.
+
 - Capturas reales de la app con un grupo de prueba (sin números reales) para reemplazar o acompañar las réplicas.
 - Fecha real en `/changelog` cuando salga en las tiendas.
 - Revisión legal de términos y privacidad.
