@@ -30,7 +30,7 @@ Acceder en: `http://localhost:4321`
 ```bash
 # En el servidor
 cd /home/modavidc
-git clone https://github.com/modavidc/grupero_landing.git
+git clone https://github.com/modavidc/amiva_landing.git
 cd grupero_landing
 
 # Configurar dominio
@@ -82,7 +82,7 @@ docker images | grep grupero
 ## URLs
 
 - **Producción:** https://amiva.modavidc.com
-- **Repositorio:** https://github.com/modavidc/grupero_landing
+- **Repositorio:** https://github.com/modavidc/amiva_landing
 
 ## Traefik Labels
 
@@ -98,7 +98,7 @@ El `docker-compose.prod.yml` configura:
 
 ## DNS (Cloudflare)
 
-`amiva.modavidc.com` apunta al mismo servidor que `grupero.modavidc.com` (140.82.25.168).
+`amiva.modavidc.com` apunta al mismo servidor que `grupero.modavidc.com` (registro A, mismo destino).
 Traefik saca el certificado con Let's Encrypt validando por el puerto 80 (`certresolver=http-resolv`).
 - Con el proxy de Cloudflare apagado (nube gris), funciona igual que grupero.
 - Con el proxy prendido (nube naranja), el modo SSL de la zona tiene que ser **Full** o **Full (strict)**. Con **Flexible** la web entra en un bucle de redirecciones.
