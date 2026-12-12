@@ -30,7 +30,8 @@ for (const page of pages) {
         if (!href.startsWith('/') && !href.startsWith('#')) continue;
         if (href.startsWith('//')) continue;
         checked++;
-        const [path, hash] = href.split('#');
+        const [withQuery, hash] = href.split('#');
+        const path = withQuery.split('?')[0]; // ?v=2 en favicons: se ignora la query
         const target = path === '' ? page : resolveFile(path || '/');
         if (!target) { errors.push(`${relative(DIST, page)} → ${href} (no existe)`); continue; }
         if (hash && target.endsWith('.html') && !idsOf(target).has(hash)) errors.push(`${relative(DIST, page)} → ${href} (falta #${hash})`);

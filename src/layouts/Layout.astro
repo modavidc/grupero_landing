@@ -18,10 +18,10 @@ interface Props {
     noindex?: boolean;
 }
 
-const { title, description, image = '/og-image.png', bare = false, noindex = false } = Astro.props;
+const { title, description, image, bare = false, noindex = false } = Astro.props;
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
-const ogImage = new URL(image, Astro.site);
 const lang = langFromUrl(Astro.url);
+const ogImage = new URL(image ?? (lang === 'es' ? '/og-image-es.png' : '/og-image.png'), Astro.site);
 const fullTitle = /amiva/i.test(title) ? title : `${title} · AMIVA`;
 const alternates = alternateFor(Astro.url.pathname);
 const DESCRIPTION = {
@@ -73,8 +73,10 @@ const jsonLd = {
 
     <link rel="preload" href={bodyFontUrl} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={bricolageUrl} as="font" type="font/woff2" crossorigin />
-    <link rel="icon" href="/favicon.ico" sizes="32x32" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <!-- ?v=2: los navegadores guardan el favicon por semanas; subir el número al cambiar el ícono. -->
+    <link rel="icon" href="/favicon.ico?v=2" sizes="32x32" />
+    <link rel="icon" type="image/png" href="/favicon.png?v=2" sizes="64x64" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2" />
     <link rel="sitemap" href="/sitemap-index.xml" />
 
     <script is:inline>(function(d){d.classList.remove('no-js');if(!matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('motion');})(document.documentElement);</script>
