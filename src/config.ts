@@ -11,7 +11,7 @@ export const CONTACT_EMAIL = 'REEMPLAZAR@correo.com';
 
 export const SITE = {
     name: 'Amiva',
-    url: 'https://grupero.modavidc.com',
+    url: 'https://amiva.modavidc.com',
     maker: 'Moisés Cedeño',
     makerUrl: 'https://modavidc.com',
     version: '0.1.0',

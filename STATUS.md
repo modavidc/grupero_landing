@@ -29,7 +29,7 @@
 
 1. **Links de las tiendas y correo**: `APP_STORE_URL`, `PLAY_STORE_URL` y `CONTACT_EMAIL` en `src/config.ts` son placeholders (`REEMPLAZAR`).
 2. **La app tiene que estar en las tiendas** con el nombre Amiva y el ícono nuevo. La web dice "disponible".
-3. **Dominio**: `SITE.url` sigue en `https://grupero.modavidc.com`. Definir el dominio de Amiva y cambiarlo en `src/config.ts`; al desplegar, pasar `DOMAIN` al compose sin editar archivos de Docker.
+3. **Dominio**: `SITE.url` es `https://amiva.modavidc.com` (en `src/config.ts`). Al desplegar, `DOMAIN=amiva.modavidc.com`. El registro DNS existe; revisar el proxy de Cloudflare (ver `docs/DEPLOYMENT.md`).
 4. **Badges oficiales** de Apple y Google en `src/components/ui/StoreBadges.astro` (hoy son dibujados).
 
 ## Pendiente, no bloquea
