@@ -2,25 +2,23 @@
 import Layout from '../layouts/Layout.astro';
 import Hero from '../components/home/Hero.astro';
 import Problem from '../components/home/Problem.astro';
-import Questions from '../components/home/Questions.astro';
-import Audiences from '../components/home/Audiences.astro';
-import MultiGroup from '../components/home/MultiGroup.astro';
-import Sports from '../components/home/Sports.astro';
+import Features from '../components/home/Features.astro';
+import HowItWorks from '../components/home/HowItWorks.astro';
+import AiSection from '../components/home/AiSection.astro';
 import Privacy from '../components/home/Privacy.astro';
-import FaqSection from '../components/home/FaqSection.astro';
+import Audiences from '../components/home/Audiences.astro';
 import DownloadCta from '../components/DownloadCta.astro';
+import { home } from '../i18n/home';
+// Estructura de .agents/product-brief.md. La versión en español es src/pages/es/index.astro.
+const { meta } = home.en;
 ---
-<Layout
-    title="Amiva: entiende y cuida tus grupos de WhatsApp"
-    description="Herramienta para entender y cuidar comunidades a través de sus conversaciones. Exporta el chat de tu grupo de WhatsApp y ve quién participa, quién se está apagando y qué se organizó. Todo en tu teléfono. Gratis para iPhone y Android."
->
+<Layout title={meta.title} description={meta.description}>
     <Hero />
     <Problem />
-    <Questions />
-    <Audiences />
-    <MultiGroup />
-    <Sports />
+    <Features />
+    <HowItWorks />
+    <AiSection />
     <Privacy />
-    <FaqSection />
+    <Audiences />
     <DownloadCta />
 </Layout>

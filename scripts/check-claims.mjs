@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Falla si src/ contiene afirmaciones prohibidas (IA, precios, ratings, testimonios ficticios).
+// Falla si src/ contiene afirmaciones prohibidas (privacidad absoluta, precios, ratings, testimonios ficticios).
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 
@@ -8,10 +8,8 @@ const SRC = join(ROOT, 'src');
 const EXT = /\.(astro|ts|js|mjs|md|mdx|css|json|html)$/;
 
 const RULES = [
-  { name: 'IA', re: /(?<![\p{L}\d_-])IA(?![\p{L}\d_-])/u },
-  { name: 'inteligencia artificial', re: /inteligencia\s+artificial/i },
-  { name: 'OpenAI', re: /open\s*ai/i },
-  { name: 'Ask AI', re: /ask\s+ai/i },
+  // Privacidad: AMIVA AI usa la nube, así que no se puede afirmar que todo es local (ver .agents/product-brief.md).
+  { name: 'todo local (absoluto)', re: /nunca\s+salen?\s+de\s+tu\s+tel[eé]fono|100\s?%\s*(local|offline)|sin\s+servidores|never\s+leave[s]?\s+your\s+(phone|device)|100\s?%\s*(local|offline|on-device)/i },
   { name: 'precio ($n)', re: /\$\s?[0-9]/ },
   { name: 'rating de Play Store', re: /play\s*store[^\n]{0,40}?(\d[.,]\d|rating|estrellas|★)|(\d[.,]\d|rating|★)[^\n]{0,40}?play\s*store/i },
   { name: 'estrella ★', re: /[★☆]/ },

@@ -1,18 +1,25 @@
 ---
 title: Privacidad y seguridad
-description: Dónde se guardan tus datos, qué no hace Amiva y cómo borrar todo.
+description: Dónde se guardan tus datos, qué no hace AMIVA y cómo borrar todo.
 order: 7
 icon: shield
 ---
 
-**Tus mensajes nunca salen de tu teléfono.** Amiva procesa el chat en el dispositivo y no tiene servidores que lo reciban.
+**La analítica se hace en tu teléfono.** AMIVA procesa el chat en el dispositivo y no sube tu historial para calcular nada. AMIVA AI, el asistente opcional, sí usa la nube.
 
-## Funciona sin internet
+## La analítica funciona sin internet
 
-Amiva no necesita conexión para analizar nada. Puedes comprobarlo:
+Puedes comprobarlo: abre un análisis en modo avión. Participación, compromiso, actividades y salud funcionan igual.
 
-- **En Android y iPhone:** úsala en modo avión. Todo funciona igual.
-- **En Android, además:** la app no pide el permiso de internet, y sin ese permiso Android no deja que una app se conecte a nada. Lo ves en **Ajustes → Apps → Amiva → Permisos**.
+## AMIVA AI usa la nube
+
+Cuando le preguntas algo a AMIVA AI:
+
+- necesitas conexión a internet;
+- tu pregunta y el contexto de la comunidad necesario para responder se envían a un proveedor externo de IA;
+- la app te indica que esa función usa la nube.
+
+Si no usas AMIVA AI, no se envía nada para eso.
 
 ## Dónde se guardan los datos
 
@@ -22,7 +29,7 @@ En el almacenamiento interno de la app, en tu teléfono:
 - Los mensajes del chat, para la búsqueda y para recalcular.
 - Tus notas sobre miembros y tus preferencias (como el modo oscuro).
 
-## Lo que Amiva no hace
+## Lo que AMIVA no hace
 
 - No te pide cuenta, correo ni teléfono.
 - No se conecta a WhatsApp ni usa tu cuenta.
@@ -32,10 +39,10 @@ En el almacenamiento interno de la app, en tu teléfono:
 ## Cómo borrar tus datos
 
 - **Un grupo:** en la pestaña Grupos, desliza el grupo y confirma.
-- **Todo:** desinstala la app. En Android también puedes borrar sus datos desde Ajustes → Apps → Amiva → Almacenamiento → Borrar datos.
+- **Todo:** desinstala la app. En Android también puedes borrar sus datos desde Ajustes → Apps → AMIVA → Almacenamiento → Borrar datos.
 
 No hay copias en ningún otro lugar, así que lo que borras no se puede recuperar.
 
 ## El chat también es de los demás
 
-Exportar un chat es una función de WhatsApp y no avisa a nadie. Aun así, los mensajes también son de los otros miembros. Usa lo que veas para administrar mejor, no para exponer a nadie. Más detalle en la [política de privacidad](/privacidad).
+Exportar un chat es una función de WhatsApp y no avisa a nadie. Aun así, los mensajes también son de los otros miembros. Usa lo que veas para administrar mejor, no para exponer a nadie. Más detalle en la [política de privacidad](/es/privacidad).

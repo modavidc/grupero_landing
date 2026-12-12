@@ -1,7 +1,9 @@
 ---
 // Encabezado de una pantalla interna del grupo: volver, título grande y subtítulo.
 interface Props { title: string; sub?: string; back?: string }
-const { title, sub, back = 'Padres 3.º B' } = Astro.props;
+import { langFromUrl } from '../../i18n';
+import { screens } from '../../i18n/screens';
+const { title, sub, back = screens[langFromUrl(Astro.url)].group } = Astro.props;
 ---
 <div class="app-nav">
     <span class="app-back">

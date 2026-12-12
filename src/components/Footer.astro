@@ -3,33 +3,18 @@ import Logo from './ui/Logo.astro';
 import StoreBadges from './ui/StoreBadges.astro';
 import { SITE } from '../config';
 
-const cols = [
-    { title: 'Producto', links: [
-        { href: '/#que-te-dice', label: 'Qué te dice' },
-        { href: '/#comunidades', label: 'Para quién' },
-        { href: '/features', label: 'Todo lo que calcula' },
-        { href: '/changelog', label: 'Novedades' },
-    ] },
-    { title: 'Ayuda', links: [
-        { href: '/ayuda', label: 'Centro de ayuda' },
-        { href: '/faq', label: 'Preguntas frecuentes' },
-        { href: '/ayuda/importar-chat', label: 'Cómo exportar un chat' },
-        { href: '/contacto', label: 'Contacto' },
-    ] },
-    { title: 'Legal', links: [
-        { href: '/privacidad', label: 'Privacidad' },
-        { href: '/terminos', label: 'Términos' },
-        { href: '/cookies', label: 'Cookies' },
-    ] },
-];
+import { langFromUrl, localePath, ui } from '../i18n';
+const lang = langFromUrl(Astro.url);
+const t = ui[lang];
+const cols = t.cols;
 const year = new Date().getFullYear();
 ---
 <footer class="site-footer on-dark">
     <div class="container">
         <div class="grid">
             <div class="brand-col">
-                <a href="/" class="brand" aria-label="Amiva, inicio"><Logo size={36} /></a>
-                <p class="tagline">Entiende y cuida a tu comunidad a través de sus conversaciones. Tus mensajes nunca salen de tu teléfono.</p>
+                <a href={localePath(lang, '/')} class="brand" aria-label={t.home}><Logo size={36} /></a>
+                <p class="tagline">{t.tagline}</p>
                 <StoreBadges size="md" />
             </div>
             {cols.map((c) => (
@@ -42,8 +27,8 @@ const year = new Date().getFullYear();
             ))}
         </div>
         <div class="bottom">
-            <p>© {year} Amiva · Hecho por <a href={SITE.makerUrl}>modavidc</a></p>
-            <p class="marks">App Store es una marca de Apple Inc. Google Play es una marca de Google LLC. WhatsApp es una marca de WhatsApp LLC. Amiva no está afiliado a ninguna de ellas.</p>
+            <p>© {year} AMIVA · {t.madeBy} <a href={SITE.makerUrl}>modavidc</a></p>
+            <p class="marks">{t.marks}</p>
         </div>
     </div>
 </footer>

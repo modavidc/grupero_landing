@@ -1,8 +1,10 @@
 ---
 import Section from '../ui/Section.astro';
-import { problem } from '../../content/home';
+import { langFromUrl } from '../../i18n';
+import { home } from '../../i18n/home';
+const problem = home[langFromUrl(Astro.url)].problem;
 ---
-<Section id="problema" title={problem.title} lead={problem.lead}>
+<Section id="problem" title={problem.title} lead={problem.lead}>
     <div class="layout">
         <ol class="pains" role="list">
             {problem.pains.map((p, i) => (

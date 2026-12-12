@@ -1,9 +1,9 @@
 ---
 import { getCollection, render } from 'astro:content';
-import Layout from '../../layouts/Layout.astro';
-import PageHero from '../../components/PageHero.astro';
-import Icon from '../../components/ui/Icon.astro';
-import { mailto } from '../../config';
+import Layout from '../../../layouts/Layout.astro';
+import PageHero from '../../../components/PageHero.astro';
+import Icon from '../../../components/ui/Icon.astro';
+import { mailto } from '../../../config';
 
 export async function getStaticPaths() {
     const all = (await getCollection('ayuda')).sort((a, b) => a.data.order - b.data.order);
@@ -14,13 +14,13 @@ const { Content, headings } = await render(entry);
 const toc = headings.filter((h) => h.depth === 2);
 ---
 <Layout title={`${entry.data.title} · Ayuda`} description={entry.data.description}>
-    <PageHero title={entry.data.title} lead={entry.data.description} crumbs={[{ href: '/ayuda', label: 'Ayuda' }]} />
+    <PageHero title={entry.data.title} lead={entry.data.description} crumbs={[{ href: '/es/ayuda', label: 'Ayuda' }]} />
     <div class="container wrap">
         <aside class="side" aria-label="Artículos de ayuda">
             <p class="side-title">Artículos</p>
             <ul role="list">
                 {all.map((a) => (
-                    <li><a href={`/ayuda/${a.id}`} aria-current={a.id === entry.id ? 'page' : undefined}>{a.data.title}</a></li>
+                    <li><a href={`/es/ayuda/${a.id}`} aria-current={a.id === entry.id ? 'page' : undefined}>{a.data.title}</a></li>
                 ))}
             </ul>
         </aside>
@@ -33,8 +33,8 @@ const toc = headings.filter((h) => h.depth === 2);
             )}
             <div class="prose"><Content /></div>
             <nav class="pager" aria-label="Siguiente y anterior">
-                {prev ? <a href={`/ayuda/${prev.id}`} class="p prev"><span>Anterior</span>{prev.data.title}</a> : <span />}
-                {next && <a href={`/ayuda/${next.id}`} class="p next"><span>Siguiente</span>{next.data.title}</a>}
+                {prev ? <a href={`/es/ayuda/${prev.id}`} class="p prev"><span>Anterior</span>{prev.data.title}</a> : <span />}
+                {next && <a href={`/es/ayuda/${next.id}`} class="p next"><span>Siguiente</span>{next.data.title}</a>}
             </nav>
             <div class="ask">
                 <p>¿Esto no resolvió tu duda?</p>

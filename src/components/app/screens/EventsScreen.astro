@@ -4,50 +4,53 @@ import '../app.css';
 import StatusBar from '../StatusBar.astro';
 import TabBar from '../TabBar.astro';
 import InnerNav from '../InnerNav.astro';
+import { langFromUrl } from '../../../i18n';
+import { screens } from '../../../i18n/screens';
+const t = screens[langFromUrl(Astro.url)].events;
 ---
 <div class="app">
     <div class="app-scroll">
         <StatusBar />
-        <InnerNav title="Eventos" sub="2 próximos · 12 detectados en el chat" />
+        <InnerNav title={t.title} sub={t.sub} />
 
         <div class="app-card ev ev--main">
-            <span class="date"><b>JUE</b>12</span>
+            <span class="date"><b>{t.e1[0]}</b>12</span>
             <div class="main">
-                <p class="app-strong">Reunión de padres</p>
-                <p class="app-meta">7:00 p. m. · detectado en el chat</p>
+                <p class="app-strong">{t.e1[1]}</p>
+                <p class="app-meta">{t.e1[2]}</p>
                 <div class="confirm">
-                    <span class="app-pill app-pill--green">18 confirmaron</span>
-                    <span class="app-meta">3 dijeron que no</span>
+                    <span class="app-pill app-pill--green">{t.e1[3]}</span>
+                    <span class="app-meta">{t.e1[4]}</span>
                 </div>
             </div>
         </div>
         <div class="app-card ev">
-            <span class="date date--soft"><b>SÁB</b>14</span>
+            <span class="date date--soft"><b>{t.e2[0]}</b>14</span>
             <div class="main">
-                <p class="app-strong">Kermés del colegio</p>
-                <p class="app-meta">10:00 a. m. · detectado en el chat</p>
+                <p class="app-strong">{t.e2[1]}</p>
+                <p class="app-meta">{t.e2[2]}</p>
             </div>
         </div>
 
-        <p class="app-head">Preguntas que se repiten</p>
+        <p class="app-head">{t.qHead}</p>
         <div class="app-list">
             <div class="app-row q q--top">
                 <span class="times">×5</span>
-                <div class="main"><p class="name">¿A qué hora es la reunión?</p><p class="meta">5 veces esta semana</p></div>
+                <div class="main"><p class="name">{t.q1[0]}</p><p class="meta">{t.q1[1]}</p></div>
             </div>
             <div class="app-row q">
                 <span class="times times--soft">×3</span>
-                <div class="main"><p class="name">¿Dónde dejo la autorización?</p><p class="meta">3 veces este mes</p></div>
+                <div class="main"><p class="name">{t.q2[0]}</p><p class="meta">{t.q2[1]}</p></div>
             </div>
         </div>
 
-        <p class="app-head">Recordatorios</p>
+        <p class="app-head">{t.rHead}</p>
         <div class="app-list">
             <div class="app-row">
                 <span class="bell">
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
                 </span>
-                <div class="main"><p class="name">Pago de la cuota</p><p class="meta">Se recordó 4 veces este mes</p></div>
+                <div class="main"><p class="name">{t.r1[0]}</p><p class="meta">{t.r1[1]}</p></div>
             </div>
         </div>
     </div>

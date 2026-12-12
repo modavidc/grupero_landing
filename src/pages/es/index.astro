@@ -1,0 +1,24 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Hero from '../../components/home/Hero.astro';
+import Problem from '../../components/home/Problem.astro';
+import Features from '../../components/home/Features.astro';
+import HowItWorks from '../../components/home/HowItWorks.astro';
+import AiSection from '../../components/home/AiSection.astro';
+import Privacy from '../../components/home/Privacy.astro';
+import Audiences from '../../components/home/Audiences.astro';
+import DownloadCta from '../../components/DownloadCta.astro';
+import { home } from '../../i18n/home';
+// Versión en español de la home. Misma estructura que src/pages/index.astro.
+const { meta } = home.es;
+---
+<Layout title={meta.title} description={meta.description}>
+    <Hero />
+    <Problem />
+    <Features />
+    <HowItWorks />
+    <AiSection />
+    <Privacy />
+    <Audiences />
+    <DownloadCta />
+</Layout>

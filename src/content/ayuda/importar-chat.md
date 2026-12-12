@@ -1,27 +1,27 @@
 ---
 title: Cómo exportar un chat
-description: Paso a paso para exportar un grupo de WhatsApp en Android o iPhone y abrirlo en Amiva.
+description: Paso a paso para exportar un grupo de WhatsApp en Android o iPhone y abrirlo en AMIVA.
 order: 2
 icon: download
 ---
 
-Amiva trabaja con la función **Exportar chat** que WhatsApp ya trae. No se conecta a tu cuenta ni entra al grupo: solo lee el archivo que tú generas.
+AMIVA trabaja con la función **Exportar chat** que WhatsApp ya trae. No se conecta a tu cuenta ni entra al grupo: solo lee el archivo que tú generas.
 
 ## En Android
 
 1. Abre el grupo en WhatsApp.
 2. Toca el menú **⋮** (arriba a la derecha) → **Más** → **Exportar chat**.
-3. Elige **Sin archivos**. Es más liviano y Amiva no necesita las fotos ni los audios.
-4. En el menú de compartir, toca **Amiva**.
+3. Elige **Sin archivos**. Es más liviano y AMIVA no necesita las fotos ni los audios.
+4. En el menú de compartir, toca **AMIVA**.
 
 ## En iPhone
 
 1. Abre el grupo en WhatsApp y toca el nombre del grupo arriba.
 2. Baja hasta el final y toca **Exportar chat**.
 3. Elige **Sin archivos**.
-4. En el menú de compartir elige **Amiva**. También puedes guardar el `.zip` en Archivos y abrirlo desde la app.
+4. En el menú de compartir elige **AMIVA**. También puedes guardar el `.zip` en Archivos y abrirlo desde la app.
 
-Las exportaciones de iPhone tienen un formato un poco distinto al de Android. Si un archivo no carga bien, [escríbenos](/contacto) y lo revisamos.
+Las exportaciones de iPhone tienen un formato un poco distinto al de Android. Si un archivo no carga bien, [escríbenos](/es/contacto) y lo revisamos.
 
 ## Formatos que lee
 
@@ -32,8 +32,8 @@ Las exportaciones de iPhone tienen un formato un poco distinto al de Android. Si
 
 ## Actualizar un grupo que ya analizaste
 
-Exporta el grupo de nuevo e impórtalo. Amiva te pregunta si quieres actualizar el análisis existente y guarda el anterior en el historial para que puedas comparar.
+Exporta el grupo de nuevo e impórtalo. AMIVA te pregunta si quieres actualizar el análisis existente y guarda el anterior en el historial para que puedas comparar.
 
 ## Si algo falla
 
-Revisa [Errores comunes](/ayuda/errores-comunes). Lo más frecuente es haber compartido otro archivo o un chat individual en vez del grupo.
+Revisa [Errores comunes](/es/ayuda/errores-comunes). Lo más frecuente es haber compartido otro archivo o un chat individual en vez del grupo.

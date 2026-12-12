@@ -1,8 +1,10 @@
 ---
 import Section from '../ui/Section.astro';
-import { audiences } from '../../content/home';
+import { langFromUrl } from '../../i18n';
+import { home } from '../../i18n/home';
+const audiences = home[langFromUrl(Astro.url)].useCases;
 ---
-<Section id="comunidades" title={audiences.title} lead={audiences.lead}>
+<Section id={audiences.id} title={audiences.title} lead={audiences.lead}>
     <dl class="table" data-reveal>
         {audiences.items.map((a) => (
             <div class="row">

@@ -4,6 +4,9 @@ import '../app.css';
 import StatusBar from '../StatusBar.astro';
 import TabBar from '../TabBar.astro';
 import InnerNav from '../InnerNav.astro';
+import { langFromUrl } from '../../../i18n';
+import { screens } from '../../../i18n/screens';
+const t = screens[langFromUrl(Astro.url)].participation;
 
 const podium = [
     { i: 'D', name: 'Diego', n: 474, h: 78, tone: 'b', place: 2 },
@@ -19,8 +22,8 @@ const rest = [
 <div class="app">
     <div class="app-scroll">
         <StatusBar />
-        <InnerNav title="Participación" sub="Últimos 30 días · 4.287 mensajes" />
-        <div class="app-seg"><span class="on">Mensajes</span><span>Palabras</span><span>Menciones</span></div>
+        <InnerNav title={t.title} sub={t.sub} />
+        <div class="app-seg"><span class="on">{t.seg[0]}</span><span>{t.seg[1]}</span><span>{t.seg[2]}</span></div>
 
         <div class="app-card podium">
             {podium.map((p) => (
@@ -34,14 +37,14 @@ const rest = [
 
         <div class="app-tiles">
             <div class="app-tile">
-                <p class="app-cap">Inicia conversaciones</p>
+                <p class="app-cap">{t.starts}</p>
                 <p class="app-big">41<small>%</small></p>
-                <p class="app-meta">Ana, 4 de cada 10</p>
+                <p class="app-meta">{t.startsMeta}</p>
             </div>
             <div class="app-tile">
-                <p class="app-cap">Responde más rápido</p>
+                <p class="app-cap">{t.fastest}</p>
                 <p class="app-big">6<small>min</small></p>
-                <p class="app-meta">Diego, en promedio</p>
+                <p class="app-meta">{t.fastestMeta}</p>
             </div>
         </div>
 

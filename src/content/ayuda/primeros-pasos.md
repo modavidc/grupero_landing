@@ -1,16 +1,16 @@
 ---
 title: Primeros pasos
-description: Qué es Amiva, cómo analizar tu primer grupo y cómo leer los resultados.
+description: Qué es AMIVA, cómo analizar tu primer grupo y cómo leer los resultados.
 order: 1
 icon: help
 ---
 
-Amiva es una app para Android y iPhone que lee la exportación de un grupo de WhatsApp y te muestra quién participa, quién se fue apagando y qué eventos vienen. Todo se calcula en tu teléfono.
+AMIVA es una app para Android y iPhone que lee la exportación de un grupo de WhatsApp y te muestra quién participa, quién se fue apagando y qué eventos vienen. Todo se calcula en tu teléfono.
 
 ## Tu primer análisis
 
-1. Abre el grupo en WhatsApp y exporta el chat **sin archivos**. Si no sabes cómo, sigue la guía [Cómo exportar un chat](/ayuda/importar-chat).
-2. En el menú de compartir, elige **Amiva**. Si guardaste el archivo, abre Amiva, ve a la pestaña **Importar** y elige el `.txt` o `.zip`.
+1. Abre el grupo en WhatsApp y exporta el chat **sin archivos**. Si no sabes cómo, sigue la guía [Cómo exportar un chat](/es/ayuda/importar-chat).
+2. En el menú de compartir, elige **AMIVA**. Si guardaste el archivo, abre AMIVA, ve a la pestaña **Importar** y elige el `.txt` o `.zip`.
 3. Espera unos segundos mientras calcula. Mientras más largo el historial, más tarda.
 4. Se abre el análisis del grupo. Queda guardado en la pestaña **Grupos**.
 
@@ -28,9 +28,9 @@ Amiva es una app para Android y iPhone que lee la exportación de un grupo de Wh
 - **Contenido:** emojis, palabras frecuentes, enlaces y tono general.
 - **Eventos:** convocatorias detectadas, recordatorios y preguntas que se repiten. En grupos deportivos, también cupos y listas.
 
-El detalle de cada métrica está en [Análisis y estadísticas](/ayuda/analisis-estadisticas).
+El detalle de cada métrica está en [Análisis y estadísticas](/es/ayuda/analisis-estadisticas).
 
 ## Consejos
 
 - Exporta un historial que cubra al menos unas semanas. Con pocos días, el semáforo y las alertas tienen poco con qué comparar.
-- Vuelve a exportar cada cierto tiempo. Si importas el mismo grupo otra vez, Amiva guarda el análisis anterior para que compares.
+- Vuelve a exportar cada cierto tiempo. Si importas el mismo grupo otra vez, AMIVA guarda el análisis anterior para que compares.

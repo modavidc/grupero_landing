@@ -1,12 +1,12 @@
 ---
-// Ícono oficial de Amiva (public/images/amiva-icon-*) + wordmark.
+// Ícono oficial de AMIVA (public/images/amiva-icon-*) + wordmark.
 interface Props { size?: number; wordmark?: boolean; class?: string }
 const { size = 32, wordmark = true, class: className } = Astro.props;
 const src = size > 64 ? '/images/amiva-icon-256.webp' : '/images/amiva-icon-128.png';
 ---
 <span class:list={['logo', className]}>
     <img src={src} width={size} height={size} alt="" decoding="async" style="border-radius: 22.5%" />
-    {wordmark && <span class="logo-word">Amiva</span>}
+    {wordmark && <span class="logo-word">AMIVA</span>}
 </span>
 
 <style>

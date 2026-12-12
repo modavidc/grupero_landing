@@ -5,6 +5,7 @@ import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { SITE } from '../config';
+import { langFromUrl, alternateFor, ui } from '../i18n';
 import bodyFontUrl from '@fontsource-variable/atkinson-hyperlegible-next/files/atkinson-hyperlegible-next-latin-wght-normal.woff2?url';
 import bricolageUrl from '@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2?url';
 
@@ -20,7 +21,13 @@ interface Props {
 const { title, description, image = '/og-image.png', bare = false, noindex = false } = Astro.props;
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL(image, Astro.site);
-const fullTitle = title.includes('Amiva') ? title : `${title} · Amiva`;
+const lang = langFromUrl(Astro.url);
+const fullTitle = /amiva/i.test(title) ? title : `${title} · AMIVA`;
+const alternates = alternateFor(Astro.url.pathname);
+const DESCRIPTION = {
+    en: 'Community intelligence for WhatsApp groups. AMIVA helps people understand and manage their WhatsApp communities through local-first analytics and an optional cloud AI assistant.',
+    es: 'Inteligencia comunitaria para grupos de WhatsApp. AMIVA ayuda a entender y gestionar comunidades de WhatsApp con analítica local y un asistente de IA opcional en la nube.',
+};
 
 const jsonLd = {
     '@context': 'https://schema.org',
@@ -28,21 +35,25 @@ const jsonLd = {
     name: SITE.name,
     operatingSystem: 'Android, iOS',
     applicationCategory: 'UtilitiesApplication',
-    inLanguage: 'es',
-    description: 'Herramienta para entender y cuidar comunidades a través de sus conversaciones de WhatsApp: muestra quién participa, quién se está apagando y qué se organiza. El análisis corre en el teléfono.',
+    applicationSubCategory: 'Community intelligence',
+    inLanguage: ['en', 'es'],
+    description: DESCRIPTION[lang],
     url: SITE.url,
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
     author: { '@type': 'Person', name: SITE.maker, url: SITE.makerUrl },
 };
 ---
 <!doctype html>
-<html lang="es" class="no-js">
+<html lang={lang} class="no-js">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalURL} />
+    {alternates.en && <link rel="alternate" hreflang="en" href={new URL(alternates.en, Astro.site)} />}
+    {alternates.es && <link rel="alternate" hreflang="es" href={new URL(alternates.es, Astro.site)} />}
+    {alternates.en && <link rel="alternate" hreflang="x-default" href={new URL(alternates.en, Astro.site)} />}
     {noindex && <meta name="robots" content="noindex" />}
     <meta name="theme-color" content="#0f3d2e" />
 
@@ -53,8 +64,8 @@ const jsonLd = {
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:locale" content="es_419" />
-    <meta property="og:site_name" content="Amiva" />
+    <meta property="og:locale" content={lang === 'es' ? 'es_419' : 'en_US'} />
+    <meta property="og:site_name" content="AMIVA" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={fullTitle} />
     <meta name="twitter:description" content={description} />
@@ -71,7 +82,7 @@ const jsonLd = {
     <slot name="head" />
 </head>
 <body>
-    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+    <a class="skip-link" href="#contenido">{ui[lang].skip}</a>
     {!bare && <Header />}
     <main id="contenido">
         <slot />

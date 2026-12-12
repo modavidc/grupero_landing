@@ -5,7 +5,7 @@ order: 3
 icon: chart
 ---
 
-Todo lo que ves en un análisis se calcula a partir de los mensajes del archivo exportado. Amiva no sabe nada que no esté escrito en el chat: si alguien participa por llamadas o en persona, no aparece.
+Todo lo que ves en un análisis se calcula a partir de los mensajes del archivo exportado. AMIVA no sabe nada que no esté escrito en el chat: si alguien participa por llamadas o en persona, no aparece.
 
 ## Participación
 
@@ -32,7 +32,7 @@ Los días se cuentan hasta el último mensaje del archivo, no hasta hoy. Si expo
 - **Puntaje de 0 a 100:** resume qué tan repartida está la participación y cuánto se mueve el grupo.
 - **Semáforo:** verde (activos), amarillo (en riesgo) y rojo (inactivos).
 - **Alertas de silencio:** personas que participaban y dejaron de escribir.
-- **Quienes dejaron de escribir:** personas que participaban y ya no escriben. Es una señal, no un veredicto: Amiva ve quién escribe, no quién lee ni quién va a las actividades. La decisión es tuya.
+- **Quienes dejaron de escribir:** personas que participaban y ya no escriben. Es una señal, no un veredicto: AMIVA ve quién escribe, no quién lee ni quién va a las actividades. La decisión es tuya.
 - **Tendencia:** si la actividad del grupo sube o baja.
 
 ## Actividad en el tiempo

@@ -4,8 +4,11 @@ import '../app.css';
 import StatusBar from '../StatusBar.astro';
 import TabBar from '../TabBar.astro';
 import InnerNav from '../InnerNav.astro';
+import { langFromUrl } from '../../../i18n';
+import { screens } from '../../../i18n/screens';
+const t = screens[langFromUrl(Astro.url)].health;
 
-const days = ['L', 'M', 'X', 'J', 'V', 'S', 'D'];
+const days = t.days;
 const hours = ['8', '10', '12', '14', '16', '18', '20', '22'];
 const heat = [
     [0, 1, 1, 2, 1, 2, 3, 1],
@@ -20,19 +23,17 @@ const heat = [
 <div class="app">
     <div class="app-scroll">
         <StatusBar />
-        <InnerNav title="Salud" sub="Comparado con tu análisis anterior" />
+        <InnerNav title={t.title} sub={t.sub} />
 
         <div class="app-card score">
-            <div class="ring" style="--v: 78"><span>78</span><small>de 100</small></div>
+            <div class="ring" style="--v: 78"><span>78</span><small>{t.of}</small></div>
             <div class="facts">
-                <div><p class="app-cap">Tendencia</p><p class="app-strong up">Sube +4</p></div>
-                <div><p class="app-cap">Tono</p><p class="app-strong">Positivo</p></div>
-                <div><p class="app-cap">Racha</p><p class="app-strong">12 días</p></div>
+                {t.facts.map(([cap, val], i) => <div><p class="app-cap">{cap}</p><p class:list={['app-strong', i === 0 && 'up']}>{val}</p></div>)}
             </div>
         </div>
 
         <div class="app-card heat-card">
-            <div class="hc-head"><p class="app-strong">Cuándo se mueve el grupo</p></div>
+            <div class="hc-head"><p class="app-strong">{t.heatTitle}</p></div>
             <div class="heat">
                 {heat.map((row, d) => (
                     <>
@@ -43,7 +44,7 @@ const heat = [
                 <span></span>
                 {hours.map((h) => <span class="hr">{h}</span>)}
             </div>
-            <p class="peak"><span class="peak-dot"></span>Martes a las 9 p. m. es el mejor momento para avisar algo.</p>
+            <p class="peak"><span class="peak-dot"></span>{t.peak}</p>
         </div>
     </div>
     <TabBar active="grupos" />

@@ -1,5 +1,7 @@
 # Contexto de marketing de Amiva
 
+> El producto y el posicionamiento los define `.agents/product-brief.md` (2026-12-11). Este archivo queda para la voz y las objeciones; donde choque con el brief, gana el brief.
+
 Fuente de verdad para escribir copy de la web. Lo que diga la app manda: si algo aquí choca con `grupero_app` (sobre todo `.agents/product.md`, `docs/features.md` y `CHANGELOG.md`), corre el skill `sync-from-app` y corrige este archivo.
 
 **Versión del documento:** v2
@@ -10,7 +12,7 @@ Fuente de verdad para escribir copy de la web. Lo que diga la app manda: si algo
 **Visión (definición del fundador):** "Amiva es una herramienta para entender y cuidar comunidades a través de sus conversaciones."
 **Portada (lo que hace hoy):** "Entiende y cuida a tu comunidad." Para quienes administran grupos de WhatsApp. Visión para el nombre y el "en pocas palabras"; lo concreto ("grupos de WhatsApp") en la portada, por claridad y búsqueda.
 **Público:** admins de cualquier comunidad (deportes, colegio, vecinos, voluntariado, trabajo, varios grupos). Deportes es el primer caso de uso, no la identidad. No apuntar a familias ni amigos curiosos.
-**Palabras prohibidas extra:** "inteligencia" (suena a IA), "anticipa"/"predice"/"te avisa" (la app no vigila ni predice: ve lo que pasó hasta la última exportación), "purga", "radiografía" (copy viejo), "100 %".
+**Palabras prohibidas extra:** "anticipa"/"predice"/"te avisa" (la app no vigila ni predice: ve lo que pasó hasta la última exportación), "purga", "radiografía" (copy viejo), "100 %".
 **Nombre:** Amiva se escribe así en el texto (no AMIVA). Riesgo conocido: en español B y V suenan igual, al dictarlo pueden escribir "Amiba". Validar marca y dominio antes del lanzamiento.
 **Frase de entidad (úsala igual en todas partes):** "Amiva es una herramienta para entender y cuidar comunidades a través de sus conversaciones. Hoy es una app para Android que analiza en el teléfono la exportación de un grupo de WhatsApp y le muestra al admin quién participa, quién se está apagando y qué se organizó."
 **Cómo funciona:** WhatsApp → Exportar chat → Sin archivos → compartir con Amiva (o abrir el .txt/.zip). El análisis corre en el teléfono.
@@ -48,8 +50,7 @@ Si una feature no está en esta tabla, no se menciona.
 
 ## Lo que NO se puede afirmar
 
-- **IA de cualquier tipo.** La app tiene un modo OpenAI viejo que se va a reemplazar (`grupero_app/docs/internals/ia.md`). La IA se anuncia solo cuando la versión nueva exista, y entonces la privacidad cambia a: "tus mensajes nunca salen de tu teléfono; si activas el asistente, se envían estadísticas con los nombres cambiados".
-- **"100% offline" como eslogan.** La frase correcta es "tus mensajes nunca salen de tu teléfono".
+- **Que todo el procesamiento es local.** La analítica corre en el teléfono; AMIVA AI usa proveedores en la nube y puede enviar contexto. Nada de "nunca salen de tu teléfono", "100% offline" ni "sin servidores".
 - Métricas de uso, ratings, descargas, testimonios, logos de clientes. **No hay ninguno publicado todavía.**
 - Precios, planes, "Pro", "gratis para siempre".
 - Decisión 2026-12-10: Amiva se lanza en Android y iPhone a la vez. Se puede decir "para Android y iPhone". NO decir que las exportaciones de iPhone están probadas (el parser no tiene cobertura real) ni usar el permiso de internet como prueba en iPhone: ahí la prueba es el modo avión. La web no debe publicarse antes de que exista el build de iOS.
@@ -62,7 +63,7 @@ Si una feature no está en esta tabla, no se menciona.
 |---|---|
 | ¿Me banean de WhatsApp? | No hay razón: no se conecta a WhatsApp ni usa tu cuenta. Lee la exportación oficial. |
 | ¿Los miembros se enteran? | No. Exportar no avisa a nadie y Amiva no manda mensajes. |
-| ¿Suben mis mensajes? | No. Corre en el teléfono y no hay servidores. Prueba: modo avión (y en Android, sin permiso de internet). |
+| ¿Suben mis mensajes? | La analítica corre en el teléfono y no sube el chat. Si usas AMIVA AI, se envía el contexto necesario a un proveedor de IA en la nube para responder. |
 | ¿Cuánto cuesta? | Gratis. |
 | ¿iPhone? | Sí, está en App Store y Google Play. Las exportaciones de iPhone tienen otro formato: si no carga, que escriban. |
 

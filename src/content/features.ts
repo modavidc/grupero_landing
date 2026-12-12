@@ -12,7 +12,7 @@ export const featureGroups = [
         ['Puntaje de salud', 'Un número de 0 a 100 basado en participación y actividad.'],
         ['Semáforo', 'Verde activos, amarillo en riesgo, rojo inactivos.'],
         ['Alertas de silencio', 'Personas que participaban y dejaron de escribir.'],
-        ['Quienes dejaron de escribir', 'Personas que participaban y ya no escriben, para que decidas qué hacer. Amiva ve quién escribe, no quién lee.'],
+        ['Quienes dejaron de escribir', 'Personas que participaban y ya no escriben, para que decidas qué hacer. AMIVA ve quién escribe, no quién lee.'],
         ['Tendencia', 'Si la actividad del grupo sube o baja.'],
         ['Sentimiento', 'Tono general: positivo, negativo o neutral.'],
     ] },
@@ -48,5 +48,11 @@ export const featureGroups = [
         ['Miembro en varios grupos', 'Cómo participa la misma persona en cada grupo.'],
         ['Exportar PDF y CSV', 'Para la directiva o para una hoja de cálculo.'],
         ['Modo claro y oscuro', 'Como prefieras.'],
+    ] },
+    { id: 'ia', icon: 'message', title: 'AMIVA AI', lead: 'Preguntas sobre tus comunidades, con la evidencia a la vista. Opcional, usa la nube.', items: [
+        ['Preguntas en lenguaje natural', 'Sobre participación, compromiso, actividades o salud.'],
+        ['Evidencia separada de la interpretación', 'Cada respuesta distingue lo medido, la lectura de la IA y las sugerencias.'],
+        ['Resúmenes y comparaciones', 'De un grupo o entre varios grupos.'],
+        ['Transparencia', 'Necesita internet y envía tu pregunta y el contexto necesario a un proveedor externo de IA.'],
     ] },
 ] as const;

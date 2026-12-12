@@ -1,6 +1,6 @@
 ---
 title: Exportar y compartir
-description: Cómo sacar los resultados de Amiva en PDF o CSV y qué cuidar al compartirlos.
+description: Cómo sacar los resultados de AMIVA en PDF o CSV y qué cuidar al compartirlos.
 order: 6
 icon: share
 ---

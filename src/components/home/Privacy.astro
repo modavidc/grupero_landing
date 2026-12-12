@@ -1,45 +1,47 @@
 ---
 import Section from '../ui/Section.astro';
-import { privacy } from '../../content/home';
+import Icon from '../ui/Icon.astro';
+import { langFromUrl } from '../../i18n';
+import { home } from '../../i18n/home';
+const p = home[langFromUrl(Astro.url)].privacy;
+const cols = [
+    { ...p.local, kind: 'local' },
+    { ...p.cloud, kind: 'cloud' },
+];
 ---
-<Section id="privacidad" tone="white" title={privacy.title} lead={privacy.lead}>
-    <div class="layout">
-        <div class="proof" data-reveal>
-            <div class="perm" aria-hidden="true">
-                <p class="perm-head">Permisos de la app</p>
-                <div class="perm-row"><span>Modo avión</span><em>Funciona igual</em></div>
-                <div class="perm-row off"><span>Permiso de internet (Android)</span><em>No lo pide</em></div>
+<Section id={p.id} tone="white" title={p.title} lead={p.lead}>
+    <div class="cols">
+        {cols.map((c, i) => (
+            <div class:list={['col', `col--${c.kind}`]} data-reveal style={`--i:${i}`}>
+                <div class="head">
+                    <h3>{c.title}</h3>
+                    <span class="tag">{c.tag}</span>
+                </div>
+                <ul role="list">
+                    {c.items.map((item) => <li><Icon name={c.kind === 'local' ? 'check' : 'arrow-right'} size={16} />{item}</li>)}
+                </ul>
             </div>
-            <h3>{privacy.proof.title}</h3>
-            <p>{privacy.proof.body}</p>
-        </div>
-        <ul class="points" role="list">
-            {privacy.points.map((p, i) => (
-                <li data-reveal style={`--i:${i}`}>
-                    <h3>{p.title}</h3><p>{p.body}</p>
-                </li>
-            ))}
-        </ul>
+        ))}
     </div>
-    <p class="more"><a href="/privacidad">Lee la política de privacidad completa</a></p>
+    <p class="group" data-reveal>{p.group}</p>
+    <p class="more"><a href={p.more.href}>{p.more.label}</a></p>
 </Section>
 
 <style>
-    .layout { display: grid; gap: var(--space-6); }
-    .proof { background: var(--mint-50); border: 1px solid var(--mint-200); border-radius: var(--radius-lg); padding: clamp(24px, 4vw, 40px); display: grid; gap: var(--space-4); align-content: start; }
-    .proof h3 { font-size: var(--text-2xl); }
-    .proof p { color: var(--ink-2); }
-    .perm { background: var(--white); border-radius: var(--radius-lg); box-shadow: var(--shadow-md); padding: 6px 0; margin-bottom: var(--space-3); max-width: 380px; }
-    .perm-head { font-size: 12px; font-weight: 700; color: var(--ink-3); padding: 10px 16px 6px; }
-    .perm-row { display: flex; justify-content: space-between; gap: 12px; padding: 11px 16px; border-top: 1px solid var(--line); font-size: 13.5px; }
-    .perm-row em { font-style: normal; color: var(--ink-3); font-size: 12.5px; text-align: right; }
-    .perm-row.off span { font-weight: 700; color: var(--ink); }
-    .perm-row.off em { color: var(--green-700); font-weight: 700; }
-    .points { display: grid; align-content: start; border-top: 2px solid var(--ink); }
-    .points li { padding: var(--space-5) 0; border-bottom: 1px solid var(--line-strong); }
-    .points h3 { font-size: var(--text-lg); margin-bottom: 4px; }
-    .points p { color: var(--ink-2); font-size: var(--text-sm); }
-    .more { margin-top: var(--space-6); }
+    .cols { display: grid; gap: var(--space-5); }
+    .col { padding: var(--space-6); border-radius: var(--radius-lg); display: grid; gap: var(--space-4); align-content: start; }
+    .col--local { background: var(--mint-50); border: 1px solid var(--mint-200); }
+    .col--cloud { background: var(--white); border: 1px dashed var(--line-strong); }
+    .head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-3); }
+    .head h3 { font-size: var(--text-xl); }
+    .tag { font-size: var(--text-xs); font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--green-700); }
+    .col--cloud .tag { color: var(--ink-3); }
+    ul { display: grid; gap: var(--space-3); }
+    li { display: flex; gap: var(--space-3); align-items: baseline; color: var(--ink-2); }
+    li :global(svg) { flex: none; translate: 0 3px; color: var(--green-700); }
+    .col--cloud li :global(svg) { color: var(--ink-3); }
+    .group { margin-top: var(--space-6); font-weight: 600; color: var(--ink); max-width: 70ch; }
+    .more { margin-top: var(--space-4); }
     .more a { color: var(--green-700); font-weight: 600; text-underline-offset: 3px; }
-    @media (min-width: 900px) { .layout { grid-template-columns: 1fr 1fr; } }
+    @media (min-width: 900px) { .cols { grid-template-columns: 1fr 1fr; } }
 </style>

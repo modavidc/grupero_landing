@@ -1,0 +1,73 @@
+---
+// Réplica: AMIVA AI. La respuesta separa lo medido, la interpretación y la sugerencia (principio 7 del brief). Datos ficticios.
+import '../app.css';
+import StatusBar from '../StatusBar.astro';
+import InnerNav from '../InnerNav.astro';
+import { langFromUrl } from '../../../i18n';
+import { screens } from '../../../i18n/screens';
+const t = screens[langFromUrl(Astro.url)].ai;
+---
+<div class="app ai">
+    <div class="app-scroll">
+        <StatusBar />
+        <InnerNav title={t.title} sub={t.sub} />
+
+        <p class="ask">{t.question}</p>
+
+        <div class="app-card answer">
+            <p class="kind kind--data"><i></i>{t.evidence}</p>
+            <ul class="facts">
+                {t.facts.map((f) => <li>{f}</li>)}
+            </ul>
+            <p class="kind kind--read"><i></i>{t.interpretation}</p>
+            <p class="txt">{t.reading}</p>
+            <p class="kind kind--tip"><i></i>{t.suggestion}</p>
+            <p class="txt">{t.suggest}</p>
+            <p class="src">{t.sources}</p>
+        </div>
+    </div>
+    <div class="composer">
+        <span class="cloud">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.7-9h1.8a4.5 4.5 0 1 1 0 9Z"/></svg>
+            {t.cloud}
+        </span>
+        <div class="field">
+            <span>{t.input}</span>
+            <span class="send">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5m-6 6 6-6 6 6"/></svg>
+            </span>
+        </div>
+        <span class="app-home"></span>
+    </div>
+</div>
+
+<style>
+    .ai .app-scroll { padding-bottom: 150px; }
+    .ask {
+        margin: 14px 16px 12px auto; max-width: 290px; width: fit-content;
+        padding: 11px 15px; border-radius: 20px 20px 6px 20px;
+        background: var(--green-600); color: var(--white);
+        font-size: 16px; font-weight: 500; line-height: 1.35;
+    }
+    .answer { margin: 0 16px; padding: 16px 16px 14px; display: grid; gap: 8px; }
+    .kind { display: flex; align-items: center; gap: 7px; font-size: 12px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ios-label-2); margin-top: 6px; }
+    .kind:first-child { margin-top: 0; }
+    .kind i { width: 8px; height: 8px; border-radius: 50%; }
+    .kind--data i { background: var(--green-600); }
+    .kind--read i { background: var(--signal-amber); }
+    .kind--tip i { background: var(--ios-label-3); }
+    .facts { display: grid; gap: 6px; padding-left: 0; list-style: none; margin: 0; }
+    .facts li { position: relative; padding-left: 14px; font-size: 15px; line-height: 1.35; color: var(--ios-label); }
+    .facts li::before { content: ''; position: absolute; left: 2px; top: 8px; width: 5px; height: 5px; border-radius: 50%; background: var(--ios-label-3); }
+    .txt { font-size: 15px; line-height: 1.38; color: var(--ios-label); }
+    .src { margin-top: 6px; padding-top: 10px; border-top: 0.5px solid var(--ios-separator); font-size: 12.5px; color: var(--ios-label-2); }
+    .composer {
+        position: absolute; left: 0; right: 0; bottom: 0; z-index: 3;
+        padding: 10px 16px 34px; display: grid; gap: 8px;
+        background: var(--ios-bar); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+        border-top: 0.5px solid var(--ios-separator);
+    }
+    .cloud { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: var(--ios-label-2); }
+    .field { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 7px 7px 7px 16px; border-radius: 22px; background: var(--white); border: 0.5px solid var(--ios-separator); font-size: 16px; color: var(--ios-label-3); }
+    .send { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--green-600); color: var(--white); }
+</style>

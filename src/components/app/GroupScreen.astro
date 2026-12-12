@@ -3,6 +3,10 @@
 import './app.css';
 import StatusBar from './StatusBar.astro';
 import TabBar from './TabBar.astro';
+import { langFromUrl } from '../../i18n';
+import { screens } from '../../i18n/screens';
+const s = screens[langFromUrl(Astro.url)];
+const h = s.hero;
 
 // Mensajes por día en los últimos 30 días: picos los martes y una caída a mitad de mes.
 const days = [120, 194, 128, 131, 134, 136, 137, 138, 208, 136, 134, 97, 93, 90, 86, 152, 113, 109, 106, 104, 103, 102, 172, 103, 125, 128, 131, 135, 139, 213];
@@ -13,8 +17,8 @@ const area = `${line} L${W} ${H} L0 ${H} Z`;
 const [lx, ly] = pts[pts.length - 1];
 
 const others = [
-    { i: 'L', name: 'Lucía', meta: 'Sin escribir hace 34 días', tone: 'violet', dot: 'red' },
-    { i: 'P', name: 'Pedro', meta: 'Último mensaje hace 9 días', tone: 'blue', dot: 'amber' },
+    { i: 'L', name: h.others[0], meta: h.others[1], tone: 'violet', dot: 'red' },
+    { i: 'P', name: h.others[2], meta: h.others[3], tone: 'blue', dot: 'amber' },
 ];
 ---
 <div class="app group">
@@ -26,8 +30,8 @@ const others = [
             </span>
             <span class="g-avatar">3B</span>
             <div class="g-id">
-                <p class="g-name">Padres 3.º B</p>
-                <p class="g-meta">56 participantes · 4.287 mensajes</p>
+                <p class="g-name">{s.group}</p>
+                <p class="g-meta">{h.meta}</p>
             </div>
             <span class="app-circle">
                 <svg width="18" height="4" viewBox="0 0 18 4" fill="currentColor"><circle cx="2" cy="2" r="2"/><circle cx="9" cy="2" r="2"/><circle cx="16" cy="2" r="2"/></svg>
@@ -35,21 +39,21 @@ const others = [
         </div>
 
         <div class="range">
-            <span class="range-pill">Últimos 30 días
+            <span class="range-pill">{h.range}
                 <svg width="10" height="6" viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m1 1 4 4 4-4"/></svg>
             </span>
-            <span class="range-meta">Analizado hoy, 9:38</span>
+            <span class="range-meta">{h.analyzed}</span>
         </div>
 
         <div class="hero-card">
             <div class="hc-top">
                 <div>
-                    <p class="hc-label">Salud del grupo</p>
+                    <p class="hc-label">{h.health}</p>
                     <p class="hc-score"><span data-count="78">78</span><small>/100</small></p>
                 </div>
                 <span class="hc-trend">
                     <svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9 6 5l2 2 3-4"/><path d="M8 3h3v3"/></svg>
-                    +4 vs. análisis anterior
+                    {h.trend}
                 </span>
             </div>
             <svg class="spark" viewBox={`0 -6 ${W} ${H + 10}`} preserveAspectRatio="none" aria-hidden="true">
@@ -63,22 +67,22 @@ const others = [
                 <path class="spark-line" d={line} fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" pathLength="1" />
                 <circle class="spark-dot" cx={lx} cy={ly} r="4.5" />
             </svg>
-            <div class="hc-axis"><span>11 oct</span><span>Martes, el día más activo</span><span>Hoy</span></div>
+            <div class="hc-axis">{h.axis.map((a) => <span>{a}</span>)}</div>
             <div class="sem-bar"><span class="g" style="flex:31"></span><span class="a" style="flex:14"></span><span class="r" style="flex:11"></span></div>
             <div class="sem-legend">
-                <span><i class="g"></i><b>31</b> activos</span>
-                <span><i class="a"></i><b>14</b> en riesgo</span>
-                <span><i class="r"></i><b>11</b> inactivos</span>
+                <span><i class="g"></i><b>31</b> {h.legend[0]}</span>
+                <span><i class="a"></i><b>14</b> {h.legend[1]}</span>
+                <span><i class="r"></i><b>11</b> {h.legend[2]}</span>
             </div>
         </div>
 
-        <p class="app-head">Para revisar</p>
+        <p class="app-head">{h.review}</p>
         <div class="app-list review">
             <div class="app-row alert focus">
                 <span class="av av--teal">J<i class="dot dot--red"></i></span>
                 <div class="main">
-                    <p class="name"><b>Juan</b> no escribe hace 21 días</p>
-                    <p class="meta">Antes escribía casi todos los días</p>
+                    <p class="name"><b>{h.juan[0]}</b> {h.juan[1]}</p>
+                    <p class="meta">{h.juanMeta}</p>
                 </div>
                 <svg class="app-chev" width="8" height="14" viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m1 1 6 6-6 6"/></svg>
             </div>
@@ -93,18 +97,18 @@ const others = [
 
         <div class="tiles">
             <div class="tile">
-                <p class="t-label">Más activos</p>
+                <p class="t-label">{h.topLabel}</p>
                 <div class="stack"><span class="av av--teal">A</span><span class="av av--blue">D</span><span class="av av--violet">R</span></div>
-                <p class="t-strong">Ana · 612</p>
-                <p class="t-meta">inicia 4 de cada 10</p>
+                <p class="t-strong">{h.topValue}</p>
+                <p class="t-meta">{h.topMeta}</p>
             </div>
             <div class="tile">
-                <p class="t-label">Hora pico</p>
+                <p class="t-label">{h.peakLabel}</p>
                 <div class="heat">
                     {[1, 2, 3, 5, 4, 2, 1].map((h) => <i style={`--h:${h}`}></i>)}
                 </div>
-                <p class="t-strong">Mar 9 p. m.</p>
-                <p class="t-meta">el mejor momento para avisar</p>
+                <p class="t-strong">{h.peakValue}</p>
+                <p class="t-meta">{h.peakMeta}</p>
             </div>
         </div>
     </div>

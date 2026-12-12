@@ -1,19 +1,21 @@
 ---
 import Logo from './ui/Logo.astro';
 import StoreBadges from './ui/StoreBadges.astro';
-import { finalCta } from '../content/home';
 import { mailto } from '../config';
+import { langFromUrl } from '../i18n';
+import { home } from '../i18n/home';
+const finalCta = home[langFromUrl(Astro.url)].cta;
 interface Props { title?: string; lead?: string }
 const { title = finalCta.title, lead = finalCta.lead } = Astro.props;
 ---
-<section id="descargar" class="cta on-dark" aria-labelledby="cta-title">
+<section id={finalCta.id} class="cta on-dark" aria-labelledby="cta-title">
     <div class="container">
         <div class="box" data-reveal>
             <Logo size={88} wordmark={false} class="cta-icon" />
             <h2 id="cta-title">{title}</h2>
             <p class="lead">{lead}</p>
             <StoreBadges tone="light" class="cta-stores" />
-            <p class="note">{finalCta.note} <a class="alt" href={mailto('Duda sobre Amiva')}>{finalCta.secondary}</a></p>
+            <p class="note">{finalCta.note} <a class="alt" href={mailto(finalCta.contactSubject)}>{finalCta.contact}</a></p>
         </div>
     </div>
 </section>

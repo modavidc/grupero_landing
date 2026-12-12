@@ -1,0 +1,62 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import { CONTACT_EMAIL, SITE } from '../config';
+// Versión en inglés de /es/privacidad. Si cambia una, cambia la otra.
+---
+<Layout title="Privacy policy" description="How AMIVA handles your data: analytics run on your phone, with no account. AMIVA AI is optional, needs internet and sends your question and the needed context to an AI provider.">
+    <PageHero title="Privacy policy" lead="The short version: analytics happen on your phone. If you use AMIVA AI, your question and the context it needs are sent to a cloud AI provider.">
+        <p class="updated">Last updated: December 11, 2026</p>
+    </PageHero>
+    <div class="container legal">
+        <article class="prose">
+            <blockquote><p><strong>Summary.</strong> AMIVA analyzes, on your phone, the WhatsApp chat you export. It needs no account. Analytics don’t upload your history to any server. AMIVA AI, the assistant, is optional: it needs internet and, when you ask it something, sends your question and the community context it needs to an external AI provider. This website uses no tracking cookies or analytics.</p></blockquote>
+
+            <h2>Who is responsible</h2>
+            <p>AMIVA is a project by {SITE.maker}. For any privacy question, write to <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
+
+            <h2>Analytics: on your phone</h2>
+            <p>When you share a WhatsApp group export with AMIVA, the app:</p>
+            <ul>
+                <li>Reads the file and calculates participation, engagement, activities and health on your phone.</li>
+                <li>Stores the analysis, the messages in the file (for search and recalculation) and your notes in the app’s private storage.</li>
+                <li>Doesn’t upload the history to any server to run analytics. It works in airplane mode.</li>
+            </ul>
+
+            <h2>AMIVA AI: in the cloud, when you use it</h2>
+            <ul>
+                <li>It needs an internet connection.</li>
+                <li>When you ask something, AMIVA sends your question and the community context needed to answer (for example, metrics from your analysis and relevant message excerpts) to an external AI inference provider.</li>
+                <li>That provider processes the information to generate the answer under its own terms. The app tells you when a feature uses the cloud.</li>
+                <li>If you don’t use AMIVA AI, nothing is sent for it. The rest of AMIVA works without it.</li>
+            </ul>
+
+            <h2>What we don’t collect</h2>
+            <ul>
+                <li>No name, email, phone number or sign-up.</li>
+                <li>No advertising identifiers, analytics or trackers.</li>
+                <li>No access to your WhatsApp account or contacts. AMIVA never joins your groups.</li>
+            </ul>
+
+            <h2>Other people’s data</h2>
+            <p>A group chat contains names, numbers and messages from other members. AMIVA processes them on your phone to show you the analysis, and only sends excerpts to the AI provider when you use AMIVA AI. You decide to export the chat and what to do with the results. Please use them to run the group, not to expose or harm anyone, and follow the data protection laws of your country.</p>
+
+            <h2>How long data is kept</h2>
+            <p>Until you delete it. You can delete a group in the app, or delete everything by uninstalling it. AMIVA keeps no copies elsewhere, so deleted data can’t be recovered.</p>
+
+            <h2>This website</h2>
+            <p>This site is static. It uses no cookies, analytics, social media pixels or third-party fonts. The server hosting it may log technical data for each visit (IP address, browser, requested page) to work and to protect itself from abuse, like any web server.</p>
+
+            <h2>Children</h2>
+            <p>AMIVA is meant for people who run groups and isn’t directed at children under 13.</p>
+
+            <h2>Changes</h2>
+            <p>If a future version changes what data leaves your phone, we’ll explain it here and in the app before it happens. This policy is also available <a href="/es/privacidad">in Spanish</a>.</p>
+        </article>
+    </div>
+</Layout>
+
+<style>
+    .updated { font-size: var(--text-sm); color: var(--ink-3); }
+    .legal { padding-block: var(--space-8) var(--section-y); }
+</style>

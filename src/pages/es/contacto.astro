@@ -1,15 +1,15 @@
 ---
-import Layout from '../layouts/Layout.astro';
-import PageHero from '../components/PageHero.astro';
-import { CONTACT_EMAIL, mailto } from '../config';
+import Layout from '../../layouts/Layout.astro';
+import PageHero from '../../components/PageHero.astro';
+import { CONTACT_EMAIL, mailto } from '../../config';
 
 const reasons = [
-    { icon: 'ball', title: 'Tengo una duda', body: 'Antes de instalarla o mientras la usas. Cuéntanos qué grupo administras y te ayudamos a sacarle provecho.', subject: 'Duda sobre Amiva', cta: 'Preguntar' },
-    { icon: 'help', title: 'Algo no funciona', body: 'Dinos el modelo de tu teléfono, el idioma de tu WhatsApp y qué pasó. No mandes el chat: si hace falta un ejemplo, cambia los nombres y números.', subject: 'Problema con Amiva', cta: 'Reportar un problema' },
-    { icon: 'note', title: 'Tengo una idea', body: '¿Qué te gustaría saber de tu grupo que Amiva todavía no te dice? Las mejores ideas salen de admins.', subject: 'Idea para Amiva', cta: 'Proponer una idea' },
+    { icon: 'ball', title: 'Tengo una duda', body: 'Antes de instalarla o mientras la usas. Cuéntanos qué grupo administras y te ayudamos a sacarle provecho.', subject: 'Duda sobre AMIVA', cta: 'Preguntar' },
+    { icon: 'help', title: 'Algo no funciona', body: 'Dinos el modelo de tu teléfono, el idioma de tu WhatsApp y qué pasó. No mandes el chat: si hace falta un ejemplo, cambia los nombres y números.', subject: 'Problema con AMIVA', cta: 'Reportar un problema' },
+    { icon: 'note', title: 'Tengo una idea', body: '¿Qué te gustaría saber de tu grupo que AMIVA todavía no te dice? Las mejores ideas salen de admins.', subject: 'Idea para AMIVA', cta: 'Proponer una idea' },
 ] as const;
 ---
-<Layout title="Contacto" description="Escríbele al equipo de Amiva para resolver una duda, reportar un problema o proponer una idea.">
+<Layout title="Contacto" description="Escríbele al equipo de AMIVA para resolver una duda, reportar un problema o proponer una idea.">
     <PageHero title="Escríbenos." lead="¿Una duda, un problema o una idea? Un correo y listo, sin formularios ni datos de más." />
     <section class="container body" aria-label="Motivos de contacto">
         <ul class="grid" role="list">

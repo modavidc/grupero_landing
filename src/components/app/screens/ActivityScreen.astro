@@ -4,42 +4,45 @@ import '../app.css';
 import StatusBar from '../StatusBar.astro';
 import TabBar from '../TabBar.astro';
 import InnerNav from '../InnerNav.astro';
+import { langFromUrl } from '../../../i18n';
+import { screens } from '../../../i18n/screens';
+const t = screens[langFromUrl(Astro.url)].activity;
 
 const people = [
-    { i: 'C', name: 'Carla', meta: 'Último mensaje hoy', tone: 'a', dot: 'green' },
-    { i: 'P', name: 'Pedro', meta: 'Último mensaje hace 9 días', tone: 'b', dot: 'amber' },
-    { i: 'J', name: 'Juan', meta: 'No escribe hace 21 días', tone: 'a', dot: 'red', alert: true },
-    { i: 'L', name: 'Lucía', meta: 'No escribe hace 34 días', tone: 'c', dot: 'red' },
+    { i: 'C', name: 'Carla', meta: t.people[0], tone: 'a', dot: 'green' },
+    { i: 'P', name: 'Pedro', meta: t.people[1], tone: 'b', dot: 'amber' },
+    { i: 'J', name: 'Juan', meta: t.people[2], tone: 'a', dot: 'red', alert: true },
+    { i: 'L', name: 'Lucía', meta: t.people[3], tone: 'c', dot: 'red' },
 ];
 ---
 <div class="app">
     <div class="app-scroll">
         <StatusBar />
-        <InnerNav title="Semáforo" sub="56 personas que escribieron" />
+        <InnerNav title={t.title} sub={t.sub} />
 
         <div class="app-card summary">
-            <div class="s-col"><p class="app-big g">31</p><p class="app-meta">activos</p></div>
-            <div class="s-col"><p class="app-big a">14</p><p class="app-meta">en riesgo</p></div>
-            <div class="s-col"><p class="app-big r">11</p><p class="app-meta">inactivos</p></div>
+            <div class="s-col"><p class="app-big g">31</p><p class="app-meta">{t.legend[0]}</p></div>
+            <div class="s-col"><p class="app-big a">14</p><p class="app-meta">{t.legend[1]}</p></div>
+            <div class="s-col"><p class="app-big r">11</p><p class="app-meta">{t.legend[2]}</p></div>
             <div class="sem-bar"><span class="g" style="flex:31"></span><span class="a" style="flex:14"></span><span class="r" style="flex:11"></span></div>
         </div>
 
-        <div class="app-seg"><span class="on">Todos</span><span>En riesgo</span><span>Inactivos</span></div>
+        <div class="app-seg"><span class="on">{t.seg[0]}</span><span>{t.seg[1]}</span><span>{t.seg[2]}</span></div>
 
         <div class="app-list people">
             {people.map((p) => (
                 <div class:list={['app-row', p.alert && 'alert-row']}>
                     <span class:list={['app-av', `app-av--${p.tone}`]}>{p.i}<i class:list={['app-dot', `app-dot--${p.dot}`]}></i></span>
                     <div class="main"><p class="name">{p.name}</p><p class="meta">{p.meta}</p></div>
-                    {p.alert ? <span class="app-pill app-pill--red">Silencio</span> : <svg class="app-chev" width="8" height="14" viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m1 1 6 6-6 6"/></svg>}
+                    {p.alert ? <span class="app-pill app-pill--red">{t.silence}</span> : <svg class="app-chev" width="8" height="14" viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m1 1 6 6-6 6"/></svg>}
                 </div>
             ))}
         </div>
-        <p class="app-foot">Amiva cuenta mensajes escritos: no sabe quién solo lee.</p>
+        <p class="app-foot">{t.foot}</p>
 
         <div class="app-card gone">
             <div class="stack"><span class="app-av app-av--c">L</span><span class="app-av app-av--b">T</span><span class="app-av app-av--a">G</span></div>
-            <div class="main"><p class="app-strong">Dejaron de escribir</p><p class="app-meta">11 personas, para que decidas</p></div>
+            <div class="main"><p class="app-strong">{t.goneTitle}</p><p class="app-meta">{t.goneMeta}</p></div>
             <svg class="app-chev" width="8" height="14" viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m1 1 6 6-6 6"/></svg>
         </div>
     </div>

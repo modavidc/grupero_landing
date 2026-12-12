@@ -1,5 +1,5 @@
 ---
-// Las cuatro preguntas, con un solo iPhone fijo que cambia de pantalla según la pregunta elegida.
+// Funciones del brief, con un solo iPhone fijo que cambia de pantalla según la función elegida.
 // El marco no se mueve: solo cambia la pantalla (patrón de tryoutlayr.com).
 import Section from '../ui/Section.astro';
 import Icon from '../ui/Icon.astro';
@@ -8,31 +8,37 @@ import ParticipationScreen from '../app/screens/ParticipationScreen.astro';
 import ActivityScreen from '../app/screens/ActivityScreen.astro';
 import EventsScreen from '../app/screens/EventsScreen.astro';
 import HealthScreen from '../app/screens/HealthScreen.astro';
-import { questions } from '../../content/home';
+import PersonScreen from '../app/PersonScreen.astro';
+import AiScreen from '../app/screens/AiScreen.astro';
+import { langFromUrl, ui } from '../../i18n';
+import { home } from '../../i18n/home';
+const lang = langFromUrl(Astro.url);
+const f = home[lang].features;
+const SCREENS = { participation: ParticipationScreen, engagement: ActivityScreen, activities: EventsScreen, health: HealthScreen, multi: PersonScreen, assistant: AiScreen } as const;
 ---
-<Section id="que-te-dice" title={questions.title} lead={questions.lead}>
+<Section id={f.id} title={f.title} lead={f.lead}>
     <div class="feats" data-feats>
         <div class="phone-col">
-            <IPhone width={320} class="feat-phone" label="Ilustración de las pantallas de Amiva para cada pregunta, con datos ficticios.">
+            <IPhone width={320} class="feat-phone" label={f.phoneLabel}>
                 <div class="screens">
-                    <div class="screen is-active" data-screen="participa"><ParticipationScreen /></div>
-                    <div class="screen" data-screen="apagando"><ActivityScreen /></div>
-                    <div class="screen" data-screen="viene"><EventsScreen /></div>
-                    <div class="screen" data-screen="sano"><HealthScreen /></div>
+                    {f.items.map((item, i) => {
+                        const Screen = SCREENS[item.id as keyof typeof SCREENS];
+                        return <div class:list={['screen', i === 0 && 'is-active']} data-screen={item.id}><Screen /></div>;
+                    })}
                 </div>
             </IPhone>
-            <p class="illustration-note">Ilustración con datos ficticios</p>
+            <p class="illustration-note">{ui[lang].illustration}</p>
         </div>
 
-        <div class="list" role="tablist" aria-label="Preguntas" aria-orientation="vertical" data-list>
-            {questions.items.map((item, i) => (
+        <div class="list" role="tablist" aria-label={f.tabsLabel} aria-orientation="vertical" data-list>
+            {f.items.map((item, i) => (
                 <button
                     type="button" role="tab" class:list={['feat', i === 0 && 'is-active']}
-                    id={`pregunta-${item.id}`} aria-selected={i === 0 ? 'true' : 'false'} data-target={item.id}
+                    id={`feature-${item.id}`} aria-selected={i === 0 ? 'true' : 'false'} data-target={item.id}
                 >
                     <span class="num" aria-hidden="true">0{i + 1}</span>
-                    <span class="q">{item.q}</span>
-                    <span class="verdict">“{item.verdict}”</span>
+                    <span class="q">{item.title}</span>
+                    <span class="verdict">{item.verdict}</span>
                     <span class="more">
                         <span class="more-in">
                             <span class="body">{item.body}</span>
@@ -46,7 +52,7 @@ import { questions } from '../../content/home';
             ))}
         </div>
     </div>
-    <p class="see-all"><a href="/features">Ver todo lo que calcula <Icon name="arrow-right" size={16} /></a></p>
+    {f.seeAll && <p class="see-all"><a href={f.seeAll.href}>{f.seeAll.label} <Icon name="arrow-right" size={16} /></a></p>}
 </Section>
 
 <script>

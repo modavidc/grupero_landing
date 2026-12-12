@@ -4,33 +4,34 @@ import Button from './ui/Button.astro';
 import Icon from './ui/Icon.astro';
 import StoreBadges from './ui/StoreBadges.astro';
 
-const links = [
-    { href: '/#que-te-dice', label: 'Qué te dice' },
-    { href: '/#comunidades', label: 'Para quién' },
-    { href: '/#privacidad', label: 'Privacidad' },
-    { href: '/ayuda', label: 'Ayuda' },
-];
+import { langFromUrl, localePath, alternateFor, ui } from '../i18n';
+const lang = langFromUrl(Astro.url);
+const t = ui[lang];
+const links = t.nav;
+const other = lang === 'en' ? 'es' : 'en';
+const alt = alternateFor(Astro.url.pathname)[other] ?? localePath(other, '/');
 ---
 <header class="site-header" data-header>
     <div class="scroll-progress" aria-hidden="true"></div>
     <div class="container bar">
-        <a href="/" class="brand" aria-label="Amiva, inicio"><Logo size={34} /></a>
-        <nav class="nav" aria-label="Principal">
+        <a href={localePath(lang, '/')} class="brand" aria-label={t.home}><Logo size={34} /></a>
+        <nav class="nav" aria-label={t.navLabel}>
             <ul role="list">
                 {links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
             </ul>
         </nav>
         <div class="actions">
-            <Button href="/#descargar" size="sm" class="cta-desktop">Descargar la app</Button>
+            <a class="lang" href={alt} hreflang={other} lang={other} title={t.langSwitch.title}>{other.toUpperCase()}</a>
+            <Button href={t.ctaHref} size="sm" class="cta-desktop">{t.download}</Button>
             <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu-movil" data-menu-btn>
                 <Icon name="menu" size={22} class="i-open" />
                 <Icon name="x" size={22} class="i-close" />
-                <span class="sr-only">Abrir menú</span>
+                <span class="sr-only">{t.openMenu}</span>
             </button>
         </div>
     </div>
     <div class="mobile-menu" id="menu-movil" hidden data-menu>
-        <nav aria-label="Principal (móvil)" class="container">
+        <nav aria-label={t.navMobileLabel} class="container">
             <ul role="list">
                 {links.map((l) => <li><a href={l.href}>{l.label}<Icon name="chevron-right" size={18} /></a></li>)}
             </ul>
@@ -87,6 +88,8 @@ const links = [
     }
     .nav a:hover { background: var(--paper-2); color: var(--ink); }
     .actions { display: flex; align-items: center; gap: var(--space-2); }
+    .lang { font-size: var(--text-sm); font-weight: 700; letter-spacing: 0.04em; color: var(--ink-2); text-decoration: none; padding: 8px 10px; border-radius: var(--radius-md); }
+    .lang:hover { background: var(--paper-2); color: var(--ink); }
     .actions :global(.cta-desktop) { display: none; }
     .menu-btn {
         display: grid; place-items: center; width: 44px; height: 44px;

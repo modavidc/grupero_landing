@@ -1,19 +1,19 @@
 ---
 import { getCollection } from 'astro:content';
-import Layout from '../../layouts/Layout.astro';
-import PageHero from '../../components/PageHero.astro';
-import Icon from '../../components/ui/Icon.astro';
-import { mailto } from '../../config';
+import Layout from '../../../layouts/Layout.astro';
+import PageHero from '../../../components/PageHero.astro';
+import Icon from '../../../components/ui/Icon.astro';
+import { mailto } from '../../../config';
 
 const articles = (await getCollection('ayuda')).sort((a, b) => a.data.order - b.data.order);
 ---
-<Layout title="Centro de ayuda" description="Guías para exportar un chat de WhatsApp, entender el análisis de Amiva, grupos deportivos, privacidad y solución de errores.">
-    <PageHero title="¿En qué te ayudamos?" lead="Guías cortas para sacarle el jugo a Amiva. Si no encuentras lo que buscas, escríbenos y te respondemos." />
+<Layout title="Centro de ayuda" description="Guías para exportar un chat de WhatsApp, entender el análisis de AMIVA, grupos deportivos, privacidad y solución de errores.">
+    <PageHero title="¿En qué te ayudamos?" lead="Guías cortas para sacarle el jugo a AMIVA. Si no encuentras lo que buscas, escríbenos y te respondemos." />
     <section class="container section-sm" aria-label="Artículos">
         <ul class="grid" role="list">
             {articles.map((a) => (
                 <li>
-                    <a class="item" href={`/ayuda/${a.id}`}>
+                    <a class="item" href={`/es/ayuda/${a.id}`}>
                         <span class="txt">
                             <span class="t">{a.data.title}</span>
                             <span class="d">{a.data.description}</span>
@@ -26,9 +26,9 @@ const articles = (await getCollection('ayuda')).sort((a, b) => a.data.order - b.
         <div class="help-box">
             <div>
                 <h2>¿No encontraste tu respuesta?</h2>
-                <p>Mira las <a href="/faq">preguntas frecuentes</a> o escríbenos.</p>
+                <p>Mira las <a href="/es/faq">preguntas frecuentes</a> o escríbenos.</p>
             </div>
-            <a class="btn" href={mailto('Ayuda con Amiva')}><Icon name="mail" /> Escribir</a>
+            <a class="btn" href={mailto('Ayuda con AMIVA')}><Icon name="mail" /> Escribir</a>
         </div>
     </section>
 </Layout>

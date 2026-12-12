@@ -1,6 +1,6 @@
 # Estado de la landing de Amiva
 
-Última actualización: 2026-12-10. Rama de trabajo: `redesign/beta-landing` (todavía no está en `main`).
+Última actualización: 2026-12-11. Rama de trabajo: `redesign/beta-landing` (todavía no está en `main`).
 
 ## Qué hay
 
@@ -34,11 +34,9 @@
 
 ## Pendiente, no bloquea
 
-- **Decisión: dónde corre la IA cuando vuelva.** Se sacó de la v0.1 para lanzar rápido.
-  - En el teléfono (Apple Foundation Models, Gemini Nano): mantiene "tus mensajes nunca salen de tu teléfono", pero solo en celulares recientes.
-  - En la nube (el modo OpenAI actual): obliga a cambiar la privacidad de la web y de la app, y a pedir permiso por análisis.
-  - Recomendado: en el teléfono por defecto, nube solo como opción explícita y apagada de fábrica.
-- **Web en inglés (`/en`)**: cuando la app tenga interfaz en inglés y el parser lea exportaciones en inglés.
+- **AMIVA AI en la nube** (decidido en `.agents/product-brief.md`): la web ya lo describe con su transparencia (internet, proveedor externo, contexto enviado). Falta confirmar en la app el proveedor y qué contexto envía exactamente, para que `/privacy` y `/es/privacidad` lo nombren.
+- **La web está en inglés (`/`) y español (`/es/`)**, pero la app solo tiene interfaz en español y el parser está probado sobre todo con exportaciones en español. Hay que traducir la app o avisar en la web en inglés que la interfaz es en español.
+- Ayuda, FAQ, funciones, términos, cookies y contacto existen solo en español (`/es/...`). Las URLs viejas sin `/es` redirigen.
 
 - Capturas reales de la app con un grupo de prueba (sin números reales) para reemplazar o acompañar las réplicas.
 - Fecha real en `/changelog` cuando salga en las tiendas.
@@ -51,7 +49,8 @@
 Repo `../grupero_app`. Detalle en `.agents/product-marketing.md`.
 
 1. Renombrar a Amiva con el ícono nuevo.
-2. Crear el proyecto iOS y la Share Extension (para "compartir con Amiva" en iPhone).
-3. Sacar del build el código de OpenAI y `.env`, y empaquetar las fuentes (`google_fonts` las descarga).
-4. Confirmar en el APK final que no pide el permiso de internet.
-5. Alinear textos internos: "purga", "Los Fijos / Chancletas" (no se calculan), "miembros" → "participantes".
+2. Interfaz en inglés (la web principal está en inglés).
+3. Crear el proyecto iOS y la Share Extension (para "compartir con Amiva" en iPhone).
+4. AMIVA AI: aviso en la app cuando una función usa la nube, sin keys en el build (proxy propio o similar), y empaquetar las fuentes (`google_fonts` las descarga).
+5. La analítica tiene que funcionar en modo avión (la web lo afirma).
+6. Alinear textos internos: "purga", "Los Fijos / Chancletas" (no se calculan), "miembros" → "participantes".
