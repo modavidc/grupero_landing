@@ -58,7 +58,7 @@ Decisión del 2026-12-12: sin MVP, la v1 sale con el mapa completo. La web ya lo
 - ❌ Tendencia de cada persona en el tiempo.
 
 **Compromiso**
-- ✅ Semáforo con umbrales 7 / 14 días, alertas de silencio, comparación entre análisis.
+- ✅ Semáforo con umbrales 14 / 30 días, alertas de silencio, comparación entre análisis.
 - ❌ Comparar dos períodos cualesquiera.
 
 **Actividades**
