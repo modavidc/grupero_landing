@@ -53,6 +53,6 @@ export const featureGroups = [
         ['Preguntas en lenguaje natural', 'Sobre participación, compromiso, actividades o salud.'],
         ['Evidencia separada de la interpretación', 'Cada respuesta distingue lo medido, la lectura de la IA y las sugerencias.'],
         ['Resúmenes y comparaciones', 'De un grupo o entre varios grupos.'],
-        ['Transparencia', 'Necesita internet y envía tu pregunta y el contexto necesario a un proveedor externo de IA.'],
+        ['Transparencia', 'Pide permiso, necesita internet y envía estadísticas con los nombres cambiados por alias. Tus mensajes no se envían.'],
     ] },
 ] as const;

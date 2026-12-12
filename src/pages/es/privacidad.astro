@@ -4,11 +4,11 @@ import { CONTACT_EMAIL, SITE } from '../../config';
 ---
 <LegalLayout
     title="Política de privacidad"
-    description="Cómo trata AMIVA tus datos: la analítica corre en tu teléfono, sin cuenta. AMIVA AI es opcional, necesita internet y envía tu pregunta y el contexto necesario a un proveedor de IA."
+    description="Cómo trata AMIVA tus datos: la analítica corre en tu teléfono, sin cuenta. AMIVA AI es opcional, necesita internet y envía tu pregunta y estadísticas, con los nombres cambiados por alias, a un proveedor de IA."
     updated="11 de diciembre de 2026"
-    lead="La versión corta: la analítica se hace en tu teléfono. Si usas AMIVA AI, tu pregunta y el contexto necesario se envían a un proveedor de IA en la nube."
+    lead="La versión corta: la analítica se hace en tu teléfono. Si usas AMIVA AI, tu pregunta y estadísticas de tu análisis, con los nombres cambiados, van a un proveedor de IA en la nube. Tus mensajes no se envían."
 >
-    <blockquote><p><strong>Resumen.</strong> AMIVA analiza en tu teléfono el chat que tú exportas de WhatsApp. No pide cuenta. La analítica no sube tu historial a ningún servidor. AMIVA AI, el asistente, es opcional: necesita internet y, cuando le preguntas algo, envía tu pregunta y el contexto de la comunidad necesario a un proveedor externo de IA. Este sitio web no usa cookies de rastreo ni analytics.</p></blockquote>
+    <blockquote><p><strong>Resumen.</strong> AMIVA analiza en tu teléfono el chat que tú exportas de WhatsApp. No pide cuenta. La analítica no sube tu historial a ningún servidor. AMIVA AI, el asistente, es opcional: necesita internet, te pide permiso antes y, cuando le preguntas algo, envía tu pregunta y estadísticas de tu análisis a un proveedor externo de IA, con los nombres cambiados por alias. Tus mensajes no se envían. Este sitio web no usa cookies de rastreo ni analytics.</p></blockquote>
 
     <h2>Quién es responsable</h2>
     <p>AMIVA es un proyecto de {SITE.maker}. Para cualquier consulta sobre privacidad, escribe a <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
@@ -25,7 +25,9 @@ import { CONTACT_EMAIL, SITE } from '../../config';
     <p>AMIVA AI es un asistente opcional para hacer preguntas sobre tus comunidades.</p>
     <ul>
         <li>Necesita conexión a internet.</li>
-        <li>Cuando preguntas algo, AMIVA envía tu pregunta y el contexto de la comunidad necesario para responder (por ejemplo, métricas del análisis y fragmentos de mensajes relevantes) a un proveedor externo de inferencia de IA.</li>
+        <li>Te pide permiso la primera vez que la usas. Puedes retirarlo en Ajustes.</li>
+        <li>Cuando preguntas algo, AMIVA envía tu pregunta y las estadísticas necesarias para responder (por ejemplo, conteos de participación, fechas e indicadores de salud) a un proveedor externo de inferencia de IA.</li>
+        <li>Antes de enviar, los nombres se reemplazan por alias en tu teléfono (Persona A, Persona B) y la respuesta se traduce de vuelta en tu teléfono. El texto de tus mensajes no se envía.</li>
         <li>Ese proveedor procesa la información para generar la respuesta según sus propias condiciones. La app te indica cuándo una función usa la nube.</li>
         <li>Si no usas AMIVA AI, no se envía nada para eso. El resto de AMIVA funciona sin ella.</li>
     </ul>
@@ -38,7 +40,7 @@ import { CONTACT_EMAIL, SITE } from '../../config';
     </ul>
 
     <h2>Datos de otras personas</h2>
-    <p>Un chat de grupo contiene nombres, números y mensajes de otros miembros. AMIVA los procesa en tu teléfono para mostrarte el análisis, y solo envía fragmentos al proveedor de IA cuando usas AMIVA AI. Eres tú quien decide exportar el chat y qué hacer con los resultados. Te pedimos usarlos para administrar el grupo y no para exponer o perjudicar a nadie, y respetar las leyes de protección de datos de tu país.</p>
+    <p>Un chat de grupo contiene nombres, números y mensajes de otros miembros. AMIVA los procesa en tu teléfono para mostrarte el análisis, y cuando usas AMIVA AI solo envía estadísticas, con alias en vez de nombres. Eres tú quien decide exportar el chat y qué hacer con los resultados. Te pedimos usarlos para administrar el grupo y no para exponer o perjudicar a nadie, y respetar las leyes de protección de datos de tu país.</p>
 
     <h2>Cuando compartes resultados</h2>
     <p>Si exportas un PDF o un CSV y lo compartes, ese archivo sale de tu teléfono por la app que elijas (WhatsApp, correo, Drive, etc.). Desde ese momento lo rigen las políticas de esa app. AMIVA no recibe una copia.</p>

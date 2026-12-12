@@ -16,8 +16,9 @@ Puedes comprobarlo: abre un análisis en modo avión. Participación, compromiso
 Cuando le preguntas algo a AMIVA AI:
 
 - necesitas conexión a internet;
-- tu pregunta y el contexto de la comunidad necesario para responder se envían a un proveedor externo de IA;
-- la app te indica que esa función usa la nube.
+- te pide permiso la primera vez, y lo puedes retirar en Ajustes;
+- tu pregunta y estadísticas de tu análisis se envían a un proveedor externo de IA;
+- antes de enviar, los nombres se cambian por alias en tu teléfono, y el texto de tus mensajes no se envía.
 
 Si no usas AMIVA AI, no se envía nada para eso.
 

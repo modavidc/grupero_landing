@@ -36,8 +36,8 @@ const en = {
     },
     events: {
         title: 'Events', sub: '2 upcoming · 12 found in the chat',
-        e1: ['THU', 'Parents’ meeting', '7:00 p.m. · found in the chat', '18 confirmed', '3 said no'],
-        e2: ['SAT', 'School fair', '10:00 a.m. · found in the chat'],
+        e1: ['THU', 'Parents’ meeting', '7:00 p.m. · Confirmed', '18 confirmed', '3 said no'],
+        e2: ['SAT', 'School fair', '10:00 a.m. · Proposed'],
         qHead: 'Questions that keep coming back',
         q1: ['What time is the meeting?', '5 times this week'],
         q2: ['Where do I drop off the permission slip?', '3 times this month'],
@@ -109,8 +109,8 @@ const es: Screens = {
     },
     events: {
         title: 'Eventos', sub: '2 próximos · 12 detectados en el chat',
-        e1: ['JUE', 'Reunión de padres', '7:00 p. m. · detectado en el chat', '18 confirmaron', '3 dijeron que no'],
-        e2: ['SÁB', 'Kermés del colegio', '10:00 a. m. · detectado en el chat'],
+        e1: ['JUE', 'Reunión de padres', '7:00 p. m. · Confirmado', '18 confirmaron', '3 dijeron que no'],
+        e2: ['SÁB', 'Kermés del colegio', '10:00 a. m. · Propuesto'],
         qHead: 'Preguntas que se repiten',
         q1: ['¿A qué hora es la reunión?', '5 veces esta semana'],
         q2: ['¿Dónde dejo la autorización?', '3 veces este mes'],

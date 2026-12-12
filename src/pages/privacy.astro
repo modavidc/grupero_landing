@@ -4,13 +4,13 @@ import PageHero from '../components/PageHero.astro';
 import { CONTACT_EMAIL, SITE } from '../config';
 // Versión en inglés de /es/privacidad. Si cambia una, cambia la otra.
 ---
-<Layout title="Privacy policy" description="How AMIVA handles your data: analytics run on your phone, with no account. AMIVA AI is optional, needs internet and sends your question and the needed context to an AI provider.">
-    <PageHero title="Privacy policy" lead="The short version: analytics happen on your phone. If you use AMIVA AI, your question and the context it needs are sent to a cloud AI provider.">
+<Layout title="Privacy policy" description="How AMIVA handles your data: analytics run on your phone, with no account. AMIVA AI is optional, needs internet and sends your question and statistics, with names replaced by aliases, to an AI provider.">
+    <PageHero title="Privacy policy" lead="The short version: analytics happen on your phone. If you use AMIVA AI, your question and statistics from your analysis, with names replaced, go to a cloud AI provider. Your messages are not sent.">
         <p class="updated">Last updated: December 11, 2026</p>
     </PageHero>
     <div class="container legal">
         <article class="prose">
-            <blockquote><p><strong>Summary.</strong> AMIVA analyzes, on your phone, the WhatsApp chat you export. It needs no account. Analytics don’t upload your history to any server. AMIVA AI, the assistant, is optional: it needs internet and, when you ask it something, sends your question and the community context it needs to an external AI provider. This website uses no tracking cookies or analytics.</p></blockquote>
+            <blockquote><p><strong>Summary.</strong> AMIVA analyzes, on your phone, the WhatsApp chat you export. It needs no account. Analytics don’t upload your history to any server. AMIVA AI, the assistant, is optional: it needs internet, asks for your permission first and, when you ask it something, sends your question and statistics from your analysis to an external AI provider, with names replaced by aliases. Your messages are not sent. This website uses no tracking cookies or analytics.</p></blockquote>
 
             <h2>Who is responsible</h2>
             <p>AMIVA is a project by {SITE.maker}. For any privacy question, write to <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
@@ -26,7 +26,9 @@ import { CONTACT_EMAIL, SITE } from '../config';
             <h2>AMIVA AI: in the cloud, when you use it</h2>
             <ul>
                 <li>It needs an internet connection.</li>
-                <li>When you ask something, AMIVA sends your question and the community context needed to answer (for example, metrics from your analysis and relevant message excerpts) to an external AI inference provider.</li>
+                <li>It asks for your permission the first time you use it. You can withdraw it in Settings.</li>
+                <li>When you ask something, AMIVA sends your question and the statistics needed to answer (for example, participation counts, dates and health indicators) to an external AI inference provider.</li>
+                <li>Before sending, names are replaced by aliases on your phone (Person A, Person B), and the answer is translated back on your phone. The text of your messages is not sent.</li>
                 <li>That provider processes the information to generate the answer under its own terms. The app tells you when a feature uses the cloud.</li>
                 <li>If you don’t use AMIVA AI, nothing is sent for it. The rest of AMIVA works without it.</li>
             </ul>
@@ -39,7 +41,7 @@ import { CONTACT_EMAIL, SITE } from '../config';
             </ul>
 
             <h2>Other people’s data</h2>
-            <p>A group chat contains names, numbers and messages from other members. AMIVA processes them on your phone to show you the analysis, and only sends excerpts to the AI provider when you use AMIVA AI. You decide to export the chat and what to do with the results. Please use them to run the group, not to expose or harm anyone, and follow the data protection laws of your country.</p>
+            <p>A group chat contains names, numbers and messages from other members. AMIVA processes them on your phone to show you the analysis, and when you use AMIVA AI it only sends statistics, with aliases instead of names. You decide to export the chat and what to do with the results. Please use them to run the group, not to expose or harm anyone, and follow the data protection laws of your country.</p>
 
             <h2>How long data is kept</h2>
             <p>Until you delete it. You can delete a group in the app, or delete everything by uninstalling it. AMIVA keeps no copies elsewhere, so deleted data can’t be recovered.</p>

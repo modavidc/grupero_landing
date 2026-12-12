@@ -44,13 +44,42 @@
 - El ícono en alta (`docs/brand/amiva-icon-1024.png`) queda fuera de `public/`: es la fuente para generar otros tamaños, no se publica.
 - Medir de nuevo el Slop Score en antiwebslop.com después de publicar.
 
-## Lo que la app tiene que cumplir para que la web sea cierta
+## Lo que la app tiene que cumplir antes de desplegar esta web
 
-Repo `../grupero_app`. Detalle en `.agents/product-marketing.md`.
+Decisión del 2026-12-12: sin MVP, la v1 sale con el mapa completo. La web ya lo describe, así que **no se despliega hasta que todo esto exista en la app** (repo `../grupero_app`). ✅ existe hoy · 🟡 a medias · ❌ falta.
 
-1. Renombrar a Amiva con el ícono nuevo.
-2. Interfaz en inglés (la web principal está en inglés).
-3. Crear el proyecto iOS y la Share Extension (para "compartir con Amiva" en iPhone).
-4. AMIVA AI: aviso en la app cuando una función usa la nube, sin keys en el build (proxy propio o similar), y empaquetar las fuentes (`google_fonts` las descarga).
-5. La analítica tiene que funcionar en modo avión (la web lo afirma).
-6. Alinear textos internos: "purga", "Los Fijos / Chancletas" (no se calculan), "miembros" → "participantes".
+**Marca e idioma**
+- 🟡 Nombre e ícono AMIVA (rama `feat/rediseno-inicio-amiva`).
+- ❌ Proyecto iOS y Share Extension ("compartir con AMIVA" en iPhone).
+- ❌ Interfaz en inglés (la web en inglés avisa por ahora que la app está en español).
+
+**Participación**
+- ✅ Ranking, quién inicia, menciones, tiempo de respuesta, detalle por persona.
+- ❌ Tendencia de cada persona en el tiempo.
+
+**Compromiso**
+- ✅ Semáforo con umbrales 7 / 14 días, alertas de silencio, comparación entre análisis.
+- ❌ Comparar dos períodos cualesquiera.
+
+**Actividades**
+- 🟡 Eventos con confirmaciones; preguntas que se repiten ✅.
+- ❌ Estado del evento: propuesto, confirmado o pasado.
+- ❌ Línea de tiempo, anuncios, compromisos y temas.
+
+**Salud**
+- ✅ Puntaje 0–100, mapa de calor, tono, cambio desde el último análisis.
+- ❌ Explicación del puntaje en la app (activos, callados, participación).
+
+**Varias comunidades**
+- ✅ Persona en varios grupos y quién se mudó de grupo.
+
+**AMIVA AI** (diseño en `../grupero_app/docs/internals/ia.md`)
+- ❌ Gemini vía Firebase AI Logic con App Check; sacar OpenAI y la clave del APK.
+- ❌ Permiso la primera vez, revocable en Ajustes; alias en vez de nombres; sin texto de mensajes.
+- ❌ Herramientas: resumen, por qué bajó la participación, comparar grupos, recomendaciones, informe.
+- ❌ Respuestas con medido / interpretación / sugerencia y "Generado con IA".
+
+**Transversal**
+- ❌ Cada hallazgo lleva al mensaje del que salió (eventos, alertas, preguntas).
+- 🟡 Período cubierto por el análisis visible en el grupo.
+- ✅ Analítica en modo avión, sin cuenta.
